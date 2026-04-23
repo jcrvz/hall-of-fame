@@ -1,0 +1,206 @@
+{
+  "IEEE Transactions on Pattern Analysis and Machine Intelligence": {
+    "id": "https://openalex.org/S199944782",
+    "display_name": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+    "issn_l": "0162-8828",
+    "works_count": 12145
+  },
+  "IEEE Transactions on Knowledge and Data Engineering": {
+    "id": "https://openalex.org/S30698027",
+    "display_name": "IEEE Transactions on Knowledge and Data Engineering",
+    "issn_l": "1041-4347",
+    "works_count": 7920
+  },
+  "IEEE Transactions on Software Engineering": {
+    "id": "https://openalex.org/S8351582",
+    "display_name": "IEEE Transactions on Software Engineering",
+    "issn_l": "0098-5589",
+    "works_count": 6109
+  },
+  "IEEE Transactions on Computers": {
+    "id": "https://openalex.org/S157670870",
+    "display_name": "IEEE Transactions on Computers",
+    "issn_l": "0018-9340",
+    "works_count": 14453
+  },
+  "IEEE Transactions on Parallel and Distributed Systems": {
+    "id": "https://openalex.org/S97130795",
+    "display_name": "IEEE Transactions on Parallel and Distributed Systems",
+    "issn_l": "1045-9219",
+    "works_count": 6528
+  },
+  "IEEE Transactions on Neural Networks and Learning Systems": {
+    "id": "https://openalex.org/S4210175523",
+    "display_name": "IEEE Transactions on Neural Networks and Learning Systems",
+    "issn_l": "2162-237X",
+    "works_count": 8817
+  },
+  "IEEE Transactions on Information Forensics and Security": {
+    "id": "https://openalex.org/S61310614",
+    "display_name": "IEEE Transactions on Information Forensics and Security",
+    "issn_l": "1556-6013",
+    "works_count": 6613
+  },
+  "IEEE Transactions on Cloud Computing": {
+    "id": "https://openalex.org/S2492498579",
+    "display_name": "IEEE Transactions on Cloud Computing",
+    "issn_l": "2168-7161",
+    "works_count": 1418
+  },
+  "IEEE Transactions on Dependable and Secure Computing": {
+    "id": "https://openalex.org/S133795288",
+    "display_name": "IEEE Transactions on Dependable and Secure Computing",
+    "issn_l": "1545-5971",
+    "works_count": 3444
+  },
+  "IEEE Transactions on Mobile Computing": {
+    "id": "https://openalex.org/S69141925",
+    "display_name": "IEEE Transactions on Mobile Computing",
+    "issn_l": "1536-1233",
+    "works_count": 7348
+  },
+  "IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems": {
+    "id": "https://openalex.org/S100835903",
+    "display_name": "IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems",
+    "issn_l": "0278-0070",
+    "works_count": 9844
+  },
+  "IEEE Transactions on Circuits and Systems for Video Technology": {
+    "id": "https://openalex.org/S115173108",
+    "display_name": "IEEE Transactions on Circuits and Systems for Video Technology",
+    "issn_l": "1051-8215",
+    "works_count": 10382
+  },
+  "IEEE Transactions on Image Processing": {
+    "id": "https://openalex.org/S4210173141",
+    "display_name": "IEEE Transactions on Image Processing",
+    "issn_l": "1057-7149",
+    "works_count": 12890
+  },
+  "IEEE Transactions on Systems, Man, and Cybernetics: Systems": {
+    "id": "https://openalex.org/S4210209078",
+    "display_name": "IEEE Transactions on Systems Man and Cybernetics Systems",
+    "issn_l": "2168-2216",
+    "works_count": 6729
+  },
+  "IEEE Transactions on Artificial Intelligence": {
+    "id": "https://openalex.org/S4210169448",
+    "display_name": "IEEE Transactions on Artificial Intelligence",
+    "issn_l": "2691-4581",
+    "works_count": 1673
+  },
+  "IEEE Transactions on Networking": {
+    "id": "https://openalex.org/S5407042750",
+    "display_name": "IEEE Transactions on Networking",
+    "issn_l": "2998-4157",
+    "works_count": 577
+  },
+  "IEEE Transactions on Multimedia": {
+    "id": "https://openalex.org/S137030581",
+    "display_name": "IEEE Transactions on Multimedia",
+    "issn_l": "1520-9210",
+    "works_count": 7793
+  },
+  "IEEE Transactions on Robotics": {
+    "id": "https://openalex.org/S144620930",
+    "display_name": "IEEE Transactions on Robotics",
+    "issn_l": "1552-3098",
+    "works_count": 4125
+  },
+  "IEEE Transactions on Haptics": {
+    "id": "https://openalex.org/S38993383",
+    "display_name": "IEEE Transactions on Haptics",
+    "issn_l": "1939-1412",
+    "works_count": 1357
+  },
+  "IEEE Transactions on Learning Technologies": {
+    "id": "https://openalex.org/S130363450",
+    "display_name": "IEEE Transactions on Learning Technologies",
+    "issn_l": "1939-1382",
+    "works_count": 1135
+  },
+  "IEEE Transactions on Games": {
+    "id": "https://openalex.org/S4210224842",
+    "display_name": "IEEE Transactions on Games",
+    "issn_l": "2475-1502",
+    "works_count": 661
+  },
+  "IEEE Transactions on Services Computing": {
+    "id": "https://openalex.org/S204223317",
+    "display_name": "IEEE Transactions on Services Computing",
+    "issn_l": "1939-1374",
+    "works_count": 2377
+  },
+  "IEEE Transactions on Network and Service Management": {
+    "id": "https://openalex.org/S173527311",
+    "display_name": "IEEE Transactions on Network and Service Management",
+    "issn_l": "1932-4537",
+    "works_count": 3249
+  },
+  "IEEE Transactions on Information Theory": {
+    "id": "https://openalex.org/S4502562",
+    "display_name": "IEEE Transactions on Information Theory",
+    "issn_l": "0018-9448",
+    "works_count": 20220
+  },
+  "IEEE Transactions on Wireless Communications": {
+    "id": "https://openalex.org/S63459445",
+    "display_name": "IEEE Transactions on Wireless Communications",
+    "issn_l": "1536-1276",
+    "works_count": 15131
+  },
+  "IEEE Transactions on Communications": {
+    "id": "https://openalex.org/S196647941",
+    "display_name": "IEEE Transactions on Communications",
+    "issn_l": "0090-6778",
+    "works_count": 17803
+  },
+  "IEEE Transactions on Visualization and Computer Graphics": {
+    "id": "https://openalex.org/S84775595",
+    "display_name": "IEEE Transactions on Visualization and Computer Graphics",
+    "issn_l": "1077-2626",
+    "works_count": 7889
+  },
+  "IEEE Transactions on Human-Machine Systems": {
+    "id": "https://openalex.org/S2476799526",
+    "display_name": "IEEE Transactions on Human-Machine Systems",
+    "issn_l": "2168-2291",
+    "works_count": 1619
+  },
+  "IEEE Transactions on Affective Computing": {
+    "id": "https://openalex.org/S104780363",
+    "display_name": "IEEE Transactions on Affective Computing",
+    "issn_l": "1949-3045",
+    "works_count": 1600
+  },
+  "IEEE Transactions on Big Data": {
+    "id": "https://openalex.org/S2491400915",
+    "display_name": "IEEE Transactions on Big Data",
+    "issn_l": "2332-7790",
+    "works_count": 1067
+  },
+  "IEEE Transactions on Emerging Topics in Computing": {
+    "id": "https://openalex.org/S2496326734",
+    "display_name": "IEEE Transactions on Emerging Topics in Computing",
+    "issn_l": "2168-6750",
+    "works_count": 1306
+  },
+  "IEEE Transactions on Cognitive and Developmental Systems": {
+    "id": "https://openalex.org/S2488537894",
+    "display_name": "IEEE Transactions on Cognitive and Developmental Systems",
+    "issn_l": "2379-8920",
+    "works_count": 1353
+  },
+  "IEEE Transactions on Evolutionary Computation": {
+    "id": "https://openalex.org/S93787993",
+    "display_name": "IEEE Transactions on Evolutionary Computation",
+    "issn_l": "1089-778X",
+    "works_count": 3196
+  },
+  "IEEE Transactions on Fuzzy Systems": {
+    "id": "https://openalex.org/S134177497",
+    "display_name": "IEEE Transactions on Fuzzy Systems",
+    "issn_l": "1063-6706",
+    "works_count": 6185
+  }
+}

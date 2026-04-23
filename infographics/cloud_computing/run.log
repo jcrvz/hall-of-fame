@@ -1,0 +1,12 @@
+$ /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/bin/python /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py --source-id S2492498579 --name IEEE Transactions on Cloud Computing --start 2016 --end 2025 --out cloud_computing --from-csv
+
+=== STDOUT ===
+
+[select] IEEE Transactions on Cloud Computing  →  S2492498579
+[csv] Loading cached rows from /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/cloud_computing/cloud_computing_top20_authors_2016_2025.csv
+[csv] Loaded 224 ranking rows; total≈1040
+[render] Saved /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/cloud_computing/cloud_computing_infographic.pdf and /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/cloud_computing/cloud_computing_infographic.png
+
+
+=== STDERR ===
+

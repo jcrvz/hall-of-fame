@@ -1,0 +1,16 @@
+$ /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/bin/python /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py --source-id S84775595 --name IEEE Transactions on Visualization and Computer Graphics --start 2016 --end 2025 --out visualization_and_computer_graphics --from-csv
+
+=== STDOUT ===
+
+[select] IEEE Transactions on Visualization and Computer Graphics  →  S84775595
+[csv] Loading cached rows from /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/visualization_and_computer_graphics/visualization_and_computer_graphics_top20_authors_2016_2025.csv
+[csv] Loaded 212 ranking rows; total≈4064
+[render] Saved /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/visualization_and_computer_graphics/visualization_and_computer_graphics_infographic.pdf and /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/visualization_and_computer_graphics/visualization_and_computer_graphics_infographic.png
+
+
+=== STDERR ===
+/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py:607: UserWarning: Glyph 8208 (\N{HYPHEN}) missing from font(s) Inter Medium.
+  fig.savefig(out_pdf, facecolor=BG)
+/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py:608: UserWarning: Glyph 8208 (\N{HYPHEN}) missing from font(s) Inter Medium.
+  fig.savefig(out_png, facecolor=BG, dpi=300)
+

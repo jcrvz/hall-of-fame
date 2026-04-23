@@ -1,0 +1,12 @@
+$ /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/bin/python /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py --source-id S115173108 --name IEEE Transactions on Circuits and Systems for Video Technology --start 2016 --end 2025 --out circuits_and_systems_for_video_technology --from-csv
+
+=== STDOUT ===
+
+[select] IEEE Transactions on Circuits and Systems for Video Technology  →  S115173108
+[csv] Loading cached rows from /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/circuits_and_systems_for_video_technology/circuits_and_systems_for_video_technology_top20_authors_2016_2025.csv
+[csv] Loaded 234 ranking rows; total≈5210
+[render] Saved /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/circuits_and_systems_for_video_technology/circuits_and_systems_for_video_technology_infographic.pdf and /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/circuits_and_systems_for_video_technology/circuits_and_systems_for_video_technology_infographic.png
+
+
+=== STDERR ===
+

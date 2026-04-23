@@ -1,0 +1,20 @@
+$ /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/bin/python /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py --source-id S4502562 --name IEEE Transactions on Information Theory --start 2016 --end 2025 --out information_theory --from-csv
+
+=== STDOUT ===
+
+[select] IEEE Transactions on Information Theory  →  S4502562
+[csv] Loading cached rows from /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/information_theory/information_theory_top20_authors_2016_2025.csv
+[csv] Loaded 232 ranking rows; total≈4287
+[render] Saved /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/information_theory/information_theory_infographic.pdf and /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/information_theory/information_theory_infographic.png
+
+
+=== STDERR ===
+/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py:607: UserWarning: Glyph 350 (\N{LATIN CAPITAL LETTER S WITH CEDILLA}) missing from font(s) Inter Medium.
+  fig.savefig(out_pdf, facecolor=BG)
+/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py:607: UserWarning: Glyph 351 (\N{LATIN SMALL LETTER S WITH CEDILLA}) missing from font(s) Inter Medium.
+  fig.savefig(out_pdf, facecolor=BG)
+/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py:608: UserWarning: Glyph 350 (\N{LATIN CAPITAL LETTER S WITH CEDILLA}) missing from font(s) Inter Medium.
+  fig.savefig(out_png, facecolor=BG, dpi=300)
+/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py:608: UserWarning: Glyph 351 (\N{LATIN SMALL LETTER S WITH CEDILLA}) missing from font(s) Inter Medium.
+  fig.savefig(out_png, facecolor=BG, dpi=300)
+

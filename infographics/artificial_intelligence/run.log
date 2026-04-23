@@ -1,0 +1,16 @@
+$ /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/bin/python /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py --source-id S4210169448 --name IEEE Transactions on Artificial Intelligence --start 2016 --end 2025 --out artificial_intelligence --from-csv
+
+=== STDOUT ===
+
+[select] IEEE Transactions on Artificial Intelligence  →  S4210169448
+[csv] Loading cached rows from /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/artificial_intelligence/artificial_intelligence_top20_authors_2016_2025.csv
+[csv] Loaded 120 ranking rows; total≈1327
+[render] Saved /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/artificial_intelligence/artificial_intelligence_infographic.pdf and /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/artificial_intelligence/artificial_intelligence_infographic.png
+
+
+=== STDERR ===
+/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py:607: UserWarning: Glyph 8208 (\N{HYPHEN}) missing from font(s) Inter Medium.
+  fig.savefig(out_pdf, facecolor=BG)
+/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py:608: UserWarning: Glyph 8208 (\N{HYPHEN}) missing from font(s) Inter Medium.
+  fig.savefig(out_png, facecolor=BG, dpi=300)
+

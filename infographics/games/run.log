@@ -1,0 +1,36 @@
+$ /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/bin/python /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py --source-id S4210224842 --name IEEE Transactions on Games --start 2016 --end 2025 --out games --from-csv
+
+=== STDOUT ===
+
+[select] IEEE Transactions on Games  →  S4210224842
+[csv] Loading cached rows from /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/games/games_top20_authors_2016_2025.csv
+[csv] Loaded 180 ranking rows; total≈484
+[render] Saved /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/games/games_infographic.pdf and /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/games/games_infographic.png
+
+
+=== STDERR ===
+/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py:607: UserWarning: Glyph 347 (\N{LATIN SMALL LETTER S WITH ACUTE}) missing from font(s) Inter SemiBold.
+  fig.savefig(out_pdf, facecolor=BG)
+/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py:607: UserWarning: Glyph 346 (\N{LATIN CAPITAL LETTER S WITH ACUTE}) missing from font(s) DM Sans.
+  fig.savefig(out_pdf, facecolor=BG)
+/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py:607: UserWarning: Glyph 19968 (\N{CJK UNIFIED IDEOGRAPH-4E00}) missing from font(s) Inter Medium.
+  fig.savefig(out_pdf, facecolor=BG)
+/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py:607: UserWarning: Glyph 22827 (\N{CJK UNIFIED IDEOGRAPH-592B}) missing from font(s) Inter Medium.
+  fig.savefig(out_pdf, facecolor=BG)
+/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py:607: UserWarning: Glyph 26494 (\N{CJK UNIFIED IDEOGRAPH-677E}) missing from font(s) Inter Medium.
+  fig.savefig(out_pdf, facecolor=BG)
+/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py:607: UserWarning: Glyph 19979 (\N{CJK UNIFIED IDEOGRAPH-4E0B}) missing from font(s) Inter Medium.
+  fig.savefig(out_pdf, facecolor=BG)
+/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py:608: UserWarning: Glyph 347 (\N{LATIN SMALL LETTER S WITH ACUTE}) missing from font(s) Inter SemiBold.
+  fig.savefig(out_png, facecolor=BG, dpi=300)
+/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py:608: UserWarning: Glyph 346 (\N{LATIN CAPITAL LETTER S WITH ACUTE}) missing from font(s) DM Sans.
+  fig.savefig(out_png, facecolor=BG, dpi=300)
+/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py:608: UserWarning: Glyph 19968 (\N{CJK UNIFIED IDEOGRAPH-4E00}) missing from font(s) Inter Medium.
+  fig.savefig(out_png, facecolor=BG, dpi=300)
+/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py:608: UserWarning: Glyph 22827 (\N{CJK UNIFIED IDEOGRAPH-592B}) missing from font(s) Inter Medium.
+  fig.savefig(out_png, facecolor=BG, dpi=300)
+/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py:608: UserWarning: Glyph 26494 (\N{CJK UNIFIED IDEOGRAPH-677E}) missing from font(s) Inter Medium.
+  fig.savefig(out_png, facecolor=BG, dpi=300)
+/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py:608: UserWarning: Glyph 19979 (\N{CJK UNIFIED IDEOGRAPH-4E0B}) missing from font(s) Inter Medium.
+  fig.savefig(out_png, facecolor=BG, dpi=300)
+

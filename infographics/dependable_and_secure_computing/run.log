@@ -1,0 +1,20 @@
+$ /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/bin/python /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py --source-id S133795288 --name IEEE Transactions on Dependable and Secure Computing --start 2016 --end 2025 --out dependable_and_secure_computing --from-csv
+
+=== STDOUT ===
+
+[select] IEEE Transactions on Dependable and Secure Computing  →  S133795288
+[csv] Loading cached rows from /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/dependable_and_secure_computing/dependable_and_secure_computing_top20_authors_2016_2025.csv
+[csv] Loaded 234 ranking rows; total≈2332
+[render] Saved /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/dependable_and_secure_computing/dependable_and_secure_computing_infographic.pdf and /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/dependable_and_secure_computing/dependable_and_secure_computing_infographic.png
+
+
+=== STDERR ===
+/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py:607: UserWarning: Glyph 8234 (\N{LEFT-TO-RIGHT EMBEDDING}) missing from font(s) Inter SemiBold.
+  fig.savefig(out_pdf, facecolor=BG)
+/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py:607: UserWarning: Glyph 8236 (\N{POP DIRECTIONAL FORMATTING}) missing from font(s) Inter SemiBold.
+  fig.savefig(out_pdf, facecolor=BG)
+/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py:608: UserWarning: Glyph 8234 (\N{LEFT-TO-RIGHT EMBEDDING}) missing from font(s) Inter SemiBold.
+  fig.savefig(out_png, facecolor=BG, dpi=300)
+/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py:608: UserWarning: Glyph 8236 (\N{POP DIRECTIONAL FORMATTING}) missing from font(s) Inter SemiBold.
+  fig.savefig(out_png, facecolor=BG, dpi=300)
+

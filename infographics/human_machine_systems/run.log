@@ -1,0 +1,12 @@
+$ /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/bin/python /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py --source-id S2476799526 --name IEEE Transactions on Human-Machine Systems --start 2016 --end 2025 --out human_machine_systems --from-csv
+
+=== STDOUT ===
+
+[select] IEEE Transactions on Human-Machine Systems  →  S2476799526
+[csv] Loading cached rows from /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/human_machine_systems/human_machine_systems_top20_authors_2016_2025.csv
+[csv] Loaded 200 ranking rows; total≈817
+[render] Saved /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/human_machine_systems/human_machine_systems_infographic.pdf and /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/human_machine_systems/human_machine_systems_infographic.png
+
+
+=== STDERR ===
+

@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hall-of-fame"
+version = "0.1.0"
+description = "Journal hall-of-fame infographic pipeline"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "matplotlib>=3.10.8",
+    "numpy>=2.4.4",
+    "pypdf>=6.10.2",
+    "requests>=2.33.1",
+    "seaborn>=0.13.2",
+]
+
+[tool.setuptools]
+packages = []
+
+[project.scripts]
+make-journal-infographic = "make_journal_infographic:main"
+run-all-journals = "run_all_journals:main"
+

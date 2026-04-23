@@ -1,0 +1,12 @@
+$ /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/bin/python /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py --source-id S157670870 --name IEEE Transactions on Computers --start 2016 --end 2025 --out computers --from-csv
+
+=== STDOUT ===
+
+[select] IEEE Transactions on Computers  →  S157670870
+[csv] Loading cached rows from /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/computers/computers_top20_authors_2016_2025.csv
+[csv] Loaded 208 ranking rows; total≈2021
+[render] Saved /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/computers/computers_infographic.pdf and /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/computers/computers_infographic.png
+
+
+=== STDERR ===
+
