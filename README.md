@@ -1,7 +1,7 @@
 # Journal Infographic Pipeline
 
 End-to-end tool: pick an IEEE (or any OpenAlex-indexed) journal, fetch its
-papers, aggregate top-20 authors per year, and render a publication-quality
+papers, aggregate top-10 authors per year, and render a publication-quality
 infographic (PDF + PNG).
 
 ## Contents
@@ -41,7 +41,9 @@ infographics/
 ├── <slug>/
 │   ├── <slug>_infographic.pdf      # single-page PDF per journal
 │   ├── <slug>_infographic.png
-│   ├── <slug>_top20_authors_*.csv
+│   ├── <slug>_plot.pdf             # reusable chart asset (vector)
+│   ├── <slug>_plot.png             # reusable chart asset (raster)
+│   ├── <slug>_top10_authors_*.csv
 │   ├── works_cache_v2/             # cached OpenAlex data
 │   └── run.log
 ├── all_journals_infographic.pdf    # merged bound volume (one page per journal)
@@ -62,9 +64,14 @@ infographics/
 
 ## Outputs (per run)
 
-- `<slug>_top20_authors_<start>_<end>.csv` — flat data table
+- `<slug>_top10_authors_<start>_<end>.csv` — flat data table
 - `<slug>_infographic.pdf` — vector, embedded fonts
 - `<slug>_infographic.png` — 300 DPI raster
+- `<slug>_plot.pdf` — reusable chart asset for composition or reuse
+- `<slug>_plot.png` — reusable chart asset for composition or reuse
+
+`--from-csv` prefers the new top-10 CSV naming but still falls back to older
+`*_top20_authors_*` files so existing per-journal workspaces remain reusable.
 
 ## How it works
 
@@ -74,9 +81,12 @@ infographics/
    to `works_cache_v2/<source_id>.jsonl`.
 3. **Aggregate** — for each year, counts authorship positions, skips records
    with >30 authors (IEEE front-matter artefacts) and any IDs in
-   `bad_works.txt`. Applies dense ranking, takes top-20 with ties extending
-   past the cutoff.
-4. **Render** — builds the infographic with matplotlib.
+   `bad_works.txt`. Applies dense ranking, takes top-10 with ties extending
+   past the cutoff unless that would exceed 20 rows, in which case it falls
+   back to the strict first 10.
+4. **Render** — first builds a reusable bubble-plot asset (PDF + PNG), then
+   places that asset into the final infographic sheet with renderer-measured
+   text wrapping/truncation instead of fixed character budgets.
 
 ## Finding OpenAlex source IDs for other journals
 

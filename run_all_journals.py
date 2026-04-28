@@ -5,9 +5,11 @@ All outputs live under ./infographics/:
     infographics/
       <slug>/                               per-journal workspace
         works_cache_v2/<source_id>.jsonl    fetched data
-        <slug>_top20_authors_<y1>_<y2>.csv  data table
+        <slug>_top10_authors_<y1>_<y2>.csv  data table
         <slug>_infographic.pdf              single-page PDF
         <slug>_infographic.png              300 DPI raster
+        <slug>_plot.pdf                     reusable chart asset (vector)
+        <slug>_plot.png                     reusable chart asset (raster)
         run.log                             stdout/stderr from the run
       all_journals_infographic.pdf          merged book of every PDF
       INDEX.md                              table of contents with status
@@ -69,6 +71,8 @@ PIPELINE = HERE / "make_journal_infographic.py"
 VENUES = HERE / "venues_v2.json"
 FONT_DIR = HERE / "fonts"
 OUT_ROOT = HERE / "infographics"
+TOP_N = 10
+LEGACY_TOP_N = 20
 
 
 def register_fonts():
@@ -93,6 +97,20 @@ def slugify(name: str) -> str:
     return s
 
 
+def csv_candidates(workdir: Path, slug: str, start: int, end: int) -> list[Path]:
+    return [
+        workdir / f"{slug}_top{TOP_N}_authors_{start}_{end}.csv",
+        workdir / f"{slug}_top{LEGACY_TOP_N}_authors_{start}_{end}.csv",
+    ]
+
+
+def find_existing_csv(workdir: Path, slug: str, start: int, end: int) -> Path | None:
+    for path in csv_candidates(workdir, slug, start, end):
+        if path.exists():
+            return path
+    return None
+
+
 def run_one(journal_name: str, source_id: str, start: int, end: int,
             refresh: bool, from_csv: bool = False) -> tuple[str, Path | None, str]:
     """Execute the pipeline for one journal inside its own subdirectory.
@@ -108,7 +126,7 @@ def run_one(journal_name: str, source_id: str, start: int, end: int,
     workdir = OUT_ROOT / slug
     workdir.mkdir(parents=True, exist_ok=True)
     pdf_path = workdir / f"{slug}_infographic.pdf"
-    csv_path = workdir / f"{slug}_top20_authors_{start}_{end}.csv"
+    csv_path = find_existing_csv(workdir, slug, start, end)
     log_path = workdir / "run.log"
 
     # Skip if already built (unless --refresh or --from-csv; both force a re-render).
@@ -128,7 +146,7 @@ def run_one(journal_name: str, source_id: str, start: int, end: int,
     ]
     if refresh:
         cmd.append("--refresh")
-    if from_csv and csv_path.exists():
+    if from_csv and csv_path is not None:
         # Fast re-render path — no network, no aggregation.
         cmd.append("--from-csv")
 
@@ -360,7 +378,7 @@ def _paper_count_from_log(log_path: Path) -> int:
         if m:
             return int(m.group(1))
         # Last resort: sum rank-1 rows from any CSV in the same directory.
-        for csv_path in log_path.parent.glob("*_top20_authors_*.csv"):
+        for csv_path in sorted(log_path.parent.glob("*_top*_authors_*.csv")):
             import csv as _csv
             total = 0
             with csv_path.open(newline="", encoding="utf-8") as f:
