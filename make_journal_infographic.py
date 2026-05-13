@@ -33,6 +33,7 @@ import math
 import sys
 import textwrap
 import time
+import unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -42,6 +43,24 @@ import matplotlib.colors as mcolors
 import matplotlib.patches as mpatches
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
+
+# ── matplotlib 3.10 PDF-backend bug workaround ─────────────────────────────
+# CharacterTracker.track() calls ord(_c) where _c is a key from
+# font._get_fontmap(s).  For certain Unicode code-points the fontmap returns
+# an empty-string key, causing TypeError: ord() expected a character.
+# Patch the method to silently skip empty-string keys.
+try:
+    from matplotlib.backends._backend_pdf_ps import CharacterTracker as _CT
+    _orig_ct_track = _CT.track
+    def _safe_ct_track(self, font, s):
+        char_to_font = font._get_fontmap(s)
+        for _c, _f in char_to_font.items():
+            if _c:  # skip empty-string glyph names
+                self.used.setdefault(_f.fname, set()).add(ord(_c))
+    _CT.track = _safe_ct_track
+except Exception:
+    pass  # forward-compatibility: if matplotlib fixes this, no harm done
+# ───────────────────────────────────────────────────────────────────────────
 
 # ----------------------------------------------------------------------------
 # CONFIG
@@ -71,11 +90,16 @@ CACHE_DIR.mkdir(exist_ok=True)
 # ----------------------------------------------------------------------------
 # STEP 1 — JOURNAL SELECTION
 # ----------------------------------------------------------------------------
-def load_venues() -> dict[str, dict]:
-    if not VENUES_JSON.exists():
-        print(f"[!] {VENUES_JSON} not found — use --source-id and --name to specify a journal manually.")
+def load_venues(venues_path: Path | None = None) -> dict[str, dict]:
+    path = venues_path or VENUES_JSON
+    if not path.exists():
+        print(f"[!] {path} not found — use --source-id and --name to specify a journal manually.")
         return {}
-    return json.loads(VENUES_JSON.read_text())
+    data = json.loads(path.read_text())
+    meta = data.pop("_meta", {})
+    if meta:
+        print(f"[venues] {path.name} · scope: {meta.get('name', '?')} · {meta.get('description', '')}")
+    return data
 
 
 def pick_journal(venues: dict, query: str | None, source_id: str | None, name: str | None) -> tuple[str, str]:
@@ -271,9 +295,11 @@ RED_HOT    = "#A13544"   # high-end: at/above Ioannidis threshold
 
 # Heat-scale thresholds for author productivity
 # - 10 papers/year: reasonable ceiling for human-plausible active authorship
-# - 72 papers/year: Ioannidis et al. "hyperprolific" marker (Nature, 2018)
+# - N × 10 papers/year: "hyperprolific" marker; N set via --hyperprolific-multiplier
+#   (default 2 = 20/year).  For reference, Ioannidis et al. 2018 (PLOS Biology)
+#   used 72/year for biomedical literature (7.2× the ceiling used here).
 HUMAN_THRESHOLD = 10
-HYPERPROLIFIC_THRESHOLD = 72
+HYPERPROLIFIC_THRESHOLD = 2 * HUMAN_THRESHOLD  # overridden at runtime by main()
 
 
 def heat_color(count: int) -> str:
@@ -319,6 +345,52 @@ def clean(s: str) -> str:
              .replace("\u2014", "-").replace("\u2212", "-"))
 
 
+# Minimal Cyrillic → Latin transliteration table (covers the Russian/Bulgarian
+# characters that typically appear in OpenAlex author names).
+_CYRILLIC_MAP: dict[int, str] = str.maketrans({
+    "А":"A","Б":"B","В":"V","Г":"G","Д":"D","Е":"E","Ё":"Yo","Ж":"Zh",
+    "З":"Z","И":"I","Й":"Y","К":"K","Л":"L","М":"M","Н":"N","О":"O",
+    "П":"P","Р":"R","С":"S","Т":"T","У":"U","Ф":"F","Х":"Kh","Ц":"Ts",
+    "Ч":"Ch","Ш":"Sh","Щ":"Shch","Ъ":"","Ы":"Y","Ь":"","Э":"E",
+    "Ю":"Yu","Я":"Ya",
+    "а":"a","б":"b","в":"v","г":"g","д":"d","е":"e","ё":"yo","ж":"zh",
+    "з":"z","и":"i","й":"y","к":"k","л":"l","м":"m","н":"n","о":"o",
+    "п":"p","р":"r","с":"s","т":"t","у":"u","ф":"f","х":"kh","ц":"ts",
+    "ч":"ch","ш":"sh","щ":"shch","ъ":"","ы":"y","ь":"","э":"e",
+    "ю":"yu","я":"ya",
+})
+
+
+def render_safe(s: str) -> str:
+    """Sanitise a string for matplotlib's PDF backend.
+
+    Applies, in order:
+    1. Basic dash normalisation (same as clean()).
+    2. Cyrillic → Latin transliteration so the bundled fonts can render it.
+    3. Unicode NFC normalisation to compose base+combining pairs where possible.
+    4. NFKD decomposition + ASCII strip for the remaining accented Latin
+       characters (e.g. dotless-i + combining acute → bare 'i').  This avoids
+       the ``ord() expected a character, but string of length 0 found`` crash
+       in matplotlib's PDF glyph tracker caused by combining marks that are
+       not present in any bundled font.
+    """
+    s = clean(s)
+    s = s.translate(_CYRILLIC_MAP)
+    s = unicodedata.normalize("NFC", s)
+    # Strip characters whose NFC decomposition still contains combining marks
+    # (category 'Mn') that the bundled fonts don't cover.
+    result = []
+    for c in s:
+        if unicodedata.category(c) == "Mn":
+            continue   # drop orphaned combining mark
+        # Decompose a single character; if it yields a base + combining mark,
+        # keep only the base so it renders cleanly.
+        decomposed = unicodedata.normalize("NFD", c)
+        base = decomposed[0] if decomposed else c
+        result.append(base)
+    return "".join(result)
+
+
 def short_name(name: str, max_len: int = 16) -> str:
     name = name.strip()
     if len(name) <= max_len:
@@ -335,18 +407,13 @@ def short_name(name: str, max_len: int = 16) -> str:
 def make_title(journal: str) -> tuple[str, str]:
     """Headline + hero title (journal name, smartly wrapped).
 
-    The hero now shows the journal name itself so each page in the bound
-    volume is self-identifying. The cover page of the merged PDF keeps the
-    "Most Productive Voices" title.
+    The hero now shows the full journal name so each page in the bound
+    volume is self-identifying and includes all journal prefixes (IEEE, ACM, etc.).
+    The cover page of the merged PDF keeps the "Most Productive Voices" title.
     """
-    # Drop the "IEEE Transactions on" prefix when present — keeps the hero short.
-    short = journal
-    for prefix in ("IEEE Transactions on ", "IEEE Transactions ", "IEEE "):
-        if short.startswith(prefix):
-            short = short[len(prefix):]
-            break
-    # Wrap to ≈18 chars per line so 2–3 line titles stay punchy.
-    hero = textwrap.fill(short, width=30)
+    # Preserve the full journal name including prefix to distinguish between
+    # IEEE, ACM, and publisher-agnostic journals in the multi-publisher volumes.
+    hero = textwrap.fill(journal, width=30)
     kicker = f"SCIENTOMETRICS :: {journal.upper()}"
     return kicker, hero
 
@@ -404,7 +471,7 @@ def render_infographic(rows: list[dict], journal: str, years: list[int],
 
     deck = (f"The top twenty contributors each year from {years[0]} to {years[-1]}, "
             f"ranked by number of articles published in {journal}.")
-    ax.text(M, FH - 3.00, textwrap.fill(clean(deck), width=120),
+    ax.text(M, FH - 3.50, textwrap.fill(clean(deck), width=120),
             family=SERIF, style="italic", fontsize=14, color=TEXT,
             ha="left", va="top", linespacing=1.35, transform=fig.dpi_scale_trans)
 
@@ -529,7 +596,7 @@ def render_infographic(rows: list[dict], journal: str, years: list[int],
                         transform=fig.dpi_scale_trans)
 
             char_budget = max(10, int(name_space_in / 0.065))
-            name = short_name(r["author_name"], max_len=char_budget)
+            name = render_safe(short_name(r["author_name"], max_len=char_budget))
             if display_rank == 1:
                 fam, fw, size = DISPLAY, "bold", 7.8
             elif display_rank <= 3:
@@ -545,24 +612,53 @@ def render_infographic(rows: list[dict], journal: str, years: list[int],
     # count labels only (no extra threshold callouts — those are covered in
     # the descriptive text on the right), so we don't collide with the footer.
     leg_y = GRID_BOTTOM - 0.25
-    ax.text(M, leg_y + 0.25, "HOW TO READ",
+    ax.text(M, leg_y + 0.15, "HOW TO READ:",
             family=BODY_SEMI, fontsize=8, color=TEAL,
             ha="left", va="bottom", transform=fig.dpi_scale_trans)
 
-    # Demo dots span the full heat scale: teal (plausible) → warning → red (hyperprolific).
-    demo_counts = [2, 5, HUMAN_THRESHOLD, 30, HYPERPROLIFIC_THRESHOLD]
-    demo_labels = ["2", "5", f"{HUMAN_THRESHOLD} · human ceiling", "30",
-                   f"{HYPERPROLIFIC_THRESHOLD} · hyperprolific"]
+    # Demo dots — radii and halos use the EXACT same formula as the grid cells
+    # so the legend is a truthful miniature of what the reader sees in the data.
+    demo_counts = [2, 5, HUMAN_THRESHOLD, (HYPERPROLIFIC_THRESHOLD + HUMAN_THRESHOLD)//2, HYPERPROLIFIC_THRESHOLD]
+    demo_labels = [
+        "2", "5",
+        f"{HUMAN_THRESHOLD} · human ceiling", str((HYPERPROLIFIC_THRESHOLD + HUMAN_THRESHOLD)//2),
+        f"{HYPERPROLIFIC_THRESHOLD} · hyperprolific"]
     demo_x = M + 1.55
     demo_y = leg_y + 0.10
-    demo_r = 0.11
+    demo_max = max(demo_counts)   # scale relative to the largest demo value
     for j, (c, lbl) in enumerate(zip(demo_counts, demo_labels)):
         x = demo_x + j * 0.95
-        cf = heat_color(c)
-        ax.add_patch(mpatches.Circle((x, demo_y), demo_r, facecolor=cf, edgecolor="none",
-                                     alpha=0.95, zorder=3,
+        c_fill = heat_color(c)
+        # Same inner-radius formula as the grid (DISC_R is the outer halo radius)
+        d_inner_r = 0.040 + (DISC_R - 0.045) * math.sqrt(c / demo_max)
+        # Halo — tinted when above human threshold, matching grid logic exactly
+        if c > HUMAN_THRESHOLD:
+            halo = mcolors.to_hex([
+                0.82 + 0.18 * mcolors.to_rgb(c_fill)[k] for k in range(3)
+            ])
+        else:
+            halo = TEAL_SOFT
+        ax.add_patch(mpatches.Circle((x, demo_y), DISC_R,
+                                     facecolor=halo, edgecolor="none",
+                                     alpha=0.55, zorder=2,
                                      transform=fig.dpi_scale_trans))
-        # Highlight the two threshold markers in color to echo the scale.
+        ax.add_patch(mpatches.Circle((x, demo_y), d_inner_r,
+                                     facecolor=c_fill, edgecolor="none",
+                                     alpha=0.97, zorder=3,
+                                     transform=fig.dpi_scale_trans))
+        # Count label inside the disc if large enough, outside (coloured) otherwise
+        if d_inner_r >= 0.085:
+            ax.text(x, demo_y, str(c),
+                    family=BODY_SEMI,
+                    fontsize=min(11, 6.5 + 22 * (d_inner_r - 0.05)), color="white",
+                    ha="center", va="center", zorder=4,
+                    transform=fig.dpi_scale_trans)
+        else:
+            ax.text(x, demo_y, str(c),
+                    family=BODY_SEMI, fontsize=7.2, color=c_fill,
+                    ha="center", va="center", zorder=4,
+                    transform=fig.dpi_scale_trans)
+        # Threshold label colour
         lbl_color = TEXT if c not in (HUMAN_THRESHOLD, HYPERPROLIFIC_THRESHOLD) else (
             TEAL if c == HUMAN_THRESHOLD else RED_HOT
         )
@@ -572,14 +668,19 @@ def render_infographic(rows: list[dict], journal: str, years: list[int],
                 ha="center", va="top", transform=fig.dpi_scale_trans)
 
     legend_text_x = demo_x + 5 * 0.95 + 0.10 - 0.5
-    ax.text(legend_text_x, demo_y + 0.12,
-            "Disc size tracks papers published that year; rank runs vertically.",
+    ax.text(legend_text_x, demo_y + 0.1,
+            "Disc size scales with papers published that year; rank runs top-to-bottom.",
             family=SERIF, style="italic", fontsize=9.5, color=TEXT,
             ha="left", va="center", transform=fig.dpi_scale_trans)
     ax.text(legend_text_x, demo_y - 0.12,
-            "Colour warms past what one person can plausibly write in a year (Ioannidis, 2018).",
+            textwrap.fill(
+                clean(f"Colour warms above the human ceiling ({HUMAN_THRESHOLD}/yr) "
+                      f"and peaks at the hyperprolific threshold "
+                      f"({HYPERPROLIFIC_THRESHOLD}/yr, "
+                      f"{HYPERPROLIFIC_THRESHOLD // HUMAN_THRESHOLD}\u00d7 the ceiling)."),
+                width=75),
             family=SERIF, style="italic", fontsize=9.5, color=TEXT_MUTE,
-            ha="left", va="center", transform=fig.dpi_scale_trans)
+            ha="left", va="top", transform=fig.dpi_scale_trans)
 
     # Footer
     ax.plot([M, FW - M], [0.90, 0.90], color=TEXT, lw=1.2, zorder=2)
@@ -594,9 +695,16 @@ def render_infographic(rows: list[dict], journal: str, years: list[int],
     ax.text(M, foot_y - 0.25, "METHOD",
             family=BODY_SEMI, fontsize=7.5, color=TEAL,
             ha="left", va="top", transform=fig.dpi_scale_trans)
+    method_text = clean(
+        "Every authorship position counted. "
+        "Masthead / front-matter records (>30 authors) excluded. "
+        "Dense ranking; ties share the rank label. "
+        f"Heat scale: human ceiling = {HUMAN_THRESHOLD} papers/year; "
+        f"hyperprolific >= {HYPERPROLIFIC_THRESHOLD} "
+        f"({HYPERPROLIFIC_THRESHOLD // HUMAN_THRESHOLD}\u00d7 ceiling)."
+    )
     ax.text(M + 0.60, foot_y - 0.25,
-            clean("Every authorship position counted. Masthead / front-matter records (more than 30 authors) excluded. "
-                  "Dense ranking; ties share the rank label but each author has a unique row."),
+            textwrap.fill(method_text, width=185),
             family=BODY_REG, fontsize=8.5, color=TEXT,
             ha="left", va="top", transform=fig.dpi_scale_trans)
     ax.text(FW - M, foot_y,
@@ -615,11 +723,17 @@ def render_infographic(rows: list[dict], journal: str, years: list[int],
 # ----------------------------------------------------------------------------
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--venues", default=str(VENUES_JSON),
+                    help="Path to venues JSON (default: venues_v2.json in cwd or script dir)")
     ap.add_argument("--journal", help="Substring of journal name or acronym (e.g. TEVC, 'pattern analysis')")
     ap.add_argument("--source-id", help="OpenAlex source ID (e.g. S93787993)")
     ap.add_argument("--name", help="Journal display name (required if --source-id is not in venues_v2.json)")
     ap.add_argument("--start", type=int, default=2016, help="Start year (inclusive)")
     ap.add_argument("--end", type=int, default=2025, help="End year (inclusive)")
+    ap.add_argument("--hyperprolific-multiplier", type=int, default=2,
+                    help="Hyperprolific threshold = N × human ceiling "
+                         "(default 2 → 20 papers/year). "
+                         "Ioannidis 2018 biomedical equivalent is 7.")
     ap.add_argument("--refresh", action="store_true", help="Force re-download even if cache exists")
     ap.add_argument("--from-csv", action="store_true",
                     help="Skip fetch+aggregate and re-render from an existing "
@@ -628,7 +742,15 @@ def main():
     ap.add_argument("--out", default=None, help="Output filename stem (default: <slug>_infographic)")
     args = ap.parse_args()
 
-    venues = load_venues()
+    # Override hyperprolific threshold globally so heat_color() and all render
+    # functions see the user-requested multiplier for this run.
+    global HYPERPROLIFIC_THRESHOLD
+    HYPERPROLIFIC_THRESHOLD = args.hyperprolific_multiplier * HUMAN_THRESHOLD
+    print(f"[thresholds] human ceiling={HUMAN_THRESHOLD}  "
+          f"hyperprolific={HYPERPROLIFIC_THRESHOLD} "
+          f"({args.hyperprolific_multiplier}× ceiling)")
+
+    venues = load_venues(Path(args.venues))
     source_id, journal_name = pick_journal(venues, args.journal, args.source_id, args.name)
     print(f"\n[select] {journal_name}  →  S{source_id.lstrip('S')}")
 

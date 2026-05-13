@@ -1,4 +1,10 @@
 {
+  "_meta": {
+    "name": "Computer Science",
+    "scope": "computer science",
+    "description": "Core IEEE Transactions and leading ACM/publisher journals in Computer Science",
+    "version": "v2"
+  },
   "IEEE Transactions on Pattern Analysis and Machine Intelligence": {
     "id": "https://openalex.org/S199944782",
     "display_name": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
@@ -202,5 +208,77 @@
     "display_name": "IEEE Transactions on Fuzzy Systems",
     "issn_l": "1063-6706",
     "works_count": 6185
+  },
+  "Journal of the ACM": {
+    "id": "https://openalex.org/S118992489",
+    "display_name": "Journal of the ACM",
+    "issn_l": "0004-5411",
+    "works_count": 3290
+  },
+  "Communications of the ACM": {
+    "id": "https://openalex.org/S103482838",
+    "display_name": "Communications of the ACM",
+    "issn_l": "0001-0782",
+    "works_count": 16069
+  },
+  "ACM Computing Surveys": {
+    "id": "https://openalex.org/S157921468",
+    "display_name": "ACM Computing Surveys",
+    "issn_l": "0360-0300",
+    "works_count": 3730
+  },
+  "ACM Transactions on Graphics": {
+    "id": "https://openalex.org/S185367456",
+    "display_name": "ACM Transactions on Graphics",
+    "issn_l": "0730-0301",
+    "works_count": 6474
+  },
+  "ACM Transactions on Programming Languages and Systems": {
+    "id": "https://openalex.org/S41449414",
+    "display_name": "ACM Transactions on Programming Languages and Systems",
+    "issn_l": "0164-0925",
+    "works_count": 1293
+  },
+  "ACM Transactions on Database Systems": {
+    "id": "https://openalex.org/S90119964",
+    "display_name": "ACM Transactions on Database Systems",
+    "issn_l": "0362-5915",
+    "works_count": 1181
+  },
+  "ACM Transactions on Software Engineering and Methodology": {
+    "id": "https://openalex.org/S142627899",
+    "display_name": "ACM Transactions on Software Engineering and Methodology",
+    "issn_l": "1049-331X",
+    "works_count": 1795
+  },
+  "Journal of Machine Learning Research": {
+    "id": "https://openalex.org/S118988714",
+    "display_name": "Journal of Machine Learning Research",
+    "issn_l": "1532-4435",
+    "works_count": 1411
+  },
+  "Machine Learning": {
+    "id": "https://openalex.org/S62148650",
+    "display_name": "Machine Learning",
+    "issn_l": "0885-6125",
+    "works_count": 3968
+  },
+  "Artificial Intelligence": {
+    "id": "https://openalex.org/S196139623",
+    "display_name": "Artificial Intelligence",
+    "issn_l": "0004-3702",
+    "works_count": 4810
+  },
+  "Data Mining and Knowledge Discovery": {
+    "id": "https://openalex.org/S121920818",
+    "display_name": "Data Mining and Knowledge Discovery",
+    "issn_l": "1384-5810",
+    "works_count": 1360
+  },
+  "The VLDB Journal": {
+    "id": "https://openalex.org/S78926909",
+    "display_name": "The VLDB Journal",
+    "issn_l": "0949-877X",
+    "works_count": 1269
   }
 }

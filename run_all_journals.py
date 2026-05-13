@@ -38,17 +38,36 @@ from __future__ import annotations
 
 import argparse
 import concurrent.futures as cf
+import csv as _csv
 import json
 import re
 import subprocess
 import sys
+import textwrap
 import time
 from pathlib import Path
 
+import numpy as np
+
 # Matplotlib for the cover + TOC pages (same typography as the infographics)
 from matplotlib import font_manager as fm
+import matplotlib.colors as mcolors
 import matplotlib.pyplot as plt
 from matplotlib.backends.backend_pdf import PdfPages
+
+# ── matplotlib 3.10 PDF-backend bug workaround ─────────────────────────────
+try:
+    from matplotlib.backends._backend_pdf_ps import CharacterTracker as _CT
+    _orig_ct_track = _CT.track
+    def _safe_ct_track(self, font, s):
+        char_to_font = font._get_fontmap(s)
+        for _c, _f in char_to_font.items():
+            if _c:
+                self.used.setdefault(_f.fname, set()).add(ord(_c))
+    _CT.track = _safe_ct_track
+except Exception:
+    pass
+# ───────────────────────────────────────────────────────────────────────────
 
 # --- Design tokens (mirror make_journal_infographic.py) ---
 DISPLAY   = "DM Sans"
@@ -63,12 +82,47 @@ TEXT_MUTE  = "#7A7974"
 TEXT_FAINT = "#BAB9B4"
 TEAL       = "#01696F"
 TEAL_SOFT  = "#D0E8EB"
+WARNING    = "#964219"
+RED_HOT    = "#A13544"
+
+HUMAN_THRESHOLD       = 10
+HYPERPROLIFIC_THRESHOLD = 3 * HUMAN_THRESHOLD  # overridden at runtime by main()
 
 HERE = Path(__file__).resolve().parent
 PIPELINE = HERE / "make_journal_infographic.py"
 VENUES = HERE / "venues_v2.json"
 FONT_DIR = HERE / "fonts"
 OUT_ROOT = HERE / "infographics"
+
+
+def clean(s: str) -> str:
+    return (s.replace("\u2010", "-").replace("\u2013", "-")
+             .replace("\u2014", "-").replace("\u2212", "-"))
+
+
+def heat_color(count: int) -> str:
+    """Teal → warning-orange → red gradient (mirrors make_journal_infographic.py)."""
+    if count <= HUMAN_THRESHOLD:
+        return TEAL
+    span = HYPERPROLIFIC_THRESHOLD - HUMAN_THRESHOLD
+    t = min(1.0, (count - HUMAN_THRESHOLD) / span)
+    if t < 0.5:
+        k = t / 0.5
+        a, b = mcolors.to_rgb(TEAL), mcolors.to_rgb(WARNING)
+    else:
+        k = (t - 0.5) / 0.5
+        a, b = mcolors.to_rgb(WARNING), mcolors.to_rgb(RED_HOT)
+    return mcolors.to_hex(tuple(a[i] + (b[i] - a[i]) * k for i in range(3)))
+
+
+def _numpy_kde(data: np.ndarray, ys: np.ndarray, bw_factor: float = 0.55) -> np.ndarray:
+    """Gaussian KDE via pure numpy — no scipy required."""
+    h = bw_factor * float(np.std(data)) * max(len(data), 1) ** (-0.2)
+    if h < 1e-9:
+        return np.zeros_like(ys, dtype=float)
+    diff = (ys[:, None] - data[None, :]) / h
+    density = np.mean(np.exp(-0.5 * diff ** 2), axis=1)
+    return density / (h * np.sqrt(2 * np.pi))
 
 
 def register_fonts():
@@ -94,7 +148,8 @@ def slugify(name: str) -> str:
 
 
 def run_one(journal_name: str, source_id: str, start: int, end: int,
-            refresh: bool, from_csv: bool = False) -> tuple[str, Path | None, str]:
+            refresh: bool, from_csv: bool = False,
+            hyperprolific_multiplier: int = 3) -> tuple[str, Path | None, str]:
     """Execute the pipeline for one journal inside its own subdirectory.
 
     Returns (status, pdf_path_or_None, message).
@@ -125,6 +180,7 @@ def run_one(journal_name: str, source_id: str, start: int, end: int,
         "--start", str(start),
         "--end", str(end),
         "--out", slug,
+        "--hyperprolific-multiplier", str(hyperprolific_multiplier),
     ]
     if refresh:
         cmd.append("--refresh")
@@ -152,11 +208,11 @@ def run_one(journal_name: str, source_id: str, start: int, end: int,
     # CSV silently falls through to the full pipeline).
     used_csv = from_csv and "[csv] Loading cached rows" in (r.stdout or "")
     tag = "re-rendered from CSV" if used_csv else "built"
-    return "ok", pdf_path, f"{journal_name}: {tag} in {dt:.1f}s"
+    return "ok", pdf_path, f"{journal_name}: {tag} in {dt:.1f} s"
 
 
 def render_cover(path: Path, journal_count: int, start: int, end: int,
-                 total_papers: int | None = None):
+                 total_papers: int | None = None, topic: str = "Computer Science"):
     """Editorial cover page matching the infographic design system."""
     register_fonts()
     plt.rcParams.update({"font.family": BODY_REG, "pdf.fonttype": 42,
@@ -172,7 +228,7 @@ def render_cover(path: Path, journal_count: int, start: int, end: int,
 
     # Top rule
     ax.plot([M, FW - M], [FH - 0.55, FH - 0.55], color=TEXT, lw=1.2)
-    ax.text(M, FH - 0.85, "SCIENTOMETRICS - IEEE TRANSACTIONS IN COMPUTER SCIENCE",
+    ax.text(M, FH - 0.85, f"SCIENTOMETRICS · JOURNALS IN {topic.upper()}",
             family=BODY_SEMI, fontsize=10, color=TEAL,
             ha="left", va="top", transform=fig.dpi_scale_trans)
 
@@ -182,8 +238,9 @@ def render_cover(path: Path, journal_count: int, start: int, end: int,
             ha="left", va="top", linespacing=0.92, transform=fig.dpi_scale_trans)
 
     # Editorial deck
-    ax.text(M, FH - 9.0,
-            "A decade of authorship across\nthe IEEE Transactions of computer science.",
+    import textwrap as _tw
+    deck = _tw.fill(f"A decade of authorship across the journals in {topic.lower()}.", width=45)
+    ax.text(M, FH - 9.0, deck,
             family=SERIF, style="italic", fontsize=22, color=TEXT,
             ha="left", va="top", linespacing=1.30, transform=fig.dpi_scale_trans)
 
@@ -341,6 +398,27 @@ def render_toc(path: Path, entries: list[tuple[int, str, int]]):
     return link_records
 
 
+def _leader_avg(pdf_path: Path, start: int, end: int) -> float:
+    """Mean paper_count of rank-1 (yearly leader) entries across all years.
+
+    Used to sort journals in decreasing prolificness order for the TOC and the
+    bound volume.  Falls back to 0.0 if the CSV is missing or unreadable.
+    """
+    slug = pdf_path.parent.name
+    csv_path = pdf_path.parent / f"{slug}_top20_authors_{start}_{end}.csv"
+    if not csv_path.exists():
+        return 0.0
+    try:
+        counts = []
+        with csv_path.open(newline="", encoding="utf-8") as f:
+            for row in _csv.DictReader(f):
+                if int(row["rank"]) == 1:
+                    counts.append(int(row["paper_count"]))
+        return sum(counts) / max(len(counts), 1)
+    except Exception:
+        return 0.0
+
+
 def _paper_count_from_log(log_path: Path) -> int:
     """Parse '[aggregate] N papers kept' from the run log, with fallbacks.
 
@@ -373,9 +451,189 @@ def _paper_count_from_log(log_path: Path) -> int:
     return 0
 
 
+def render_summary_plot(path: Path, all_rows: list[dict], years: list[int],
+                        topic: str = "Computer Science",
+                        journal_order: list[str] | None = None):
+    """One-page summary: year-by-year productivity distribution across all journals.
+
+    Each dot = one author in one year, coloured by journal (top-10 get a
+    distinct hue from the tab10 palette; the rest are rendered in neutral gray).
+    Violin shape shows density; threshold reference lines and per-year counts
+    above the human-plausible ceiling give an at-a-glance view of hyperprolific
+    output across the full corpus.
+    """
+    register_fonts()
+    plt.rcParams.update({"font.family": BODY_REG, "pdf.fonttype": 42,
+                         "ps.fonttype": 42, "axes.unicode_minus": False})
+    FW, FH = 12.5, 17.2
+    fig = plt.figure(figsize=(FW, FH), dpi=200, facecolor=BG)
+
+    # ── Journal colour mapping ───────────────────────────────────────────────
+    GRAY_J = "#C0BFBA"
+    top10 = (journal_order or [])[:10]
+    _cmap = plt.get_cmap("tab10")
+    jcolor: dict[str, str] = {jname: mcolors.to_hex(_cmap(i)) for i, jname in enumerate(top10)}
+
+    # Full-figure overlay for header/footer (inch units via dpi_scale_trans)
+    axf = fig.add_axes([0, 0, 1, 1])
+    axf.set_xlim(0, FW); axf.set_ylim(0, FH)
+    axf.set_facecolor(BG); axf.axis("off")
+    M = 0.85
+
+    # ── Header ──────────────────────────────────────────────────────────────
+    axf.plot([M, FW - M], [FH - 0.55, FH - 0.55], color=TEXT, lw=1.2, zorder=2,
+             transform=fig.dpi_scale_trans)
+    axf.text(M, FH - 0.85,
+             f"SCIENTOMETRICS · {topic.upper()} · PRODUCTIVITY OVERVIEW",
+             family=BODY_SEMI, fontsize=9, color=TEAL,
+             ha="left", va="top", transform=fig.dpi_scale_trans)
+    axf.text(M, FH - 1.40, "Hyperprolific\nAuthors at a Glance",
+             family=DISPLAY, fontweight="bold", fontsize=48, color=TEXT,
+             ha="left", va="top", linespacing=0.95, transform=fig.dpi_scale_trans)
+    deck = (f"Year-by-year distribution of paper counts for all top-ranked authors "
+            f"across {topic.lower()} journals. Each dot is one author in one year.")
+    axf.text(M, FH - 3.00, textwrap.fill(clean(deck), width=110),
+             family=SERIF, style="italic", fontsize=13, color=TEXT,
+             ha="left", va="top", linespacing=1.35, transform=fig.dpi_scale_trans)
+
+    # ── KPI strip ───────────────────────────────────────────────────────────
+    n_unique  = len({r["author_name"] for r in all_rows})
+    above_h   = sum(1 for r in all_rows if r["paper_count"] > HUMAN_THRESHOLD)
+    above_hyp = sum(1 for r in all_rows if r["paper_count"] >= HYPERPROLIFIC_THRESHOLD)
+    kpi_y = FH - 4.35
+    kpis = [
+        (f"{n_unique:,}",  "unique top-ranked authors"),
+        (f"{above_h:,}",   f"author-years > {HUMAN_THRESHOLD} papers"),
+        (f"{above_hyp:,}", f"author-years >= {HYPERPROLIFIC_THRESHOLD} (hyperprolific)"),
+    ]
+    for i, (val, lbl) in enumerate(kpis):
+        x = M + i * 3.70
+        axf.text(x, kpi_y, val, family=DISPLAY, fontweight="bold", fontsize=28,
+                 color=TEAL, ha="left", va="top", transform=fig.dpi_scale_trans)
+        axf.text(x, kpi_y - 0.52, clean(lbl), family=BODY_MED, fontsize=9,
+                 color=TEXT_MUTE, ha="left", va="top", transform=fig.dpi_scale_trans)
+    axf.plot([M, FW - M], [FH - 5.20, FH - 5.20], color=BORDER, lw=0.7, zorder=2,
+             transform=fig.dpi_scale_trans)
+
+    # ── Main axes (normal matplotlib, positioned in figure fraction) ─────────
+    HEADER_H = 5.40    # inches from top used by header
+    FOOTER_H = 1.55    # inches from bottom for footer
+    ax = fig.add_axes([M / FW, FOOTER_H / FH, (FW - 2 * M) / FW, (FH - HEADER_H - FOOTER_H) / FH, ])
+    ax.set_facecolor(BG)
+    for spine in ax.spines.values():
+        spine.set_color(BORDER); spine.set_linewidth(0.6)
+    ax.tick_params(colors=TEXT_MUTE, labelsize=11, length=3)
+    ax.grid(axis="y", color=BORDER, alpha=0.55, lw=0.35, zorder=0)
+
+    all_counts = [r["paper_count"] for r in all_rows] or [1]
+    y_max = max(max(all_counts) * 1.12, HYPERPROLIFIC_THRESHOLD * 1.25)
+    ax.set_xlim(-0.65, len(years) - 0.35)
+    ax.set_ylim(0, y_max)
+
+    rng = np.random.default_rng(42)
+    for i, year in enumerate(years):
+        yr_rows = [r for r in all_rows if r["year"] == year]
+        if not yr_rows:
+            continue
+        counts = np.array([r["paper_count"] for r in yr_rows], dtype=float)
+
+        # Violin shape (numpy KDE, no scipy needed)
+        if len(counts) >= 5:
+            y_pts = np.linspace(max(0, counts.min() - 1), min(y_max, counts.max() + 3), 300)
+            density = _numpy_kde(counts, y_pts)
+            max_d = density.max()
+            if max_d > 0:
+                half_w = 0.40 * (density / max_d)
+                ax.fill_betweenx(y_pts, i - half_w, i + half_w,
+                                 color=mcolors.to_rgba(TEAL, 0.12), linewidth=0, zorder=1)
+                ax.plot(i - half_w, y_pts, color=TEAL, lw=0.5, alpha=0.30, zorder=1)
+                ax.plot(i + half_w, y_pts, color=TEAL, lw=0.5, alpha=0.30, zorder=1)
+
+        # Median tick
+        med = float(np.median(counts))
+        ax.plot([i - 0.13, i + 0.13], [med, med],
+                color=TEAL, lw=1.8, solid_capstyle="round", zorder=4)
+
+        # Individual dots coloured by journal (top-10 → tab10 hue, rest → gray)
+        jitter = rng.uniform(-0.22, 0.22, len(yr_rows))
+        for j, row in enumerate(yr_rows):
+            c = row["paper_count"]
+            dot_color = jcolor.get(row.get("journal", ""), GRAY_J)
+            ax.scatter(i + jitter[j], c, color=dot_color,
+                       s=16, alpha=0.78, zorder=3, linewidths=0)
+
+        # Annotation: author-years above human ceiling this year
+        n_above = int(np.sum(counts > HUMAN_THRESHOLD))
+        if n_above:
+            ax.text(i, y_max * 0.985, str(n_above),
+                    ha="center", va="top", fontsize=8.5, color=WARNING,
+                    fontfamily=BODY_SEMI, zorder=5)
+
+    # Threshold reference lines
+    ax.axhline(HUMAN_THRESHOLD, color=TEAL, lw=0.9,
+               ls=(0, (5, 4)), alpha=0.80, zorder=2)
+    ax.axhline(HYPERPROLIFIC_THRESHOLD, color=RED_HOT, lw=0.9,
+               ls=(0, (5, 4)), alpha=0.80, zorder=2)
+    ax.text(len(years) - 0.60, HUMAN_THRESHOLD + y_max * 0.012,
+            f"{HUMAN_THRESHOLD}  human ceiling",
+            color=TEAL, fontsize=8, va="bottom", ha="right", fontfamily=BODY_SEMI)
+    ax.text(len(years) - 0.60, HYPERPROLIFIC_THRESHOLD + y_max * 0.012,
+            f"{HYPERPROLIFIC_THRESHOLD}  hyperprolific",
+            color=RED_HOT, fontsize=8, va="bottom", ha="right", fontfamily=BODY_SEMI)
+
+    # ── Journal legend (top-10 only) ─────────────────────────────────────────
+    if top10:
+        from matplotlib.lines import Line2D
+        MAX_LBL = 50  # truncate long journal names so the legend stays narrow
+        legend_handles = [
+            Line2D([0], [0], marker="o", color="w",
+                   markerfacecolor=jcolor[j], markersize=7,
+                   label=j if len(j) <= MAX_LBL else j[:MAX_LBL - 1] + "…")
+            for j in top10
+        ]
+        leg = ax.legend(
+            handles=legend_handles,
+            title="Top-10 journals",
+            title_fontsize=8,
+            fontsize=7.5,
+            loc="upper left",
+            framealpha=0.90,
+            edgecolor=BORDER,
+            facecolor=BG,
+            borderpad=0.7,
+            labelspacing=0.45,
+        )
+        leg.get_title().set_color(TEXT_MUTE)
+        for txt in leg.get_texts():
+            txt.set_color(TEXT)
+            txt.set_fontfamily(BODY_MED)
+
+    ax.set_xticks(range(len(years)))
+    ax.set_xticklabels([str(y) for y in years], fontfamily=DISPLAY, fontsize=12, color=TEXT)
+    ax.set_ylabel("Papers published that year", fontsize=10, color=TEXT_MUTE,
+                  labelpad=6, fontfamily=BODY_MED)
+
+    # ── Footer ──────────────────────────────────────────────────────────────
+    axf.plot([M, FW - M], [0.90, 0.90], color=TEXT, lw=1.2, zorder=2,
+             transform=fig.dpi_scale_trans)
+    axf.text(M, 0.68,
+             clean(f"Author-years exceeding the human-plausible ceiling "
+                   f"({HUMAN_THRESHOLD} papers/year). Median per year shown as a horizontal tick."),
+             family=BODY_REG, fontsize=8.5, color=TEXT_MUTE,
+             ha="left", va="top", transform=fig.dpi_scale_trans)
+    axf.text(FW - M, 0.68, f"{time.strftime('%B %Y')}",
+             family=BODY_MED, fontsize=8.5, color=TEXT_MUTE,
+             ha="right", va="top", transform=fig.dpi_scale_trans)
+
+    fig.savefig(path, facecolor=BG)
+    plt.close(fig)
+    print(f"[summary] Saved {path}")
+
+
 def merge_pdfs(pdfs: list[Path], journal_names: list[str], paper_counts: list[int],
-               start: int, end: int, out: Path, tmp_dir: Path):
-    """Concatenate cover + TOC + all journal PDFs into one bound volume."""
+               start: int, end: int, out: Path, tmp_dir: Path,
+               topic: str = "Computer Science"):
+    """Concatenate cover + TOC + summary + all journal PDFs into one bound volume."""
     try:
         from pypdf import PdfWriter, PdfReader
     except ImportError:
@@ -383,12 +641,34 @@ def merge_pdfs(pdfs: list[Path], journal_names: list[str], paper_counts: list[in
         sys.exit(1)
 
     tmp_dir.mkdir(exist_ok=True, parents=True)
-    cover_pdf = tmp_dir / "_cover.pdf"
-    toc_pdf = tmp_dir / "_toc.pdf"
+    cover_pdf   = tmp_dir / "_cover.pdf"
+    toc_pdf     = tmp_dir / "_toc.pdf"
+    summary_pdf = tmp_dir / "_summary.pdf"
 
     total_papers = sum(paper_counts)
     render_cover(cover_pdf, journal_count=len(pdfs), start=start, end=end,
-                 total_papers=total_papers)
+                 total_papers=total_papers, topic=topic)
+
+    # ── Collect all ranking rows from per-journal CSVs for the summary page ─
+    all_rows: list[dict] = []
+    for jname, pdf_path in zip(journal_names, pdfs):
+        for csv_f in sorted(pdf_path.parent.glob(f"*_top20_authors_{start}_{end}.csv")):
+            try:
+                with csv_f.open(newline="", encoding="utf-8") as f:
+                    for row in _csv.DictReader(f):
+                        all_rows.append({
+                            "year":        int(row["year"]),
+                            "rank":        int(row["rank"]),
+                            "paper_count": int(row["paper_count"]),
+                            "author_name": row["author_name"],
+                            "journal":     jname,
+                        })
+            except Exception as e:
+                print(f"[summary] Could not read {csv_f}: {e}")
+
+    years = list(range(start, end + 1))
+    render_summary_plot(summary_pdf, all_rows, years, topic=topic,
+                        journal_order=journal_names)
 
     # Figure out TOC page count, then compute the true starting page for each journal.
     # Use a probe render to count TOC pages without assuming.
@@ -397,29 +677,32 @@ def merge_pdfs(pdfs: list[Path], journal_names: list[str], paper_counts: list[in
     toc_pages = len(PdfReader(str(probe)).pages)
     probe.unlink(missing_ok=True)
 
-    first_journal_page = 1 + 1 + toc_pages  # cover(1) + toc(N) + first journal
+    # cover(1) + toc(toc_pages) + summary(1) + first journal
+    first_journal_page = 1 + toc_pages + 1 + 1
     entries = []
     cursor = first_journal_page
     for name, count in zip(journal_names, paper_counts):
         entries.append((cursor, name, count))
-        cursor += 1  # each journal PDF is one page
+        cursor += 1
     toc_links = render_toc(toc_pdf, entries)
 
     writer = PdfWriter()
     writer.append(str(cover_pdf))
     writer.append(str(toc_pdf))
+    writer.append(str(summary_pdf))      # ← summary page between TOC and journals
     for pdf in pdfs:
         writer.append(str(pdf))
+
     # PDF bookmarks / outline for navigation
+    summary_page_idx = 1 + toc_pages    # 0-indexed: cover=0, toc=1..toc_pages
     writer.add_outline_item("Cover", 0)
     writer.add_outline_item("Table of Contents", 1)
-    journal_outline = writer.add_outline_item("Journals", 1 + toc_pages)
+    writer.add_outline_item("Productivity Overview", summary_page_idx)
+    journal_outline = writer.add_outline_item("Journals", summary_page_idx + 1)
     for i, name in enumerate(journal_names):
-        writer.add_outline_item(name, 1 + toc_pages + i, parent=journal_outline)
+        writer.add_outline_item(name, summary_page_idx + 1 + i, parent=journal_outline)
 
-    # Add clickable internal links on the TOC rows. TOC pages in the merged PDF
-    # start at index 1 (cover is 0). Target journal pages are 1-indexed, so
-    # writer's 0-indexed destination is target_page - 1.
+    # Add clickable internal links on the TOC rows.
     try:
         from pypdf.annotations import Link
         from pypdf.generic import RectangleObject
@@ -435,21 +718,20 @@ def merge_pdfs(pdfs: list[Path], journal_names: list[str], paper_counts: list[in
             added += 1
         print(f"[links] Added {added} TOC hyperlinks")
     except Exception as e:
-        # Fail soft so merging still succeeds even if the pypdf API shifts.
         print(f"[!] could not attach TOC hyperlinks: {type(e).__name__}: {e}")
 
     with out.open("wb") as f:
         writer.write(f)
     writer.close()
-    # Clean probe/cover/toc scratch files
-    for p in (cover_pdf, toc_pdf):
+    for p in (cover_pdf, toc_pdf, summary_pdf):
         p.unlink(missing_ok=True)
     try:
         tmp_dir.rmdir()
     except OSError:
         pass
+    total_pages = 1 + toc_pages + 1 + len(pdfs)
     print(f"[merge] Wrote {out} ({out.stat().st_size//1024} KB, "
-          f"{1 + toc_pages + len(pdfs)} pages: cover + {toc_pages} TOC + {len(pdfs)} journals)")
+          f"{total_pages} pages: cover + {toc_pages} TOC + 1 summary + {len(pdfs)} journals)")
 
 
 def write_index(results: list[dict], index_path: Path):
@@ -470,11 +752,16 @@ def write_index(results: list[dict], index_path: Path):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--venues", default=str(VENUES), help="Path to venues JSON")
+    ap.add_argument("--venues", default=str(VENUES),
+                    help="Path to venues JSON (default: venues_v2.json in script dir)")
     ap.add_argument("--start", type=int, default=2016)
     ap.add_argument("--end", type=int, default=2025)
     ap.add_argument("--workers", type=int, default=2,
-                    help="Parallel journals (keep ≤3 to be polite to OpenAlex)")
+                    help="Parallel journals (keep <=3 to be polite to OpenAlex)")
+    ap.add_argument("--hyperprolific-multiplier", type=int, default=2,
+                    help="Hyperprolific threshold = N × human ceiling "
+                         "(default 3 → 30 papers/year). "
+                         "Ioannidis 2018 biomedical equivalent is 7.")
     ap.add_argument("--refresh", action="store_true", help="Rebuild even if PDF exists")
     ap.add_argument("--from-csv", action="store_true",
                     help="Re-render every journal PDF from its existing CSV "
@@ -486,6 +773,17 @@ def main():
     args = ap.parse_args()
 
     venues = json.loads(Path(args.venues).read_text())
+
+    # Override hyperprolific threshold so all render functions (cover, summary,
+    # per-journal infographics via subprocess) use the same multiplier.
+    global HYPERPROLIFIC_THRESHOLD
+    HYPERPROLIFIC_THRESHOLD = args.hyperprolific_multiplier * HUMAN_THRESHOLD
+
+    # Extract _meta header if present; filter it out of the runnable venues list.
+    meta_block = venues.pop("_meta", {})
+    topic = meta_block.get("name", "Computer Science")
+    print(f"[venues] {Path(args.venues).name} → scope: {topic}")
+
     items = list(venues.items())
     if args.only:
         patterns = [p.lower() for p in args.only]
@@ -503,7 +801,8 @@ def main():
     with cf.ThreadPoolExecutor(max_workers=args.workers) as ex:
         futures = {
             ex.submit(run_one, name, meta["id"], args.start, args.end,
-                      args.refresh, args.from_csv): name
+                      args.refresh, args.from_csv,
+                      args.hyperprolific_multiplier): name
             for name, meta in items
         }
         for fut in cf.as_completed(futures):
@@ -520,26 +819,42 @@ def main():
                         f.cancel()
                     break
 
-    # Sort results into the original venues order for a predictable bound volume
-    order = {k: i for i, (k, _) in enumerate(items)}
-    results.sort(key=lambda r: order.get(r["name"], 1e9))
+    # Sort results by mean leader paper count (decreasing) so the TOC and bound
+    # volume are ordered from the most to the least prolific journals.
+    # Journals without a CSV (e.g. failed runs) sink to the end.
+    ok_results = [r for r in results if r["status"] in ("ok", "skip") and r["pdf"]]
+    ok_results.sort(
+        key=lambda r: _leader_avg(r["pdf"], args.start, args.end),
+        reverse=True,
+    )
 
-    ok_pdfs = [r["pdf"] for r in results if r["status"] in ("ok", "skip") and r["pdf"]]
+    # Reflect the new order back into `results` so INDEX.md matches the volume.
+    result_idx = {r["name"]: r for r in results}
+    failed_results = [r for r in results if r not in ok_results]
+    results = ok_results + failed_results
+
+    ok_pdfs = [r["pdf"] for r in ok_results]
     print(f"\n[summary] ok={sum(1 for r in results if r['status']=='ok')} "
           f"skipped={sum(1 for r in results if r['status']=='skip')} "
           f"failed={failures}")
 
     if ok_pdfs:
-        ok_names = [r["name"] for r in results if r["status"] in ("ok", "skip") and r["pdf"]]
-        ok_counts = [
+        print("\n[order] TOC / volume order by mean leader paper count:")
+        ok_names   = [r["name"] for r in ok_results]
+        ok_counts  = [
             _paper_count_from_log(r["pdf"].parent / "run.log")
-            for r in results if r["status"] in ("ok", "skip") and r["pdf"]
+            for r in ok_results
         ]
+        for rank_i, (name, pdf) in enumerate(zip(ok_names, ok_pdfs), 1):
+            avg = _leader_avg(pdf, args.start, args.end)
+            print(f"  {rank_i:2d}. {name}  (leader avg {avg:.1f} papers/yr)")
+        print()
         merge_pdfs(
             ok_pdfs, ok_names, ok_counts,
             start=args.start, end=args.end,
             out=OUT_ROOT / "all_journals_infographic.pdf",
             tmp_dir=OUT_ROOT / "_tmp",
+            topic=topic,
         )
     write_index(results, OUT_ROOT / "INDEX.md")
 
