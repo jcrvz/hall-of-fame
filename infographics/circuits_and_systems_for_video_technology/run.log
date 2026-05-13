@@ -5,8 +5,72 @@ $ /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.
 [select] IEEE Transactions on Circuits and Systems for Video Technology  →  S115173108
 [csv] Loading cached rows from /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/circuits_and_systems_for_video_technology/circuits_and_systems_for_video_technology_top20_authors_2016_2025.csv
 [csv] Loaded 234 ranking rows; total≈5210
-[render] Saved /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/circuits_and_systems_for_video_technology/circuits_and_systems_for_video_technology_infographic.pdf and /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/circuits_and_systems_for_video_technology/circuits_and_systems_for_video_technology_infographic.png
 
 
 === STDERR ===
+Traceback (most recent call last):
+  File "/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py", line 969, in <module>
+    main()
+  File "/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py", line 911, in main
+    render_infographic(rows, journal_name, years, total, pdf, png)
+  File "/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py", line 734, in render_infographic
+    render_bubble_plot(rows, journal, years, plot_pdf, plot_png)
+  File "/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py", line 654, in render_bubble_plot
+    lbl = fit_author_label(fig, row["author_name"], avail_in,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py", line 477, in fit_author_label
+    if _measure_text_inches(fig, candidate, family=family, size=size, weight=weight)[0] <= max_width_in:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py", line 355, in _measure_text_inches
+    fig.canvas.draw()
+  File "/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/lib/python3.11/site-packages/matplotlib/backends/backend_macosx.py", line 56, in draw
+    super().draw()
+  File "/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/lib/python3.11/site-packages/matplotlib/backends/backend_agg.py", line 382, in draw
+    self.figure.draw(self.renderer)
+  File "/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/lib/python3.11/site-packages/matplotlib/artist.py", line 94, in draw_wrapper
+    result = draw(artist, renderer, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/lib/python3.11/site-packages/matplotlib/artist.py", line 71, in draw_wrapper
+    return draw(artist, renderer)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/lib/python3.11/site-packages/matplotlib/figure.py", line 3257, in draw
+    mimage._draw_list_compositing_images(
+  File "/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/lib/python3.11/site-packages/matplotlib/image.py", line 134, in _draw_list_compositing_images
+    a.draw(renderer)
+  File "/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/lib/python3.11/site-packages/matplotlib/artist.py", line 71, in draw_wrapper
+    return draw(artist, renderer)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/lib/python3.11/site-packages/matplotlib/axes/_base.py", line 3226, in draw
+    mimage._draw_list_compositing_images(
+  File "/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/lib/python3.11/site-packages/matplotlib/image.py", line 134, in _draw_list_compositing_images
+    a.draw(renderer)
+  File "/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/lib/python3.11/site-packages/matplotlib/artist.py", line 71, in draw_wrapper
+    return draw(artist, renderer)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/lib/python3.11/site-packages/matplotlib/collections.py", line 1008, in draw
+    super().draw(renderer)
+  File "/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/lib/python3.11/site-packages/matplotlib/artist.py", line 71, in draw_wrapper
+    return draw(artist, renderer)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/lib/python3.11/site-packages/matplotlib/collections.py", line 398, in draw
+    extents = paths[0].get_extents(combined_transform)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/lib/python3.11/site-packages/matplotlib/path.py", line 659, in get_extents
+    _, dzeros = curve.axis_aligned_extrema()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/lib/python3.11/site-packages/matplotlib/bezier.py", line 307, in axis_aligned_extrema
+    r = np.roots(pi[::-1])
+        ^^^^^^^^^^^^^^^^^^
+  File "/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/lib/python3.11/site-packages/numpy/lib/_polynomial_impl.py", line 254, in roots
+    roots = eigvals(A)
+            ^^^^^^^^^^
+  File "/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/lib/python3.11/site-packages/numpy/linalg/_linalg.py", line 1242, in eigvals
+    _assert_finite(a)
+  File "/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/lib/python3.11/site-packages/numpy/linalg/_linalg.py", line 250, in _assert_finite
+    if not isfinite(a).all():
+           ^^^^^^^^^^^^^^^^^
+  File "/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/lib/python3.11/site-packages/numpy/_core/_methods.py", line 70, in _all
+    return umr_all(a, axis, dtype, out, keepdims)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
 

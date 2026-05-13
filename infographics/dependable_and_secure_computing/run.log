@@ -5,16 +5,75 @@ $ /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.
 [select] IEEE Transactions on Dependable and Secure Computing  →  S133795288
 [csv] Loading cached rows from /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/dependable_and_secure_computing/dependable_and_secure_computing_top20_authors_2016_2025.csv
 [csv] Loaded 234 ranking rows; total≈2332
-[render] Saved /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/dependable_and_secure_computing/dependable_and_secure_computing_infographic.pdf and /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/dependable_and_secure_computing/dependable_and_secure_computing_infographic.png
+[plot] Saved /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/dependable_and_secure_computing/dependable_and_secure_computing_plot.pdf and /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/dependable_and_secure_computing/dependable_and_secure_computing_plot.png
 
 
 === STDERR ===
-/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py:607: UserWarning: Glyph 8234 (\N{LEFT-TO-RIGHT EMBEDDING}) missing from font(s) Inter SemiBold.
-  fig.savefig(out_pdf, facecolor=BG)
-/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py:607: UserWarning: Glyph 8236 (\N{POP DIRECTIONAL FORMATTING}) missing from font(s) Inter SemiBold.
-  fig.savefig(out_pdf, facecolor=BG)
-/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py:608: UserWarning: Glyph 8234 (\N{LEFT-TO-RIGHT EMBEDDING}) missing from font(s) Inter SemiBold.
-  fig.savefig(out_png, facecolor=BG, dpi=300)
-/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py:608: UserWarning: Glyph 8236 (\N{POP DIRECTIONAL FORMATTING}) missing from font(s) Inter SemiBold.
-  fig.savefig(out_png, facecolor=BG, dpi=300)
+/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py:367: UserWarning: Glyph 8234 (\N{LEFT-TO-RIGHT EMBEDDING}) missing from font(s) Inter SemiBold.
+  bbox = artist.get_window_extent(renderer=renderer)
+/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py:367: UserWarning: Glyph 8236 (\N{POP DIRECTIONAL FORMATTING}) missing from font(s) Inter SemiBold.
+  bbox = artist.get_window_extent(renderer=renderer)
+/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py:355: UserWarning: Glyph 8234 (\N{LEFT-TO-RIGHT EMBEDDING}) missing from font(s) Inter SemiBold.
+  fig.canvas.draw()
+/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py:355: UserWarning: Glyph 8236 (\N{POP DIRECTIONAL FORMATTING}) missing from font(s) Inter SemiBold.
+  fig.canvas.draw()
+/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py:719: UserWarning: Glyph 8234 (\N{LEFT-TO-RIGHT EMBEDDING}) missing from font(s) Inter SemiBold.
+  fig.savefig(out_pdf, facecolor=SURFACE, bbox_inches="tight", pad_inches=0.04)
+/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py:719: UserWarning: Glyph 8236 (\N{POP DIRECTIONAL FORMATTING}) missing from font(s) Inter SemiBold.
+  fig.savefig(out_pdf, facecolor=SURFACE, bbox_inches="tight", pad_inches=0.04)
+/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py:720: UserWarning: Glyph 8234 (\N{LEFT-TO-RIGHT EMBEDDING}) missing from font(s) Inter SemiBold.
+  fig.savefig(out_png, facecolor=SURFACE, dpi=360, bbox_inches="tight", pad_inches=0.04)
+/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py:720: UserWarning: Glyph 8236 (\N{POP DIRECTIONAL FORMATTING}) missing from font(s) Inter SemiBold.
+  fig.savefig(out_png, facecolor=SURFACE, dpi=360, bbox_inches="tight", pad_inches=0.04)
+Traceback (most recent call last):
+  File "/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py", line 969, in <module>
+    main()
+  File "/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py", line 911, in main
+    render_infographic(rows, journal_name, years, total, pdf, png)
+  File "/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py", line 837, in render_infographic
+    wrap_text_to_width(
+  File "/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py", line 404, in wrap_text_to_width
+    width, _ = _measure_text_inches(fig, candidate, family=family, size=size, weight=weight, style=style)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py", line 355, in _measure_text_inches
+    fig.canvas.draw()
+  File "/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/lib/python3.11/site-packages/matplotlib/backends/backend_macosx.py", line 56, in draw
+    super().draw()
+  File "/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/lib/python3.11/site-packages/matplotlib/backends/backend_agg.py", line 382, in draw
+    self.figure.draw(self.renderer)
+  File "/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/lib/python3.11/site-packages/matplotlib/artist.py", line 94, in draw_wrapper
+    result = draw(artist, renderer, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/lib/python3.11/site-packages/matplotlib/artist.py", line 71, in draw_wrapper
+    return draw(artist, renderer)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/lib/python3.11/site-packages/matplotlib/figure.py", line 3257, in draw
+    mimage._draw_list_compositing_images(
+  File "/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/lib/python3.11/site-packages/matplotlib/image.py", line 134, in _draw_list_compositing_images
+    a.draw(renderer)
+  File "/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/lib/python3.11/site-packages/matplotlib/artist.py", line 71, in draw_wrapper
+    return draw(artist, renderer)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/lib/python3.11/site-packages/matplotlib/axes/_base.py", line 3226, in draw
+    mimage._draw_list_compositing_images(
+  File "/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/lib/python3.11/site-packages/matplotlib/image.py", line 134, in _draw_list_compositing_images
+    a.draw(renderer)
+  File "/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/lib/python3.11/site-packages/matplotlib/artist.py", line 71, in draw_wrapper
+    return draw(artist, renderer)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/lib/python3.11/site-packages/matplotlib/image.py", line 609, in draw
+    im, l, b, trans = self.make_image(
+                      ^^^^^^^^^^^^^^^^
+  File "/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/lib/python3.11/site-packages/matplotlib/image.py", line 912, in make_image
+    return self._make_image(self._A, bbox, transformed_bbox, clip,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/lib/python3.11/site-packages/matplotlib/image.py", line 509, in _make_image
+    output_alpha = _resample(  # resample alpha channel
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/lib/python3.11/site-packages/matplotlib/image.py", line 210, in _resample
+    _image.resample(data, out, transform,
+  File "/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/lib/python3.11/site-packages/matplotlib/transforms.py", line 2401, in <lambda>
+    is_affine = property(lambda self: self._a.is_affine and self._b.is_affine)
+
+KeyboardInterrupt
 

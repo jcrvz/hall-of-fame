@@ -5,12 +5,9 @@ $ /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.
 [select] IEEE Transactions on Parallel and Distributed Systems  →  S97130795
 [csv] Loading cached rows from /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/parallel_and_distributed_systems/parallel_and_distributed_systems_top20_authors_2016_2025.csv
 [csv] Loaded 200 ranking rows; total≈2208
+[plot] Saved /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/parallel_and_distributed_systems/parallel_and_distributed_systems_plot.pdf and /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/parallel_and_distributed_systems/parallel_and_distributed_systems_plot.png
 [render] Saved /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/parallel_and_distributed_systems/parallel_and_distributed_systems_infographic.pdf and /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/parallel_and_distributed_systems/parallel_and_distributed_systems_infographic.png
 
 
 === STDERR ===
-/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py:607: UserWarning: Glyph 8208 (\N{HYPHEN}) missing from font(s) Inter Medium.
-  fig.savefig(out_pdf, facecolor=BG)
-/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py:608: UserWarning: Glyph 8208 (\N{HYPHEN}) missing from font(s) Inter Medium.
-  fig.savefig(out_png, facecolor=BG, dpi=300)
 

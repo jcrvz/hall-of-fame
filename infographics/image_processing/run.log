@@ -1,10 +1,11 @@
-$ /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/bin/python /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py --source-id S4210173141 --name IEEE Transactions on Image Processing --start 2016 --end 2025 --out image_processing --from-csv
+$ /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/bin/python3 /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py --source-id S4210173141 --name IEEE Transactions on Image Processing --start 2016 --end 2025 --out image_processing --from-csv
 
 === STDOUT ===
 
 [select] IEEE Transactions on Image Processing  →  S4210173141
 [csv] Loading cached rows from /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/image_processing/image_processing_top20_authors_2016_2025.csv
 [csv] Loaded 248 ranking rows; total≈5268
+[plot] Saved /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/image_processing/image_processing_plot.pdf and /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/image_processing/image_processing_plot.png
 [render] Saved /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/image_processing/image_processing_infographic.pdf and /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/image_processing/image_processing_infographic.png
 
 

@@ -5,7 +5,7 @@
 - Keep data-fetch, aggregation, and rendering behavior stable unless explicitly changing methodology.
 
 ## Architecture at a glance
-- Single-journal pipeline is `make_journal_infographic.py` with 4 stages: `pick_journal` -> `fetch_works` -> `aggregate` -> `render_infographic`.
+- Single-journal pipeline is `make_journal_infographic.py` with 4 stages: `pick_journal` -> `fetch_works` -> `aggregate` -> `render_infographic` (which generates reusable plot assets before composing the final page).
 - Meta-runner is `run_all_journals.py`; it executes the single-journal script per venue, then merges PDFs (`merge_pdfs`) and writes `infographics/INDEX.md`.
 - Asset lookup is intentional: `_find_asset()` prefers current working directory, then script directory, so `run_all_journals.py` can run each journal inside its own subfolder while still sharing root assets.
 - Data boundary: input metadata in `venues_v2.json`, exclusion list in `bad_works.txt`, fetched shards in `works_cache_v2/<source_id>.jsonl`.
@@ -13,15 +13,15 @@
 ## Critical workflows
 - Install deps from `pyproject.toml` (Python `>=3.11`): `matplotlib`, `requests`, `pypdf`, `numpy`, `seaborn`.
 - Single journal (interactive or explicit): run `python3 make_journal_infographic.py --journal TEVC`.
-- Fast visual iteration: use `--from-csv` to skip network + aggregation and re-render from existing `*_top20_authors_*.csv`.
-- Full batch run: `python3 run_all_journals.py [--workers N] [--only ...] [--refresh] [--from-csv]`.
+- Fast visual iteration: use `--from-csv` to skip network + aggregation and re-render from existing `*_top10_authors_*.csv` (falls back to legacy `*_top20_authors_*.csv`).
+- Full batch run: `python3 run_all_journals.py [--workers N] [--only ...] [--refresh] [--from-csv] [--fail-fast]`.
 - Debug failures from per-journal `infographics/<slug>/run.log`; batch status is summarized in `infographics/INDEX.md`.
 
 ## Project-specific conventions
 - Slug naming must stay aligned between scripts (`slugify()` in `run_all_journals.py` and default `slug` logic in `make_journal_infographic.py`); mismatches break skip/re-render detection.
 - `aggregate()` excludes works listed in `bad_works.txt` and any record with more than 30 authors (masthead/front-matter filtering).
-- Ranking is dense rank with top-20 cutoff and tie-extension; if ties explode (`>30`), logic falls back to strict first 20.
-- Output contract per journal directory: `<slug>_top20_authors_<start>_<end>.csv`, `<slug>_infographic.pdf`, `<slug>_infographic.png`, `works_cache_v2/`, `run.log`.
+- Ranking is dense rank with top-10 cutoff and tie-extension; if ties explode (`>20`), logic falls back to strict first 10.
+- Output contract per journal directory: `<slug>_top10_authors_<start>_<end>.csv`, `<slug>_infographic.pdf`, `<slug>_infographic.png`, `<slug>_plot.pdf`, `<slug>_plot.png`, `works_cache_v2/`, `run.log`.
 - Design tokens (fonts/colors/thresholds) are duplicated across both scripts; update both when changing typography or palette.
 
 ## Integrations and external dependencies
