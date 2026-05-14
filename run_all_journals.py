@@ -141,13 +141,50 @@ def register_fonts():
 
 
 def slugify(name: str) -> str:
-    """Match make_journal_infographic.py's default --out slug."""
+    """Base slug (not guaranteed unique across all journals)."""
     s = name.lower().replace("ieee transactions on ", "").replace("ieee ", "")
     s = re.sub(r"[^a-z0-9]+", "_", s).strip("_")
-    return s
+    return s or "journal"
 
 
-def run_one(journal_name: str, source_id: str, start: int, end: int,
+def _sid_suffix(source_id: str) -> str:
+    """Stable source-id suffix used only when disambiguation is needed."""
+    sid = source_id.replace("https://openalex.org/", "").strip().lower()
+    sid = re.sub(r"[^a-z0-9]+", "", sid)
+    sid = sid.lstrip("s")
+    return f"s{sid}" if sid else "sunknown"
+
+
+def build_slug_map(venues: dict[str, dict]) -> dict[str, str]:
+    """Resolve deterministic, collision-safe slugs for all venue names."""
+    grouped: dict[str, list[tuple[str, str]]] = {}
+    for name, meta in venues.items():
+        base = slugify(name)
+        sid = str(meta.get("id", "")).replace("https://openalex.org/", "").strip()
+        grouped.setdefault(base, []).append((name, sid))
+
+    resolved: dict[str, str] = {}
+    used: set[str] = set()
+    for base, rows in grouped.items():
+        if len(rows) == 1:
+            name, _sid = rows[0]
+            resolved[name] = base
+            used.add(base)
+            continue
+
+        # Disambiguate all collisions in this bucket with source-id suffixes.
+        for name, sid in sorted(rows, key=lambda t: t[0].lower()):
+            candidate = f"{base}_{_sid_suffix(sid)}"
+            i = 2
+            while candidate in used:
+                candidate = f"{base}_{_sid_suffix(sid)}_{i}"
+                i += 1
+            resolved[name] = candidate
+            used.add(candidate)
+    return resolved
+
+
+def run_one(journal_name: str, source_id: str, slug: str, start: int, end: int,
             refresh: bool, from_csv: bool = False,
             hyperprolific_multiplier: int = 3) -> tuple[str, Path | None, str]:
     """Execute the pipeline for one journal inside its own subdirectory.
@@ -159,7 +196,6 @@ def run_one(journal_name: str, source_id: str, start: int, end: int,
     per-journal CSV instead of re-fetching. If no CSV is found, the pipeline
     runs end-to-end as usual.
     """
-    slug = slugify(journal_name)
     workdir = OUT_ROOT / slug
     workdir.mkdir(parents=True, exist_ok=True)
     pdf_path = workdir / f"{slug}_infographic.pdf"
@@ -454,13 +490,11 @@ def _paper_count_from_log(log_path: Path) -> int:
 def render_summary_plot(path: Path, all_rows: list[dict], years: list[int],
                         topic: str = "Computer Science",
                         journal_order: list[str] | None = None):
-    """One-page summary: year-by-year productivity distribution across all journals.
+    """Two-panel summary page: over-human rate (top) + distribution (bottom).
 
-    Each dot = one author in one year, coloured by journal (top-10 get a
-    distinct hue from the tab10 palette; the rest are rendered in neutral gray).
-    Violin shape shows density; threshold reference lines and per-year counts
-    above the human-plausible ceiling give an at-a-glance view of hyperprolific
-    output across the full corpus.
+    Top panel: % of top-ranked authors per year in each journal with >10 papers
+               (over-human threshold). Lines coloured by top-10 journals.
+    Bottom panel: Full distribution of paper counts across all authors (violin + dots).
     """
     register_fonts()
     plt.rcParams.update({"font.family": BODY_REG, "pdf.fonttype": 42,
@@ -490,8 +524,8 @@ def render_summary_plot(path: Path, all_rows: list[dict], years: list[int],
     axf.text(M, FH - 1.40, "Hyperprolific\nAuthors at a Glance",
              family=DISPLAY, fontweight="bold", fontsize=48, color=TEXT,
              ha="left", va="top", linespacing=0.95, transform=fig.dpi_scale_trans)
-    deck = (f"Year-by-year distribution of paper counts for all top-ranked authors "
-            f"across {topic.lower()} journals. Each dot is one author in one year.")
+    deck = (f"Over-human author rate trends (top) and full distribution of paper counts "
+            f"(bottom) for top-ranked authors across {topic.lower()} journals.")
     axf.text(M, FH - 3.00, textwrap.fill(clean(deck), width=110),
              family=SERIF, style="italic", fontsize=13, color=TEXT,
              ha="left", va="top", linespacing=1.35, transform=fig.dpi_scale_trans)
@@ -515,20 +549,31 @@ def render_summary_plot(path: Path, all_rows: list[dict], years: list[int],
     axf.plot([M, FW - M], [FH - 5.20, FH - 5.20], color=BORDER, lw=0.7, zorder=2,
              transform=fig.dpi_scale_trans)
 
-    # ── Main axes (normal matplotlib, positioned in figure fraction) ─────────
+    # ── Two-panel chart region ───────────────────────────────────────────────
     HEADER_H = 5.40    # inches from top used by header
     FOOTER_H = 1.55    # inches from bottom for footer
-    ax = fig.add_axes([M / FW, FOOTER_H / FH, (FW - 2 * M) / FW, (FH - HEADER_H - FOOTER_H) / FH, ])
-    ax.set_facecolor(BG)
-    for spine in ax.spines.values():
+    PANEL_SPACING = 0.2  # inches between top and bottom panels
+
+    BOTTOM_H = 6.5     # height of bottom panel (distribution)
+    TOP_H = 3.5        # height of top panel (over-human rate)
+
+    # ─ Bottom panel (distribution) ────────────────────────────────────────
+    ax_bottom = fig.add_axes([
+        M / FW,
+        FOOTER_H / FH,
+        (FW - 2 * M) / FW,
+        BOTTOM_H / FH,
+    ])
+    ax_bottom.set_facecolor(BG)
+    for spine in ax_bottom.spines.values():
         spine.set_color(BORDER); spine.set_linewidth(0.6)
-    ax.tick_params(colors=TEXT_MUTE, labelsize=11, length=3)
-    ax.grid(axis="y", color=BORDER, alpha=0.55, lw=0.35, zorder=0)
+    ax_bottom.tick_params(colors=TEXT_MUTE, labelsize=10, length=3)
+    ax_bottom.grid(axis="y", color=BORDER, alpha=0.55, lw=0.35, zorder=0)
 
     all_counts = [r["paper_count"] for r in all_rows] or [1]
-    y_max = max(max(all_counts) * 1.12, HYPERPROLIFIC_THRESHOLD * 1.25)
-    ax.set_xlim(-0.65, len(years) - 0.35)
-    ax.set_ylim(0, y_max)
+    y_max_dist = max(max(all_counts) * 1.12, HYPERPROLIFIC_THRESHOLD * 1.25)
+    ax_bottom.set_xlim(-0.65, len(years) - 0.35)
+    ax_bottom.set_ylim(0, y_max_dist)
 
     rng = np.random.default_rng(42)
     for i, year in enumerate(years):
@@ -539,87 +584,137 @@ def render_summary_plot(path: Path, all_rows: list[dict], years: list[int],
 
         # Violin shape (numpy KDE, no scipy needed)
         if len(counts) >= 5:
-            y_pts = np.linspace(max(0, counts.min() - 1), min(y_max, counts.max() + 3), 300)
+            y_pts = np.linspace(max(0, counts.min() - 1), min(y_max_dist, counts.max() + 3), 300)
             density = _numpy_kde(counts, y_pts)
             max_d = density.max()
             if max_d > 0:
                 half_w = 0.40 * (density / max_d)
-                ax.fill_betweenx(y_pts, i - half_w, i + half_w,
-                                 color=mcolors.to_rgba(TEAL, 0.12), linewidth=0, zorder=1)
-                ax.plot(i - half_w, y_pts, color=TEAL, lw=0.5, alpha=0.30, zorder=1)
-                ax.plot(i + half_w, y_pts, color=TEAL, lw=0.5, alpha=0.30, zorder=1)
+                ax_bottom.fill_betweenx(y_pts, i - half_w, i + half_w,
+                                        color=mcolors.to_rgba(TEAL, 0.12), linewidth=0, zorder=1)
+                ax_bottom.plot(i - half_w, y_pts, color=TEAL, lw=0.5, alpha=0.30, zorder=1)
+                ax_bottom.plot(i + half_w, y_pts, color=TEAL, lw=0.5, alpha=0.30, zorder=1)
 
         # Median tick
         med = float(np.median(counts))
-        ax.plot([i - 0.13, i + 0.13], [med, med],
-                color=TEAL, lw=1.8, solid_capstyle="round", zorder=4)
+        ax_bottom.plot([i - 0.13, i + 0.13], [med, med],
+                       color=TEAL, lw=1.8, solid_capstyle="round", zorder=4)
 
         # Individual dots coloured by journal (top-10 → tab10 hue, rest → gray)
         jitter = rng.uniform(-0.22, 0.22, len(yr_rows))
         for j, row in enumerate(yr_rows):
             c = row["paper_count"]
             dot_color = jcolor.get(row.get("journal", ""), GRAY_J)
-            ax.scatter(i + jitter[j], c, color=dot_color,
-                       s=16, alpha=0.78, zorder=3, linewidths=0)
+            ax_bottom.scatter(i + jitter[j], c, color=dot_color, marker="*",
+                              s=18, alpha=0.78, zorder=3, linewidths=0)
 
         # Annotation: author-years above human ceiling this year
         n_above = int(np.sum(counts > HUMAN_THRESHOLD))
         if n_above:
-            ax.text(i, y_max * 0.985, str(n_above),
-                    ha="center", va="top", fontsize=8.5, color=WARNING,
-                    fontfamily=BODY_SEMI, zorder=5)
+            ax_bottom.text(i, y_max_dist * 0.985, str(n_above),
+                           ha="center", va="top", fontsize=8, color=WARNING,
+                           fontfamily=BODY_SEMI, zorder=5)
 
     # Threshold reference lines
-    ax.axhline(HUMAN_THRESHOLD, color=TEAL, lw=0.9,
-               ls=(0, (5, 4)), alpha=0.80, zorder=2)
-    ax.axhline(HYPERPROLIFIC_THRESHOLD, color=RED_HOT, lw=0.9,
-               ls=(0, (5, 4)), alpha=0.80, zorder=2)
-    ax.text(len(years) - 0.60, HUMAN_THRESHOLD + y_max * 0.012,
-            f"{HUMAN_THRESHOLD}  human ceiling",
-            color=TEAL, fontsize=8, va="bottom", ha="right", fontfamily=BODY_SEMI)
-    ax.text(len(years) - 0.60, HYPERPROLIFIC_THRESHOLD + y_max * 0.012,
-            f"{HYPERPROLIFIC_THRESHOLD}  hyperprolific",
-            color=RED_HOT, fontsize=8, va="bottom", ha="right", fontfamily=BODY_SEMI)
+    ax_bottom.axhline(HUMAN_THRESHOLD, color=TEAL, lw=0.9,
+                      ls=(0, (5, 4)), alpha=0.80, zorder=2)
+    ax_bottom.axhline(HYPERPROLIFIC_THRESHOLD, color=RED_HOT, lw=0.9,
+                      ls=(0, (5, 4)), alpha=0.80, zorder=2)
+    ax_bottom.text(len(years) - 0.60, HUMAN_THRESHOLD + y_max_dist * 0.012,
+                   f"{HUMAN_THRESHOLD}  ceiling",
+                   color=TEAL, fontsize=7.5, va="bottom", ha="right", fontfamily=BODY_SEMI)
+    ax_bottom.text(len(years) - 0.60, HYPERPROLIFIC_THRESHOLD + y_max_dist * 0.012,
+                   f"{HYPERPROLIFIC_THRESHOLD}  hyper",
+                   color=RED_HOT, fontsize=7.5, va="bottom", ha="right", fontfamily=BODY_SEMI)
 
-    # ── Journal legend (top-10 only) ─────────────────────────────────────────
+    ax_bottom.set_xticks(range(len(years)))
+    ax_bottom.set_xticklabels([str(y) for y in years], fontfamily=DISPLAY, fontsize=11, color=TEXT)
+    ax_bottom.set_ylabel("Papers/author/year", fontsize=9, color=TEXT_MUTE,
+                         labelpad=5, fontfamily=BODY_MED)
+
+    # ─ Top panel (over-human rate by journal) ─────────────────────────────
+    ax_top = fig.add_axes([
+        M / FW,
+        (FOOTER_H + BOTTOM_H + PANEL_SPACING) / FH,
+        (FW - 2 * M) / FW,
+        TOP_H / FH,
+    ])
+    ax_top.set_facecolor(BG)
+    for spine in ax_top.spines.values():
+        spine.set_color(BORDER); spine.set_linewidth(0.6)
+    ax_top.tick_params(colors=TEXT_MUTE, labelsize=10, length=3, labelbottom=False)
+    ax_top.grid(axis="y", color=BORDER, alpha=0.55, lw=0.35, zorder=0)
+
+    ax_top.set_xlim(-0.65, len(years) - 0.35)
+    ax_top.set_ylim(0, 100)  # percentage 0-100%
+
+    # Calculate over-human rate per journal per year
+    # over_human_count = #authors where paper_count > 10
+    journal_year_data: dict[tuple[str, int], tuple[int, int]] = {}  # (journal, year) -> (over_human_count, total_count)
+    for row in all_rows:
+        key = (row.get("journal", ""), row["year"])
+        is_over = 1 if row["paper_count"] > HUMAN_THRESHOLD else 0
+        if key not in journal_year_data:
+            journal_year_data[key] = (0, 0)
+        over, total = journal_year_data[key]
+        journal_year_data[key] = (over + is_over, total + 1)
+
+    # Plot lines for top-10 journals only
+    for jname in top10:
+        rates = []
+        for year in years:
+            key = (jname, year)
+            if key in journal_year_data:
+                over, total = journal_year_data[key]
+                rate = 100.0 * over / max(total, 1)
+            else:
+                rate = np.nan  # gap in data for this journal-year
+            rates.append(rate)
+
+        # Plot line with markers, skip NaNs
+        ax_top.plot(range(len(years)), rates, marker="*", markersize=5,
+                    color=jcolor[jname], lw=1.5, alpha=0.85, label=jname,
+                    markerfacecolor=jcolor[jname], markeredgewidth=0, zorder=3)
+
+    ax_top.set_xticks(range(len(years)))
+    ax_top.set_xticklabels([])  # no x-labels on top panel
+    ax_top.set_ylabel("% with >10 papers/yr", fontsize=9, color=TEXT_MUTE,
+                      labelpad=5, fontfamily=BODY_MED)
+
+    # ── Shared legend (top-10 journals) ───────────────────────────────────────
     if top10:
         from matplotlib.lines import Line2D
-        MAX_LBL = 50  # truncate long journal names so the legend stays narrow
+        MAX_LBL = 50  # truncate long journal names
         legend_handles = [
-            Line2D([0], [0], marker="o", color="w",
-                   markerfacecolor=jcolor[j], markersize=7,
+            Line2D([0], [0], marker="*", color="w", markerfacecolor=jcolor[j],
+                   markersize=5, lw=1.5, markeredgewidth=0,
                    label=j if len(j) <= MAX_LBL else j[:MAX_LBL - 1] + "…")
             for j in top10
         ]
-        leg = ax.legend(
+        leg = ax_top.legend(
             handles=legend_handles,
             title="Top-10 journals",
-            title_fontsize=8,
-            fontsize=7.5,
+            title_fontsize=7.5,
+            fontsize=7,
             loc="upper left",
+            bbox_to_anchor=(0.0, 0.98),
             framealpha=0.90,
             edgecolor=BORDER,
             facecolor=BG,
-            borderpad=0.7,
-            labelspacing=0.45,
+            borderpad=0.6,
+            labelspacing=0.35,
         )
         leg.get_title().set_color(TEXT_MUTE)
         for txt in leg.get_texts():
             txt.set_color(TEXT)
             txt.set_fontfamily(BODY_MED)
 
-    ax.set_xticks(range(len(years)))
-    ax.set_xticklabels([str(y) for y in years], fontfamily=DISPLAY, fontsize=12, color=TEXT)
-    ax.set_ylabel("Papers published that year", fontsize=10, color=TEXT_MUTE,
-                  labelpad=6, fontfamily=BODY_MED)
-
     # ── Footer ──────────────────────────────────────────────────────────────
     axf.plot([M, FW - M], [0.90, 0.90], color=TEXT, lw=1.2, zorder=2,
              transform=fig.dpi_scale_trans)
     axf.text(M, 0.68,
-             clean(f"Author-years exceeding the human-plausible ceiling "
-                   f"({HUMAN_THRESHOLD} papers/year). Median per year shown as a horizontal tick."),
-             family=BODY_REG, fontsize=8.5, color=TEXT_MUTE,
+             clean(f"Top: over-human rate = % of ranked authors per journal-year exceeding {HUMAN_THRESHOLD} papers/yr. "
+                   f"Bottom: full distribution median (tick) and counts above ceiling (annotated)."),
+             family=BODY_REG, fontsize=8, color=TEXT_MUTE,
              ha="left", va="top", transform=fig.dpi_scale_trans)
     axf.text(FW - M, 0.68, f"{time.strftime('%B %Y')}",
              family=BODY_MED, fontsize=8.5, color=TEXT_MUTE,
@@ -784,6 +879,7 @@ def main():
     topic = meta_block.get("name", "Computer Science")
     print(f"[venues] {Path(args.venues).name} → scope: {topic}")
 
+    slug_by_name = build_slug_map(venues)
     items = list(venues.items())
     if args.only:
         patterns = [p.lower() for p in args.only]
@@ -800,7 +896,7 @@ def main():
 
     with cf.ThreadPoolExecutor(max_workers=args.workers) as ex:
         futures = {
-            ex.submit(run_one, name, meta["id"], args.start, args.end,
+            ex.submit(run_one, name, meta["id"], slug_by_name[name], args.start, args.end,
                       args.refresh, args.from_csv,
                       args.hyperprolific_multiplier): name
             for name, meta in items

@@ -30,6 +30,7 @@ import argparse
 import csv
 import json
 import math
+import re
 import sys
 import textwrap
 import time
@@ -157,6 +158,48 @@ def pick_journal(venues: dict, query: str | None, source_id: str | None, name: s
             sys.exit(1)
         k = matches[0]
     return venues[k]["id"].replace("https://openalex.org/", ""), k
+
+
+def slugify(name: str) -> str:
+    """Base slug (not guaranteed unique across all journals)."""
+    s = name.lower().replace("ieee transactions on ", "").replace("ieee ", "")
+    s = re.sub(r"[^a-z0-9]+", "_", s).strip("_")
+    return s or "journal"
+
+
+def _sid_suffix(source_id: str) -> str:
+    sid = source_id.replace("https://openalex.org/", "").strip().lower()
+    sid = re.sub(r"[^a-z0-9]+", "", sid)
+    sid = sid.lstrip("s")
+    return f"s{sid}" if sid else "sunknown"
+
+
+def build_slug_map(venues: dict[str, dict]) -> dict[str, str]:
+    """Resolve deterministic, collision-safe slugs for all known venues."""
+    grouped: dict[str, list[tuple[str, str]]] = {}
+    for name, meta in venues.items():
+        base = slugify(name)
+        sid = str(meta.get("id", "")).replace("https://openalex.org/", "").strip()
+        grouped.setdefault(base, []).append((name, sid))
+
+    resolved: dict[str, str] = {}
+    used: set[str] = set()
+    for base, rows in grouped.items():
+        if len(rows) == 1:
+            name, _sid = rows[0]
+            resolved[name] = base
+            used.add(base)
+            continue
+
+        for name, sid in sorted(rows, key=lambda t: t[0].lower()):
+            candidate = f"{base}_{_sid_suffix(sid)}"
+            i = 2
+            while candidate in used:
+                candidate = f"{base}_{_sid_suffix(sid)}_{i}"
+                i += 1
+            resolved[name] = candidate
+            used.add(candidate)
+    return resolved
 
 
 # ----------------------------------------------------------------------------
@@ -668,7 +711,7 @@ def render_infographic(rows: list[dict], journal: str, years: list[int],
                 ha="center", va="top", transform=fig.dpi_scale_trans)
 
     legend_text_x = demo_x + 5 * 0.95 + 0.10 - 0.5
-    ax.text(legend_text_x, demo_y + 0.1,
+    ax.text(legend_text_x, demo_y + 0.05,
             "Disc size scales with papers published that year; rank runs top-to-bottom.",
             family=SERIF, style="italic", fontsize=9.5, color=TEXT,
             ha="left", va="center", transform=fig.dpi_scale_trans)
@@ -755,9 +798,8 @@ def main():
     print(f"\n[select] {journal_name}  →  S{source_id.lstrip('S')}")
 
     years = list(range(args.start, args.end + 1))
-    slug = (args.out or journal_name.lower()
-            .replace("ieee transactions on ", "")
-            .replace(" ", "_").replace("/", "_"))
+    slug_map = build_slug_map(venues)
+    slug = args.out or slug_map.get(journal_name, slugify(journal_name))
     csv_path = OUTPUT_DIR / f"{slug}_top20_authors_{args.start}_{args.end}.csv"
 
     if args.from_csv and csv_path.exists():
