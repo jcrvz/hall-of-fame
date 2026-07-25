@@ -264,14 +264,14 @@ def render_cover(path: Path, journal_count: int, start: int, end: int,
 
     # Top rule
     ax.plot([M, FW - M], [FH - 0.55, FH - 0.55], color=TEXT, lw=1.2)
-    ax.text(M, FH - 0.85, f"SCIENTOMETRICS · JOURNALS IN {topic.upper()}",
+    ax.text(M, FH - 0.85, f"A DECADE OF {topic.upper()} JOURNALS",
             family=BODY_SEMI, fontsize=10, color=TEAL,
             ha="left", va="top", transform=fig.dpi_scale_trans)
 
     # Hero (centred block)
-    ax.text(M, FH - 4.2, "The Most\nProductive\nVoices",
-            family=DISPLAY, fontweight="bold", fontsize=110, color=TEXT,
-            ha="left", va="top", linespacing=0.92, transform=fig.dpi_scale_trans)
+    ax.text(M, FH - 4.2, "The Most\n(Hyper-)Productive\nVoices",
+            family=DISPLAY, fontweight="bold", fontsize=56, color=TEXT,
+            ha="left", va="center", linespacing=1.1, transform=fig.dpi_scale_trans)
 
     # Editorial deck
     import textwrap as _tw
@@ -518,7 +518,7 @@ def render_summary_plot(path: Path, all_rows: list[dict], years: list[int],
     axf.plot([M, FW - M], [FH - 0.55, FH - 0.55], color=TEXT, lw=1.2, zorder=2,
              transform=fig.dpi_scale_trans)
     axf.text(M, FH - 0.85,
-             f"SCIENTOMETRICS · {topic.upper()} · PRODUCTIVITY OVERVIEW",
+             f"PRODUCTIVITY OVERVIEW IN {topic.upper()} JOURNALS",
              family=BODY_SEMI, fontsize=9, color=TEAL,
              ha="left", va="top", transform=fig.dpi_scale_trans)
     axf.text(M, FH - 1.40, "Hyperprolific\nAuthors at a Glance",
@@ -855,7 +855,7 @@ def main():
                     help="Parallel journals (keep <=3 to be polite to OpenAlex)")
     ap.add_argument("--hyperprolific-multiplier", type=int, default=2,
                     help="Hyperprolific threshold = N × human ceiling "
-                         "(default 3 → 30 papers/year). "
+                         "(default 2 → 20 papers/year). "
                          "Ioannidis 2018 biomedical equivalent is 7.")
     ap.add_argument("--refresh", action="store_true", help="Rebuild even if PDF exists")
     ap.add_argument("--from-csv", action="store_true",

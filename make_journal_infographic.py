@@ -457,7 +457,7 @@ def make_title(journal: str) -> tuple[str, str]:
     # Preserve the full journal name including prefix to distinguish between
     # IEEE, ACM, and publisher-agnostic journals in the multi-publisher volumes.
     hero = textwrap.fill(journal, width=30)
-    kicker = f"SCIENTOMETRICS :: {journal.upper()}"
+    kicker = f"Top Contributors in {journal.upper()}"
     return kicker, hero
 
 
