@@ -1,0 +1,14 @@
+$ /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/bin/python /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py --source-id S103482838 --name Communications of the ACM --start 2016 --end 2025 --out communications_of_the_acm --hyperprolific-multiplier 2 --from-csv
+
+=== STDOUT ===
+[thresholds] human ceiling=10  hyperprolific=20 (2× ceiling)
+[venues] venues_v2.json · scope: Computer Science · Core IEEE Transactions and leading ACM/publisher journals in Computer Science
+
+[select] Communications of the ACM  →  S103482838
+[csv] Loading cached rows from /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/communications_of_the_acm/communications_of_the_acm_top20_authors_2016_2025.csv
+[csv] Loaded 215 ranking rows; total≈2832
+[render] Saved /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/communications_of_the_acm/communications_of_the_acm_infographic.pdf and /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/communications_of_the_acm/communications_of_the_acm_infographic.png
+
+
+=== STDERR ===
+

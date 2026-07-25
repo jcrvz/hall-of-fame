@@ -1,0 +1,14 @@
+$ /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/bin/python /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py --source-id S157670870 --name IEEE Transactions on Computers --start 2016 --end 2025 --out computers --hyperprolific-multiplier 2 --from-csv
+
+=== STDOUT ===
+[thresholds] human ceiling=10  hyperprolific=20 (2× ceiling)
+[venues] venues_v2.json · scope: Computer Science · Core IEEE Transactions and leading ACM/publisher journals in Computer Science
+
+[select] IEEE Transactions on Computers  →  S157670870
+[csv] Loading cached rows from /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/computers/computers_top20_authors_2016_2025.csv
+[csv] Loaded 200 ranking rows; total≈399
+[render] Saved /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/computers/computers_infographic.pdf and /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/computers/computers_infographic.png
+
+
+=== STDERR ===
+

@@ -1,0 +1,14 @@
+$ /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/bin/python /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py --source-id S2488537894 --name IEEE Transactions on Cognitive and Developmental Systems --start 2016 --end 2025 --out cognitive_and_developmental_systems --hyperprolific-multiplier 2 --from-csv
+
+=== STDOUT ===
+[thresholds] human ceiling=10  hyperprolific=20 (2× ceiling)
+[venues] venues_v2.json · scope: Computer Science · Core IEEE Transactions and leading ACM/publisher journals in Computer Science
+
+[select] IEEE Transactions on Cognitive and Developmental Systems  →  S2488537894
+[csv] Loading cached rows from /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/cognitive_and_developmental_systems/cognitive_and_developmental_systems_top20_authors_2016_2025.csv
+[csv] Loaded 224 ranking rows; total≈1036
+[render] Saved /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/cognitive_and_developmental_systems/cognitive_and_developmental_systems_infographic.pdf and /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/cognitive_and_developmental_systems/cognitive_and_developmental_systems_infographic.png
+
+
+=== STDERR ===
+

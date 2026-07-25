@@ -1,0 +1,14 @@
+$ /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/bin/python /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py --source-id S4210169448 --name IEEE Transactions on Artificial Intelligence --start 2016 --end 2025 --out artificial_intelligence_s4210169448 --hyperprolific-multiplier 2 --from-csv
+
+=== STDOUT ===
+[thresholds] human ceiling=10  hyperprolific=20 (2× ceiling)
+[venues] venues_v2.json · scope: Computer Science · Core IEEE Transactions and leading ACM/publisher journals in Computer Science
+
+[select] IEEE Transactions on Artificial Intelligence  →  S4210169448
+[csv] Loading cached rows from /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/artificial_intelligence_s4210169448/artificial_intelligence_s4210169448_top20_authors_2016_2025.csv
+[csv] Loaded 120 ranking rows; total≈1355
+[render] Saved /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/artificial_intelligence_s4210169448/artificial_intelligence_s4210169448_infographic.pdf and /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/artificial_intelligence_s4210169448/artificial_intelligence_s4210169448_infographic.png
+
+
+=== STDERR ===
+

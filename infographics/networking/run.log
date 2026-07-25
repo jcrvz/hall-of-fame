@@ -1,0 +1,14 @@
+$ /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/bin/python /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py --source-id S5407042750 --name IEEE Transactions on Networking --start 2016 --end 2025 --out networking --hyperprolific-multiplier 2 --from-csv
+
+=== STDOUT ===
+[thresholds] human ceiling=10  hyperprolific=20 (2× ceiling)
+[venues] venues_v2.json · scope: Computer Science · Core IEEE Transactions and leading ACM/publisher journals in Computer Science
+
+[select] IEEE Transactions on Networking  →  S5407042750
+[csv] Loading cached rows from /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/networking/networking_top20_authors_2016_2025.csv
+[csv] Loaded 40 ranking rows; total≈397
+[render] Saved /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/networking/networking_infographic.pdf and /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/networking/networking_infographic.png
+
+
+=== STDERR ===
+

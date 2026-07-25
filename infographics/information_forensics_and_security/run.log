@@ -1,0 +1,14 @@
+$ /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/bin/python /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py --source-id S61310614 --name IEEE Transactions on Information Forensics and Security --start 2016 --end 2025 --out information_forensics_and_security --hyperprolific-multiplier 2 --from-csv
+
+=== STDOUT ===
+[thresholds] human ceiling=10  hyperprolific=20 (2× ceiling)
+[venues] venues_v2.json · scope: Computer Science · Core IEEE Transactions and leading ACM/publisher journals in Computer Science
+
+[select] IEEE Transactions on Information Forensics and Security  →  S61310614
+[csv] Loading cached rows from /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/information_forensics_and_security/information_forensics_and_security_top20_authors_2016_2025.csv
+[csv] Loaded 211 ranking rows; total≈3950
+[render] Saved /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/information_forensics_and_security/information_forensics_and_security_infographic.pdf and /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/information_forensics_and_security/information_forensics_and_security_infographic.png
+
+
+=== STDERR ===
+

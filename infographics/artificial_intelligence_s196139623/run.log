@@ -1,0 +1,18 @@
+$ /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/bin/python /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py --source-id S196139623 --name Artificial Intelligence --start 2016 --end 2025 --out artificial_intelligence_s196139623 --hyperprolific-multiplier 2 --from-csv
+
+=== STDOUT ===
+[thresholds] human ceiling=10  hyperprolific=20 (2× ceiling)
+[venues] venues_v2.json · scope: Computer Science · Core IEEE Transactions and leading ACM/publisher journals in Computer Science
+
+[select] Artificial Intelligence  →  S196139623
+[csv] Loading cached rows from /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/artificial_intelligence_s196139623/artificial_intelligence_s196139623_top20_authors_2016_2025.csv
+[csv] Loaded 203 ranking rows; total≈934
+[render] Saved /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/artificial_intelligence_s196139623/artificial_intelligence_s196139623_infographic.pdf and /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/artificial_intelligence_s196139623/artificial_intelligence_s196139623_infographic.png
+
+
+=== STDERR ===
+/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py:758: UserWarning: Glyph 132 (\x84) missing from font(s) Inter Medium.
+  fig.savefig(out_pdf, facecolor=BG)
+/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py:759: UserWarning: Glyph 132 (\x84) missing from font(s) Inter Medium.
+  fig.savefig(out_png, facecolor=BG, dpi=300)
+

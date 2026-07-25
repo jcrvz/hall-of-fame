@@ -1,0 +1,14 @@
+$ /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/bin/python /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py --source-id S121920818 --name Data Mining and Knowledge Discovery --start 2016 --end 2025 --out data_mining_and_knowledge_discovery --hyperprolific-multiplier 2 --from-csv
+
+=== STDOUT ===
+[thresholds] human ceiling=10  hyperprolific=20 (2× ceiling)
+[venues] venues_v2.json · scope: Computer Science · Core IEEE Transactions and leading ACM/publisher journals in Computer Science
+
+[select] Data Mining and Knowledge Discovery  →  S121920818
+[csv] Loading cached rows from /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/data_mining_and_knowledge_discovery/data_mining_and_knowledge_discovery_top20_authors_2016_2025.csv
+[csv] Loaded 200 ranking rows; total≈691
+[render] Saved /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/data_mining_and_knowledge_discovery/data_mining_and_knowledge_discovery_infographic.pdf and /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/data_mining_and_knowledge_discovery/data_mining_and_knowledge_discovery_infographic.png
+
+
+=== STDERR ===
+
