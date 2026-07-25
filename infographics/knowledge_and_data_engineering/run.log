@@ -1,12 +1,35 @@
-$ /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/bin/python /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py --source-id S30698027 --name IEEE Transactions on Knowledge and Data Engineering --start 2016 --end 2025 --out knowledge_and_data_engineering --hyperprolific-multiplier 2 --from-csv
+$ /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/bin/python /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py --source-id S30698027 --name IEEE Transactions on Knowledge and Data Engineering --start 2016 --end 2025 --out knowledge_and_data_engineering --hyperprolific-multiplier 2
 
 === STDOUT ===
 [thresholds] human ceiling=10  hyperprolific=20 (2× ceiling)
 [venues] venues_v2.json · scope: Computer Science · Core IEEE Transactions and leading ACM/publisher journals in Computer Science
 
 [select] IEEE Transactions on Knowledge and Data Engineering  →  S30698027
-[csv] Loading cached rows from /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/knowledge_and_data_engineering/knowledge_and_data_engineering_top20_authors_2016_2025.csv
-[csv] Loaded 203 ranking rows; total≈600
+[fetch] Downloading works for source S30698027 (2016-2025)…
+  … 200/3842 works
+  … 400/3842 works
+  … 600/3842 works
+  … 800/3842 works
+  … 1000/3842 works
+  … 1200/3842 works
+  … 1400/3842 works
+  … 1600/3842 works
+  … 1800/3842 works
+  … 2000/3842 works
+  … 2200/3842 works
+  … 2400/3842 works
+  … 2600/3842 works
+  … 2800/3842 works
+  … 3000/3842 works
+  … 3200/3842 works
+  … 3400/3842 works
+  … 3600/3842 works
+  … 3800/3842 works
+  … 3842/3842 works
+[fetch] Wrote 3842 works to /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/knowledge_and_data_engineering/works_cache_v2/S30698027.jsonl
+[aggregate] 3829 papers kept, 1 skipped (masthead/>30 authors)
+[aggregate] 240 ranking rows across 10 years
+[csv] Wrote /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/knowledge_and_data_engineering/knowledge_and_data_engineering_top20_authors_2016_2025.csv
 [render] Saved /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/knowledge_and_data_engineering/knowledge_and_data_engineering_infographic.pdf and /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/knowledge_and_data_engineering/knowledge_and_data_engineering_infographic.png
 
 

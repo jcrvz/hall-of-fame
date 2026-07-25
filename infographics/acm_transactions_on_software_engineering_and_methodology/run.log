@@ -1,12 +1,21 @@
-$ /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/bin/python /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py --source-id S142627899 --name ACM Transactions on Software Engineering and Methodology --start 2016 --end 2025 --out acm_transactions_on_software_engineering_and_methodology --hyperprolific-multiplier 2 --from-csv
+$ /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/bin/python /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py --source-id S142627899 --name ACM Transactions on Software Engineering and Methodology --start 2016 --end 2025 --out acm_transactions_on_software_engineering_and_methodology --hyperprolific-multiplier 2
 
 === STDOUT ===
 [thresholds] human ceiling=10  hyperprolific=20 (2× ceiling)
 [venues] venues_v2.json · scope: Computer Science · Core IEEE Transactions and leading ACM/publisher journals in Computer Science
 
 [select] ACM Transactions on Software Engineering and Methodology  →  S142627899
-[csv] Loading cached rows from /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/acm_transactions_on_software_engineering_and_methodology/acm_transactions_on_software_engineering_and_methodology_top20_authors_2016_2025.csv
-[csv] Loaded 207 ranking rows; total≈1123
+[fetch] Downloading works for source S142627899 (2016-2025)…
+  … 200/1123 works
+  … 400/1123 works
+  … 600/1123 works
+  … 800/1123 works
+  … 1000/1123 works
+  … 1123/1123 works
+[fetch] Wrote 1123 works to /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/acm_transactions_on_software_engineering_and_methodology/works_cache_v2/S142627899.jsonl
+[aggregate] 1123 papers kept, 0 skipped (masthead/>30 authors)
+[aggregate] 207 ranking rows across 10 years
+[csv] Wrote /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/acm_transactions_on_software_engineering_and_methodology/acm_transactions_on_software_engineering_and_methodology_top20_authors_2016_2025.csv
 [render] Saved /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/acm_transactions_on_software_engineering_and_methodology/acm_transactions_on_software_engineering_and_methodology_infographic.pdf and /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/acm_transactions_on_software_engineering_and_methodology/acm_transactions_on_software_engineering_and_methodology_infographic.png
 
 

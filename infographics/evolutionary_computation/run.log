@@ -1,12 +1,22 @@
-$ /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/bin/python /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py --source-id S93787993 --name IEEE Transactions on Evolutionary Computation --start 2016 --end 2025 --out evolutionary_computation --hyperprolific-multiplier 2 --from-csv
+$ /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/bin/python /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py --source-id S93787993 --name IEEE Transactions on Evolutionary Computation --start 2016 --end 2025 --out evolutionary_computation --hyperprolific-multiplier 2
 
 === STDOUT ===
 [thresholds] human ceiling=10  hyperprolific=20 (2× ceiling)
 [venues] venues_v2.json · scope: Computer Science · Core IEEE Transactions and leading ACM/publisher journals in Computer Science
 
 [select] IEEE Transactions on Evolutionary Computation  →  S93787993
-[csv] Loading cached rows from /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/evolutionary_computation/evolutionary_computation_top20_authors_2016_2025.csv
-[csv] Loaded 219 ranking rows; total≈1136
+[fetch] Downloading works for source S93787993 (2016-2025)…
+  … 200/1225 works
+  … 400/1225 works
+  … 600/1225 works
+  … 800/1225 works
+  … 1000/1225 works
+  … 1200/1225 works
+  … 1225/1225 works
+[fetch] Wrote 1225 works to /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/evolutionary_computation/works_cache_v2/S93787993.jsonl
+[aggregate] 1136 papers kept, 0 skipped (masthead/>30 authors)
+[aggregate] 219 ranking rows across 10 years
+[csv] Wrote /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/evolutionary_computation/evolutionary_computation_top20_authors_2016_2025.csv
 [render] Saved /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/evolutionary_computation/evolutionary_computation_infographic.pdf and /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/evolutionary_computation/evolutionary_computation_infographic.png
 
 

@@ -1,12 +1,33 @@
-$ /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/bin/python /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py --source-id S100835903 --name IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems --start 2016 --end 2025 --out computer_aided_design_of_integrated_circuits_and_systems --hyperprolific-multiplier 2 --from-csv
+$ /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/bin/python /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py --source-id S100835903 --name IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems --start 2016 --end 2025 --out computer_aided_design_of_integrated_circuits_and_systems --hyperprolific-multiplier 2
 
 === STDOUT ===
 [thresholds] human ceiling=10  hyperprolific=20 (2× ceiling)
 [venues] venues_v2.json · scope: Computer Science · Core IEEE Transactions and leading ACM/publisher journals in Computer Science
 
 [select] IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems  →  S100835903
-[csv] Loading cached rows from /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/computer_aided_design_of_integrated_circuits_and_systems/computer_aided_design_of_integrated_circuits_and_systems_top20_authors_2016_2025.csv
-[csv] Loaded 227 ranking rows; total≈3359
+[fetch] Downloading works for source S100835903 (2016-2025)…
+  … 200/3446 works
+  … 400/3446 works
+  … 600/3446 works
+  … 800/3446 works
+  … 1000/3446 works
+  … 1200/3446 works
+  … 1400/3446 works
+  … 1600/3446 works
+  … 1800/3446 works
+  … 2000/3446 works
+  … 2200/3446 works
+  … 2400/3446 works
+  … 2600/3446 works
+  … 2800/3446 works
+  … 3000/3446 works
+  … 3200/3446 works
+  … 3400/3446 works
+  … 3446/3446 works
+[fetch] Wrote 3446 works to /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/computer_aided_design_of_integrated_circuits_and_systems/works_cache_v2/S100835903.jsonl
+[aggregate] 3359 papers kept, 0 skipped (masthead/>30 authors)
+[aggregate] 227 ranking rows across 10 years
+[csv] Wrote /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/computer_aided_design_of_integrated_circuits_and_systems/computer_aided_design_of_integrated_circuits_and_systems_top20_authors_2016_2025.csv
 [render] Saved /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/computer_aided_design_of_integrated_circuits_and_systems/computer_aided_design_of_integrated_circuits_and_systems_infographic.pdf and /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/computer_aided_design_of_integrated_circuits_and_systems/computer_aided_design_of_integrated_circuits_and_systems_infographic.png
 
 

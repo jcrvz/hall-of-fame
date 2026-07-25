@@ -1,12 +1,16 @@
-$ /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/bin/python /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py --source-id S41449414 --name ACM Transactions on Programming Languages and Systems --start 2016 --end 2025 --out acm_transactions_on_programming_languages_and_systems --hyperprolific-multiplier 2 --from-csv
+$ /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/bin/python /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py --source-id S41449414 --name ACM Transactions on Programming Languages and Systems --start 2016 --end 2025 --out acm_transactions_on_programming_languages_and_systems --hyperprolific-multiplier 2
 
 === STDOUT ===
 [thresholds] human ceiling=10  hyperprolific=20 (2× ceiling)
 [venues] venues_v2.json · scope: Computer Science · Core IEEE Transactions and leading ACM/publisher journals in Computer Science
 
 [select] ACM Transactions on Programming Languages and Systems  →  S41449414
-[csv] Loading cached rows from /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/acm_transactions_on_programming_languages_and_systems/acm_transactions_on_programming_languages_and_systems_top20_authors_2016_2025.csv
-[csv] Loaded 200 ranking rows; total≈186
+[fetch] Downloading works for source S41449414 (2016-2025)…
+  … 186/186 works
+[fetch] Wrote 186 works to /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/acm_transactions_on_programming_languages_and_systems/works_cache_v2/S41449414.jsonl
+[aggregate] 186 papers kept, 0 skipped (masthead/>30 authors)
+[aggregate] 200 ranking rows across 10 years
+[csv] Wrote /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/acm_transactions_on_programming_languages_and_systems/acm_transactions_on_programming_languages_and_systems_top20_authors_2016_2025.csv
 [render] Saved /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/acm_transactions_on_programming_languages_and_systems/acm_transactions_on_programming_languages_and_systems_infographic.pdf and /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/acm_transactions_on_programming_languages_and_systems/acm_transactions_on_programming_languages_and_systems_infographic.png
 
 

@@ -1,12 +1,36 @@
-$ /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/bin/python /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py --source-id S61310614 --name IEEE Transactions on Information Forensics and Security --start 2016 --end 2025 --out information_forensics_and_security --hyperprolific-multiplier 2 --from-csv
+$ /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/bin/python /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py --source-id S61310614 --name IEEE Transactions on Information Forensics and Security --start 2016 --end 2025 --out information_forensics_and_security --hyperprolific-multiplier 2
 
 === STDOUT ===
 [thresholds] human ceiling=10  hyperprolific=20 (2× ceiling)
 [venues] venues_v2.json · scope: Computer Science · Core IEEE Transactions and leading ACM/publisher journals in Computer Science
 
 [select] IEEE Transactions on Information Forensics and Security  →  S61310614
-[csv] Loading cached rows from /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/information_forensics_and_security/information_forensics_and_security_top20_authors_2016_2025.csv
-[csv] Loaded 211 ranking rows; total≈3950
+[fetch] Downloading works for source S61310614 (2016-2025)…
+  … 200/4062 works
+  … 400/4062 works
+  … 600/4062 works
+  … 800/4062 works
+  … 1000/4062 works
+  … 1200/4062 works
+  … 1400/4062 works
+  … 1600/4062 works
+  … 1800/4062 works
+  … 2000/4062 works
+  … 2200/4062 works
+  … 2400/4062 works
+  … 2600/4062 works
+  … 2800/4062 works
+  … 3000/4062 works
+  … 3200/4062 works
+  … 3400/4062 works
+  … 3600/4062 works
+  … 3800/4062 works
+  … 4000/4062 works
+  … 4062/4062 works
+[fetch] Wrote 4062 works to /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/information_forensics_and_security/works_cache_v2/S61310614.jsonl
+[aggregate] 3950 papers kept, 0 skipped (masthead/>30 authors)
+[aggregate] 211 ranking rows across 10 years
+[csv] Wrote /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/information_forensics_and_security/information_forensics_and_security_top20_authors_2016_2025.csv
 [render] Saved /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/information_forensics_and_security/information_forensics_and_security_infographic.pdf and /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/information_forensics_and_security/information_forensics_and_security_infographic.png
 
 

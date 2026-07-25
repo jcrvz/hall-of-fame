@@ -1,12 +1,17 @@
-$ /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/bin/python /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py --source-id S90119964 --name ACM Transactions on Database Systems --start 2016 --end 2025 --out acm_transactions_on_database_systems --hyperprolific-multiplier 2 --from-csv
+$ /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/bin/python /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py --source-id S90119964 --name ACM Transactions on Database Systems --start 2016 --end 2025 --out acm_transactions_on_database_systems --hyperprolific-multiplier 2
 
 === STDOUT ===
 [thresholds] human ceiling=10  hyperprolific=20 (2× ceiling)
 [venues] venues_v2.json · scope: Computer Science · Core IEEE Transactions and leading ACM/publisher journals in Computer Science
 
 [select] ACM Transactions on Database Systems  →  S90119964
-[csv] Loading cached rows from /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/acm_transactions_on_database_systems/acm_transactions_on_database_systems_top20_authors_2016_2025.csv
-[csv] Loaded 200 ranking rows; total≈202
+[fetch] Downloading works for source S90119964 (2016-2025)…
+  … 200/202 works
+  … 202/202 works
+[fetch] Wrote 202 works to /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/acm_transactions_on_database_systems/works_cache_v2/S90119964.jsonl
+[aggregate] 202 papers kept, 0 skipped (masthead/>30 authors)
+[aggregate] 200 ranking rows across 10 years
+[csv] Wrote /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/acm_transactions_on_database_systems/acm_transactions_on_database_systems_top20_authors_2016_2025.csv
 [render] Saved /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/acm_transactions_on_database_systems/acm_transactions_on_database_systems_infographic.pdf and /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/acm_transactions_on_database_systems/acm_transactions_on_database_systems_infographic.png
 
 

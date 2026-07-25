@@ -1,107 +1,163 @@
-# Journal Infographic Pipeline
+# Hall of Fame: Journal Author Infographics
 
-End-to-end tool: pick an IEEE (or any OpenAlex-indexed) journal, fetch its
-papers, aggregate top-20 authors per year, and render a publication-quality
-infographic (PDF + PNG).
+Generate publication-ready infographics from OpenAlex data that show the top authors per year for a journal, then optionally combine many journals into a single bound PDF volume.
 
-## Contents
+This repository includes both the pipeline code and generated outputs under `infographics/`.
 
+## Example outputs (already committed)
+
+- Full multi-journal volume: `infographics/all_journals_infographic.pdf`
+- Per-journal status/index: `infographics/INDEX.md`
+- Single journal example: `infographics/evolutionary_computation/evolutionary_computation_infographic.pdf`
+
+## What this project does
+
+- Runs a 4-stage single-journal pipeline: pick venue -> fetch works -> aggregate top authors -> render infographic.
+- Runs a batch pipeline over all venues in `venues_v2.json` and merges pages into one PDF with cover, TOC, and summary.
+- Caches raw OpenAlex responses as JSONL for repeatable reruns.
+- Produces deterministic output naming and slug behavior across scripts.
+
+## Repository layout
+
+```text
+hall-of-fame/
+├── make_journal_infographic.py     # Single-journal pipeline
+├── run_all_journals.py             # Batch runner + merged volume builder
+├── venues_v2.json                  # Venue metadata (OpenAlex source IDs)
+├── bad_works.txt                   # Known records to exclude
+├── fonts/                          # Bundled fonts used in rendering
+├── download_fonts.sh               # Re-download fonts if needed
+├── infographics/                   # Generated outputs (committed in this repo)
+└── README.md
 ```
-journal_infographic_bundle/
-├── make_journal_infographic.py   # Single-journal pipeline (select → fetch → aggregate → render)
-├── run_all_journals.py           # Meta-runner: all journals + merged PDF volume
-├── venues_v2.json                 # 34 core CS IEEE Transactions with OpenAlex IDs
-├── bad_works.txt                  # 359 masthead/front-matter work IDs to exclude
-├── fonts/                         # 9 TTFs: DM Sans, Inter, Source Serif 4
-├── download_fonts.sh              # Fallback: re-download fonts from jsDelivr
-└── README.md                      # This file
+
+## Requirements
+
+- Python `>=3.11`
+- Dependencies: `matplotlib`, `requests`, `pypdf`, `numpy`, `seaborn`
+
+Install with pip:
+
+```bash
+python3 -m pip install -e .
+```
+
+Or without editable mode:
+
+```bash
+python3 -m pip install matplotlib requests pypdf numpy seaborn
 ```
 
 ## Quick start
 
+Single journal:
+
 ```bash
-# 1. Install dependencies
-pip install matplotlib requests pypdf
-
-# 2. Single journal
-python3 make_journal_infographic.py                       # interactive picker
-python3 make_journal_infographic.py --journal TEVC
-python3 make_journal_infographic.py --source-id S12345678 --name "Any Journal"
-
-# 3. Every journal in venues_v2.json, merged into one PDF
-python3 run_all_journals.py                               # ~5-10 min, 34 journals
-python3 run_all_journals.py --only Haptics Evolutionary   # subset by substring
-python3 run_all_journals.py --workers 3 --refresh
+python3 make_journal_infographic.py
+python3 make_journal_infographic.py --journal "Evolutionary Computation"
+python3 make_journal_infographic.py --journal "Evolutionary Computation" --start 2020 --end 2024
 ```
 
-All outputs of the meta-runner go into `infographics/`:
+Batch run (all venues in `venues_v2.json`):
 
-```
-infographics/
-├── <slug>/
-│   ├── <slug>_infographic.pdf      # single-page PDF per journal
-│   ├── <slug>_infographic.png
-│   ├── <slug>_top20_authors_*.csv
-│   ├── works_cache_v2/             # cached OpenAlex data
-│   └── run.log
-├── all_journals_infographic.pdf    # merged bound volume (one page per journal)
-└── INDEX.md                         # table of contents with status
+```bash
+python3 run_all_journals.py
+python3 run_all_journals.py --only Haptics Evolutionary --workers 2
+python3 run_all_journals.py --refresh --only Haptics --workers 1
 ```
 
-## CLI options
+Fast re-render from existing CSVs (skip network+aggregation when CSV is present):
 
-| Flag | Meaning |
-|------|---------|
-| `--journal STR` | Substring or acronym match against `venues_v2.json` |
-| `--source-id STR` | OpenAlex source ID (e.g. `S93787993` for TEVC). Works for any venue |
-| `--name STR` | Display name — required if `--source-id` isn't in `venues_v2.json` |
-| `--start YEAR` | Start year, inclusive (default 2016) |
-| `--end YEAR` | End year, inclusive (default 2025) |
-| `--refresh` | Force re-download even if cache exists |
-| `--out STR` | Output filename stem (default derived from journal name) |
+```bash
+python3 make_journal_infographic.py --journal "Evolutionary Computation" --from-csv
+python3 run_all_journals.py --from-csv
+```
 
-## Outputs (per run)
+## CLI reference
 
-- `<slug>_top20_authors_<start>_<end>.csv` — flat data table
-- `<slug>_infographic.pdf` — vector, embedded fonts
-- `<slug>_infographic.png` — 300 DPI raster
+### `make_journal_infographic.py`
 
-## How it works
+| Flag | Description |
+|---|---|
+| `--venues PATH` | Path to venues metadata JSON (default resolves to `venues_v2.json`) |
+| `--journal STR` | Journal name substring (for example `Evolutionary Computation`) |
+| `--source-id STR` | OpenAlex source ID (for example `S93787993`) |
+| `--name STR` | Optional display name when using `--source-id` |
+| `--start YEAR` | Start year, inclusive (default: `2016`) |
+| `--end YEAR` | End year, inclusive (default: `2025`) |
+| `--hyperprolific-multiplier INT` | Multiplier over 10 papers/year for hot-zone coloring (default: `2`) |
+| `--refresh` | Force re-download even when cache exists |
+| `--from-csv` | Re-render from `<slug>_top20_authors_<start>_<end>.csv` if present |
+| `--out STR` | Output stem (default derived from slug) |
 
-1. **Select** — picks journal from `venues_v2.json` or uses a direct OpenAlex ID.
-2. **Fetch** — downloads all `type:article` works for the selected source in the
-   year range via the OpenAlex REST API (cursor pagination, 200/page). Caches
-   to `works_cache_v2/<source_id>.jsonl`.
-3. **Aggregate** — for each year, counts authorship positions, skips records
-   with >30 authors (IEEE front-matter artefacts) and any IDs in
-   `bad_works.txt`. Applies dense ranking, takes top-20 with ties extending
-   past the cutoff.
-4. **Render** — builds the infographic with matplotlib.
+### `run_all_journals.py`
 
-## Finding OpenAlex source IDs for other journals
+| Flag | Description |
+|---|---|
+| `--venues PATH` | Path to venues metadata JSON |
+| `--start YEAR` | Start year, inclusive (default: `2016`) |
+| `--end YEAR` | End year, inclusive (default: `2025`) |
+| `--workers INT` | Parallel workers for journal runs (default: `2`) |
+| `--hyperprolific-multiplier INT` | Same threshold logic used in individual rendering (default: `2`) |
+| `--refresh` | Rebuild even when journal PDF already exists |
+| `--from-csv` | Re-render journals from existing CSVs when available |
+| `--fail-fast` | Stop immediately on the first journal failure |
+| `--only [STR ...]` | Restrict run to journals matching any provided substring |
 
-If your journal isn't in `venues_v2.json`:
+## Output contract
 
-1. Go to <https://api.openalex.org/sources?search=YOUR+JOURNAL+NAME>
-2. Copy the `id` field (looks like `https://openalex.org/S1234567`)
+Per journal (`infographics/<slug>/` in batch mode):
+
+- `<slug>_top20_authors_<start>_<end>.csv`
+- `<slug>_infographic.pdf`
+- `<slug>_infographic.png`
+- `works_cache_v2/<source_id>.jsonl`
+- `run.log`
+
+Batch output (`infographics/`):
+
+- `all_journals_infographic.pdf` (cover + TOC + summary + journal pages)
+- `INDEX.md` (status table and relative PDF paths)
+
+## Methodology (important)
+
+- Data source: OpenAlex `works` endpoint with `type:article` and cursor pagination.
+- Input fields fetched: `id`, `publication_year`, `type`, `authorships`.
+- Works are excluded if either:
+  - Work ID appears in `bad_works.txt`, or
+  - Authorship list has more than 30 authors (masthead/front-matter heuristic).
+- Ranking is dense per year with top-20 cutoff plus tie extension.
+- If tie extension would exceed 30 rows for a year, fallback is strict first 20.
+
+## Reproducibility notes
+
+- Cache files in `works_cache_v2/` are the reproducibility boundary for fetched data.
+- Venue slug logic is shared across both scripts; keep it aligned when refactoring.
+- `run_all_journals.py` parses specific `run.log` markers to compute paper totals in merged outputs; preserve those log strings if changing pipeline logs.
+- Typography/palette design tokens are duplicated across scripts; update both files together if you change style.
+
+## Using journals not listed in `venues_v2.json`
+
+1. Query OpenAlex sources, for example:
+   - <https://api.openalex.org/sources?search=YOUR+JOURNAL+NAME>
+2. Copy the source ID (`S...`).
 3. Run:
-   ```bash
-   python3 make_journal_infographic.py --source-id S1234567 --name "Your Journal"
-   ```
 
-## Re-downloading fonts
+```bash
+python3 make_journal_infographic.py --source-id S1234567 --name "Your Journal"
+```
 
-If `fonts/` is missing or corrupted:
+## Configuration tips
+
+- Update `OPENALEX_MAILTO` in `make_journal_infographic.py` to your own email for OpenAlex polite-pool requests.
+- If font files are missing, run:
 
 ```bash
 bash download_fonts.sh
 ```
 
-## Notes
+## Known limitations
 
-- OpenAlex has no hard rate limit for polite use — the script includes your
-  email in the request for the "polite pool". Edit `OPENALEX_MAILTO` in the
-  script to your own address.
-- Expect ~1 MB–8 MB per journal shard in `works_cache_v2/`.
-- Fonts are TTFs embedded directly in the PDF (subset 42), so the PDF renders
-  identically on any machine without font installation.
+- The `>30` authors filter is heuristic; some legitimate large-team papers may be removed.
+- Output depends on OpenAlex index state at fetch time; reruns at later dates may differ unless cache is reused.
+- There is no formal automated test suite in this repository; validation is currently done via representative single and batch runs.

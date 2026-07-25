@@ -209,8 +209,12 @@ def fetch_works(source_id: str, start_year: int, end_year: int, refresh: bool = 
     """Download all 'article' works for this source in [start, end] and cache as JSONL."""
     shard = CACHE_DIR / f"{source_id}.jsonl"
     if shard.exists() and not refresh:
-        print(f"[cache] Using cached {shard} ({shard.stat().st_size//1024} KB)")
-        return shard
+        size_kb = shard.stat().st_size // 1024
+        if shard.stat().st_size == 0:
+            print(f"[cache] Found empty cache shard {shard}; re-fetching.")
+        else:
+            print(f"[cache] Using cached {shard} ({size_kb} KB)")
+            return shard
 
     print(f"[fetch] Downloading works for source {source_id} ({start_year}-{end_year})…")
     base = "https://api.openalex.org/works"
@@ -229,7 +233,8 @@ def fetch_works(source_id: str, start_year: int, end_year: int, refresh: bool = 
     }
 
     got = 0
-    with shard.open("w", encoding="utf-8") as out:
+    tmp_shard = shard.with_suffix(shard.suffix + ".tmp")
+    with tmp_shard.open("w", encoding="utf-8") as out:
         while True:
             r = requests.get(base, params=params, timeout=60)
             if r.status_code != 200:
@@ -248,6 +253,7 @@ def fetch_works(source_id: str, start_year: int, end_year: int, refresh: bool = 
                 break
             params["cursor"] = next_cursor
             time.sleep(0.1)
+    tmp_shard.replace(shard)
     print(f"\n[fetch] Wrote {got} works to {shard}")
     return shard
 
@@ -838,8 +844,11 @@ def main():
     print(f"[aggregate] {total} papers kept, {skipped} skipped (masthead/>30 authors)")
     print(f"[aggregate] {len(rows)} ranking rows across {len(years)} years")
 
+    fieldnames = ["year", "rank", "author_name", "openalex_author_id", "paper_count"]
+    if rows:
+        fieldnames = list(rows[0].keys())
     with csv_path.open("w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+        w = csv.DictWriter(f, fieldnames=fieldnames)
         w.writeheader()
         w.writerows(rows)
     print(f"[csv] Wrote {csv_path}")
