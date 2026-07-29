@@ -4,6 +4,8 @@ Generate publication-ready infographics from OpenAlex data that show the top aut
 
 This repository includes both the pipeline code and generated outputs under `infographics/`.
 
+The recent PDF can be accessed from [HERE](infographics/all_journals_infographic.pdf).
+
 ## Example outputs (already committed)
 
 - Full multi-journal volume: `infographics/all_journals_infographic.pdf`
@@ -15,7 +17,7 @@ This repository includes both the pipeline code and generated outputs under `inf
 - Runs a 4-stage single-journal pipeline: pick venue -> fetch works -> aggregate top authors -> render infographic.
 - Runs a batch pipeline over all venues in `venues_v2.json` and merges pages into one PDF with cover, TOC, and summary.
 - Caches raw OpenAlex responses as JSONL for repeatable reruns.
-- Produces deterministic output naming and slug behavior across scripts.
+- Produces deterministic output naming and slug behaviour across scripts.
 
 ## Repository layout
 
