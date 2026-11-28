@@ -44,6 +44,7 @@ Helper scripts (`_fetch_ci_venues.py`, `_search_ci_names.py`, `_search_ci_more.p
 ## Integrations and external dependencies
 
 - **OpenAlex API:** `https://api.openalex.org/works` with cursor pagination and `select=id,publication_year,type,authorships`. Requests include `OPENALEX_MAILTO` for polite-pool access.
+- **⚠️ OpenAlex API key required (as of late 2026):** cursor pagination past the first page now returns HTTP 401 without a free API key. Register at <https://openalex.org/> and add `api_key` to the params dict in `fetch_works()` in `make_journal_infographic.py`. Existing `works_cache_v2/` caches bypass this entirely.
 - **PDF merge/link:** depends on `pypdf` APIs (`PdfWriter`, `Link`, `RectangleObject`); TOC hyperlink failures are intentionally non-fatal.
 - **Cover/TOC rendering:** uses matplotlib PDF backends (`PdfPages`) in `run_all_journals.py`.
 - **Font files** in `fonts/` are runtime assets; if missing, run `download_fonts.sh` (fallback to matplotlib defaults changes visual fidelity).

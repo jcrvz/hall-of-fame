@@ -209,6 +209,7 @@ Batch output (`infographics/`):
 ## Configuration tips
 
 - Update `OPENALEX_MAILTO` in `make_journal_infographic.py` to your own email for OpenAlex polite-pool requests.
+- **OpenAlex API key (required for fresh fetches):** As of late 2026, OpenAlex requires a free API key for cursor-based pagination past the first page. Without it, `fetch_works` will fail with HTTP 401 after the first 200 results. Register at <https://openalex.org/> and pass the key via the `api_key` parameter in the `fetch_works` request params (or set it as an environment variable). Existing `works_cache_v2/` JSONL caches are unaffected — use `--from-csv` or `--refresh` only when you have a valid key.
 - If font files are missing, run:
 
   ```bash
@@ -217,7 +218,9 @@ Batch output (`infographics/`):
 
 ## Known limitations
 
+- **OpenAlex API key now required** for cursor pagination — fresh data fetches will fail with HTTP 401 without one (see Configuration tips above).
 - The `>30` authors filter is heuristic; some legitimate large-team papers may be removed.
 - Output depends on OpenAlex index state at fetch time; reruns at later dates may differ unless cache is reused.
 - There is no formal automated test suite; validation is done via representative single and batch runs.
 - `analyze_corpus.py` requires `pandas`, which is not currently listed in `pyproject.toml` and must be installed separately if using `pip install -e .` without an extra flag.
+- `--from-csv` must be run from the per-journal subdirectory (or the CSV must exist in the current working directory); running from the repo root without the CSV present falls through to the full pipeline.
