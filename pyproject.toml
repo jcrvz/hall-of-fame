@@ -11,6 +11,7 @@ requires-python = ">=3.11"
 dependencies = [
     "matplotlib>=3.10.8",
     "numpy>=2.4.4",
+    "pandas>=2.2",
     "pypdf>=6.10.2",
     "requests>=2.33.1",
     "seaborn>=0.13.2",
@@ -22,4 +23,3 @@ packages = []
 [project.scripts]
 make-journal-infographic = "make_journal_infographic:main"
 run-all-journals = "run_all_journals:main"
-

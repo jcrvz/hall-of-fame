@@ -1,40 +1,58 @@
 # AGENTS.md
 
 ## Purpose
-- Generate journal-level and all-journals infographic artifacts from OpenAlex data with reproducible layout and file naming.
-- Keep data-fetch, aggregation, and rendering behavior stable unless explicitly changing methodology.
+
+Generate journal-level and all-journals infographic artifacts from OpenAlex data with reproducible layout and file naming. Keep data-fetch, aggregation, and rendering behaviour stable unless explicitly changing methodology.
 
 ## Architecture at a glance
-- Single-journal pipeline is `make_journal_infographic.py` with 4 stages: `pick_journal` -> `fetch_works` -> `aggregate` -> `render_infographic`.
-- Meta-runner is `run_all_journals.py`; it executes the single-journal script per venue, then builds a bound volume with cover + TOC + journal pages (`merge_pdfs`) and writes `infographics/INDEX.md`.
-- Asset lookup is intentional: `_find_asset()` prefers current working directory, then script directory, so `run_all_journals.py` can run each journal inside its own subfolder while still sharing root assets.
-- Data boundary: input metadata in `venues_v2.json`, exclusion list in `bad_works.txt`, fetched shards in `works_cache_v2/<source_id>.jsonl`.
+
+- **Single-journal pipeline:** `make_journal_infographic.py` — 4 stages: `pick_journal` → `fetch_works` → `aggregate` → `render_infographic`.
+- **Meta-runner:** `run_all_journals.py` — executes the single-journal script per venue in parallel, then builds a bound volume with cover + TOC + journal pages (`merge_pdfs`) and writes `infographics/INDEX.md`.
+- **Corpus analysis:** `analyze_corpus.py` — reads all per-journal ranking CSVs, assembles a tidy pandas DataFrame, prints summary statistics, and renders a 3-panel publication-quality figure.
+- **Asset lookup:** `_find_asset()` in `make_journal_infographic.py` prefers cwd over script directory, so `run_all_journals.py` can run each journal inside its own subfolder while sharing root assets.
+- **Data boundary:** input metadata in `venues_v2.json` (CS corpus) or `venues_v3.json` (CI corpus); exclusion list in `bad_works.txt`; fetched shards in `works_cache_v2/<source_id>.jsonl`.
 
 ## Critical workflows
-- Install deps from `pyproject.toml` (Python `>=3.11`): `matplotlib`, `requests`, `pypdf`, `numpy`, `seaborn`.
-- Single journal (interactive or explicit): run `python3 make_journal_infographic.py --journal TEVC`.
-- Fast visual iteration: use `--from-csv` to skip network + aggregation and re-render from existing `*_top20_authors_*.csv`.
-- Full batch run: `python3 run_all_journals.py [--workers N] [--only ...] [--refresh] [--from-csv] [--fail-fast] [--venues PATH]`.
-- Debug failures from per-journal `infographics/<slug>/run.log`; batch status is summarized in `infographics/INDEX.md`.
+
+- Install deps from `pyproject.toml` (Python `>=3.11`): `matplotlib`, `requests`, `pypdf`, `numpy`, `seaborn`. `analyze_corpus.py` additionally requires `pandas` (not yet in `pyproject.toml` — install manually).
+- Single journal (interactive or explicit): `python3 make_journal_infographic.py --journal TEVC`.
+- Fast visual iteration: use `--from-csv` to skip network + aggregation and re-render from an existing `*_top20_authors_*.csv`.
+- Full CS batch run: `python3 run_all_journals.py [--workers N] [--only ...] [--refresh] [--from-csv] [--fail-fast]`.
+- Full CI batch run: `python3 run_all_journals.py --venues venues_v3.json`.
+- Corpus analysis: `python3 analyze_corpus.py [--venues venues_v3.json] [--multiplier 3]`.
+- Debug failures from per-journal `infographics/<slug>/run.log`; batch status is summarised in `infographics/INDEX.md`.
 
 ## Project-specific conventions
-- Slug naming must stay aligned between scripts (`slugify()` in `run_all_journals.py` and default `slug` logic in `make_journal_infographic.py`); mismatches break skip/re-render detection.
-- `aggregate()` excludes works listed in `bad_works.txt` and any record with more than 30 authors (masthead/front-matter filtering).
-- Ranking is dense rank with top-20 cutoff and tie-extension; if ties explode (`>30`), logic falls back to strict first 20.
-- Output contract per journal directory: `<slug>_top20_authors_<start>_<end>.csv`, `<slug>_infographic.pdf`, `<slug>_infographic.png`, `works_cache_v2/`, `run.log`.
-- Batch merge totals depend on `run.log` markers parsed by `_paper_count_from_log()` in `run_all_journals.py` (e.g., `[aggregate] N papers kept` and `[csv] Loaded ... total≈N`); keep these log strings stable if refactoring pipeline status output.
-- Design tokens (fonts/colors/thresholds) are duplicated across both scripts; update both when changing typography or palette.
+
+- **Slug naming** must stay aligned between `make_journal_infographic.py` and `run_all_journals.py`; mismatches break skip/re-render detection. Both share the same `slugify()` logic and collision-resolution via `build_slug_map()`.
+- **Filtering:** `aggregate()` drops works listed in `bad_works.txt` and any record with more than 30 authors (masthead/front-matter heuristic).
+- **Ranking:** dense rank with top-20 cutoff and tie-extension; if ties explode (>30 rows), falls back to strict first 20.
+- **Thresholds:** `HUMAN_THRESHOLD = 10` papers/year (hard-coded); `HYPERPROLIFIC_THRESHOLD` defaults to `2 × HUMAN_THRESHOLD` at runtime (via `--hyperprolific-multiplier`, default `2`). Note: the module-level constant in `run_all_journals.py` initialises to `3 × HUMAN_THRESHOLD` as a placeholder; `main()` always overrides it before use.
+- **Output contract per journal directory:** `<slug>_top20_authors_<start>_<end>.csv`, `<slug>_infographic.pdf`, `<slug>_infographic.png`, `works_cache_v2/`, `run.log`.
+- **Batch merge totals** depend on `run.log` markers parsed by `_paper_count_from_log()` (e.g. `[aggregate] N papers kept` and `[csv] Loaded ... total≈N`); preserve these log strings if refactoring pipeline status output.
+- **Design tokens** (fonts/colours/thresholds) are duplicated across `make_journal_infographic.py` and `run_all_journals.py`; update both when changing typography or palette.
+
+## Venue files
+
+| File | Corpus | Description |
+|---|---|---|
+| `venues_v2.json` | Computer Science | Core IEEE Transactions and leading ACM/publisher CS journals |
+| `venues_v3.json` | Computational Intelligence | EC, fuzzy, neural networks, swarm intelligence, soft computing |
+
+Helper scripts (`_fetch_ci_venues.py`, `_search_ci_names.py`, `_search_ci_more.py`) were used to discover and verify OpenAlex IDs for the CI corpus; they are not part of the runtime pipeline.
 
 ## Integrations and external dependencies
-- OpenAlex API endpoint is `https://api.openalex.org/works` with cursor pagination and `select=id,publication_year,type,authorships`.
-- Requests include `OPENALEX_MAILTO` for polite-pool access; keep this field valid when adapting ownership.
-- PDF merge/link behavior depends on `pypdf` APIs (`PdfWriter`, `Link`, `RectangleObject`); TOC hyperlink failures are intentionally non-fatal.
-- Cover/TOC page rendering in the merged volume depends on matplotlib PDF backends (`PdfPages`) in `run_all_journals.py`.
-- Font files in `fonts/` are runtime assets; if missing, run `download_fonts.sh` (fallback to matplotlib defaults is allowed but changes visual fidelity).
+
+- **OpenAlex API:** `https://api.openalex.org/works` with cursor pagination and `select=id,publication_year,type,authorships`. Requests include `OPENALEX_MAILTO` for polite-pool access.
+- **PDF merge/link:** depends on `pypdf` APIs (`PdfWriter`, `Link`, `RectangleObject`); TOC hyperlink failures are intentionally non-fatal.
+- **Cover/TOC rendering:** uses matplotlib PDF backends (`PdfPages`) in `run_all_journals.py`.
+- **Font files** in `fonts/` are runtime assets; if missing, run `download_fonts.sh` (fallback to matplotlib defaults changes visual fidelity).
+- **Corpus analysis:** requires `pandas` in addition to the standard dependencies.
 
 ## Safe-change rules for agents
-- Preserve CLI flags and semantics in both entry points (`make_journal_infographic.py`, `run_all_journals.py`).
-- Do not change filtering/ranking methodology silently; if changed, update `README.md` and inline method text in infographic footer.
-- Keep per-journal execution model (`cwd=workdir` in `run_one`) intact; this is how caches and outputs remain isolated.
-- There is no formal test suite in repo; validate by running one single-journal command and one small batch (`--only`) command, then inspect generated files/logs.
 
+- Preserve CLI flags and semantics in both entry points (`make_journal_infographic.py`, `run_all_journals.py`) and in `analyze_corpus.py`.
+- Do not change filtering/ranking methodology silently; if changed, update `README.md` and the inline method text in the infographic footer.
+- Keep per-journal execution model (`cwd=workdir` in `run_one`) intact; this is how caches and outputs remain isolated.
+- If adding `pandas` to `pyproject.toml`, bump the version and update this file and `README.md`.
+- There is no formal test suite; validate by running one single-journal command and one small batch (`--only`) command, then inspect generated files/logs.

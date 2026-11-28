@@ -4,7 +4,7 @@ Generate publication-ready infographics from OpenAlex data that show the top aut
 
 This repository includes both the pipeline code and generated outputs under `infographics/`.
 
-The recent PDF can be accessed from [HERE](infographics/all_journals_infographic.pdf).
+The most recent PDF can be accessed [HERE](infographics/all_journals_infographic.pdf).
 
 ## Example outputs (already committed)
 
@@ -14,97 +14,167 @@ The recent PDF can be accessed from [HERE](infographics/all_journals_infographic
 
 ## What this project does
 
-- Runs a 4-stage single-journal pipeline: pick venue -> fetch works -> aggregate top authors -> render infographic.
-- Runs a batch pipeline over all venues in `venues_v2.json` and merges pages into one PDF with cover, TOC, and summary.
+- Runs a 4-stage single-journal pipeline: pick venue → fetch works → aggregate top authors → render infographic.
+- Runs a batch pipeline over all venues in a venues JSON file and merges pages into one PDF with cover, TOC, and summary.
 - Caches raw OpenAlex responses as JSONL for repeatable reruns.
 - Produces deterministic output naming and slug behaviour across scripts.
+- Analyses the aggregated corpus across all journals with `analyze_corpus.py`.
 
 ## Repository layout
 
 ```text
 hall-of-fame/
-├── make_journal_infographic.py     # Single-journal pipeline
+├── make_journal_infographic.py     # Single-journal pipeline (fetch → aggregate → render)
 ├── run_all_journals.py             # Batch runner + merged volume builder
-├── venues_v2.json                  # Venue metadata (OpenAlex source IDs)
-├── bad_works.txt                   # Known records to exclude
+├── analyze_corpus.py               # Cross-journal corpus analysis and summary figure
+├── venues_v2.json                  # Venue metadata for the CS corpus (OpenAlex source IDs)
+├── venues_v3.json                  # Venue metadata for the CI corpus (Computational Intelligence)
+├── bad_works.txt                   # Known records to exclude from aggregation
+├── pyproject.toml                  # Package metadata and dependency list
 ├── fonts/                          # Bundled fonts used in rendering
-├── download_fonts.sh               # Re-download fonts if needed
+├── download_fonts.sh               # Re-download fonts if missing
 ├── infographics/                   # Generated outputs (committed in this repo)
+│   ├── all_journals_infographic.pdf
+│   ├── INDEX.md
+│   └── <slug>/                     # Per-journal subdirectory
+│       ├── <slug>_top20_authors_<start>_<end>.csv
+│       ├── <slug>_infographic.pdf
+│       ├── <slug>_infographic.png
+│       ├── works_cache_v2/<source_id>.jsonl
+│       └── run.log
+├── _fetch_ci_venues.py             # One-shot helper: build venues_v3.json from OpenAlex
+├── _search_ci_names.py             # One-shot helper: targeted CI journal name searches
+├── _search_ci_more.py              # One-shot helper: additional CI journal discovery
 └── README.md
 ```
 
 ## Requirements
 
 - Python `>=3.11`
-- Dependencies: `matplotlib`, `requests`, `pypdf`, `numpy`, `seaborn`
+- Core pipeline dependencies: `matplotlib`, `requests`, `pypdf`, `numpy`, `seaborn`
+- Corpus analysis (`analyze_corpus.py`) additionally requires: `pandas`
 
-Install with pip:
+Install everything via the package (recommended):
 
 ```bash
 python3 -m pip install -e .
 ```
 
-Or without editable mode:
+Or install dependencies directly:
 
 ```bash
-python3 -m pip install matplotlib requests pypdf numpy seaborn
+python3 -m pip install matplotlib requests pypdf numpy seaborn pandas
 ```
 
 ## Quick start
 
-Single journal:
+### Single journal
 
 ```bash
+# Interactive — prompts you to pick from venues_v2.json
 python3 make_journal_infographic.py
+
+# Non-interactive — by name substring or acronym
 python3 make_journal_infographic.py --journal "Evolutionary Computation"
-python3 make_journal_infographic.py --journal "Evolutionary Computation" --start 2020 --end 2024
+python3 make_journal_infographic.py --journal TEVC
+
+# Custom year window
+python3 make_journal_infographic.py --journal "Evolutionary Computation" --start 2020 --end 2025
 ```
 
-Batch run (all venues in `venues_v2.json`):
+### Batch run (all venues)
 
 ```bash
+# CS corpus (venues_v2.json, default)
 python3 run_all_journals.py
+
+# CI corpus
+python3 run_all_journals.py --venues venues_v3.json
+
+# Filter to specific journals and use 2 parallel workers
 python3 run_all_journals.py --only Haptics Evolutionary --workers 2
+
+# Force re-download and rebuild
 python3 run_all_journals.py --refresh --only Haptics --workers 1
 ```
 
-Fast re-render from existing CSVs (skip network+aggregation when CSV is present):
+### Fast re-render from existing CSVs
+
+Skip network calls and aggregation when a CSV is already present:
 
 ```bash
 python3 make_journal_infographic.py --journal "Evolutionary Computation" --from-csv
 python3 run_all_journals.py --from-csv
 ```
 
+### Corpus analysis
+
+Analyse the assembled cross-journal ranking data:
+
+```bash
+# CS corpus (default)
+python3 analyze_corpus.py
+
+# CI corpus with custom hyperprolific multiplier
+python3 analyze_corpus.py --venues venues_v3.json --multiplier 3
+
+# Save the assembled DataFrame and use a custom output stem
+python3 analyze_corpus.py --start 2018 --end 2025 --save-csv --out figures/cs_summary
+```
+
+### Using a journal not listed in a venues file
+
+1. Query OpenAlex sources:
+   - <https://api.openalex.org/sources?search=YOUR+JOURNAL+NAME>
+2. Copy the source ID (`S…`).
+3. Run:
+
+```bash
+python3 make_journal_infographic.py --source-id S1234567 --name "Your Journal"
+```
+
 ## CLI reference
 
 ### `make_journal_infographic.py`
 
-| Flag | Description |
-|---|---|
-| `--venues PATH` | Path to venues metadata JSON (default resolves to `venues_v2.json`) |
-| `--journal STR` | Journal name substring (for example `Evolutionary Computation`) |
-| `--source-id STR` | OpenAlex source ID (for example `S93787993`) |
-| `--name STR` | Optional display name when using `--source-id` |
-| `--start YEAR` | Start year, inclusive (default: `2016`) |
-| `--end YEAR` | End year, inclusive (default: `2025`) |
-| `--hyperprolific-multiplier INT` | Multiplier over 10 papers/year for hot-zone coloring (default: `2`) |
-| `--refresh` | Force re-download even when cache exists |
-| `--from-csv` | Re-render from `<slug>_top20_authors_<start>_<end>.csv` if present |
-| `--out STR` | Output stem (default derived from slug) |
+| Flag | Default | Description |
+|---|---|---|
+| `--venues PATH` | `venues_v2.json` | Path to venues metadata JSON |
+| `--journal STR` | — | Journal name substring or acronym (e.g. `TEVC`, `pattern analysis`) |
+| `--source-id STR` | — | OpenAlex source ID (e.g. `S93787993`) |
+| `--name STR` | — | Display name when `--source-id` is not in the venues file |
+| `--start YEAR` | `2016` | Start year, inclusive |
+| `--end YEAR` | `2025` | End year, inclusive |
+| `--hyperprolific-multiplier INT` | `2` | Multiplier over the 10-paper human ceiling for hot-zone colouring |
+| `--refresh` | off | Force re-download even when cache exists |
+| `--from-csv` | off | Re-render from `<slug>_top20_authors_<start>_<end>.csv` if present |
+| `--out STR` | `<slug>_infographic` | Output filename stem |
 
 ### `run_all_journals.py`
 
-| Flag | Description |
-|---|---|
-| `--venues PATH` | Path to venues metadata JSON |
-| `--start YEAR` | Start year, inclusive (default: `2016`) |
-| `--end YEAR` | End year, inclusive (default: `2025`) |
-| `--workers INT` | Parallel workers for journal runs (default: `2`) |
-| `--hyperprolific-multiplier INT` | Same threshold logic used in individual rendering (default: `2`) |
-| `--refresh` | Rebuild even when journal PDF already exists |
-| `--from-csv` | Re-render journals from existing CSVs when available |
-| `--fail-fast` | Stop immediately on the first journal failure |
-| `--only [STR ...]` | Restrict run to journals matching any provided substring |
+| Flag | Default | Description |
+|---|---|---|
+| `--venues PATH` | `venues_v2.json` | Path to venues metadata JSON |
+| `--start YEAR` | `2016` | Start year, inclusive |
+| `--end YEAR` | `2025` | End year, inclusive |
+| `--workers INT` | `2` | Parallel workers for journal runs |
+| `--hyperprolific-multiplier INT` | `2` | Hyperprolific threshold multiplier |
+| `--refresh` | off | Rebuild even when journal PDF already exists |
+| `--from-csv` | off | Re-render journals from existing CSVs when available |
+| `--fail-fast` | off | Stop immediately on the first journal failure |
+| `--only [STR ...]` | — | Restrict run to journals matching any provided substring |
+
+### `analyze_corpus.py`
+
+| Flag | Default | Description |
+|---|---|---|
+| `--venues PATH` | `venues_v2.json` | Venues metadata JSON that defines the corpus |
+| `--infographics PATH` | `infographics/` | Root directory containing per-journal subdirectories |
+| `--start YEAR` | `2016` | Start year filter |
+| `--end YEAR` | `2025` | End year filter |
+| `--multiplier INT` | `3` | Hyperprolific multiplier for the summary figure |
+| `--out STR` | auto | Output filename stem |
+| `--save-csv` | off | Write the assembled DataFrame to a CSV file |
 
 ## Output contract
 
@@ -121,15 +191,13 @@ Batch output (`infographics/`):
 - `all_journals_infographic.pdf` (cover + TOC + summary + journal pages)
 - `INDEX.md` (status table and relative PDF paths)
 
-## Methodology (important)
+## Methodology
 
-- Data source: OpenAlex `works` endpoint with `type:article` and cursor pagination.
-- Input fields fetched: `id`, `publication_year`, `type`, `authorships`.
-- Works are excluded if either:
-  - Work ID appears in `bad_works.txt`, or
-  - Authorship list has more than 30 authors (masthead/front-matter heuristic).
-- Ranking is dense per year with top-20 cutoff plus tie extension.
-- If tie extension would exceed 30 rows for a year, fallback is strict first 20.
+- **Data source:** OpenAlex `works` endpoint with `type:article` and cursor pagination.
+- **Input fields fetched:** `id`, `publication_year`, `type`, `authorships`.
+- **Exclusion criteria:** a work is dropped if its ID appears in `bad_works.txt`, or if its authorship list exceeds 30 authors (masthead/front-matter heuristic).
+- **Ranking:** dense rank per year with a top-20 cutoff plus tie extension. If tie extension would exceed 30 rows for a year, fallback is strict first 20.
+- **Heat scale:** colour warmth is linear between the human ceiling (10 papers/year) and the hyperprolific threshold (`--hyperprolific-multiplier × 10`, default 20).
 
 ## Reproducibility notes
 
@@ -138,28 +206,18 @@ Batch output (`infographics/`):
 - `run_all_journals.py` parses specific `run.log` markers to compute paper totals in merged outputs; preserve those log strings if changing pipeline logs.
 - Typography/palette design tokens are duplicated across scripts; update both files together if you change style.
 
-## Using journals not listed in `venues_v2.json`
-
-1. Query OpenAlex sources, for example:
-   - <https://api.openalex.org/sources?search=YOUR+JOURNAL+NAME>
-2. Copy the source ID (`S...`).
-3. Run:
-
-```bash
-python3 make_journal_infographic.py --source-id S1234567 --name "Your Journal"
-```
-
 ## Configuration tips
 
 - Update `OPENALEX_MAILTO` in `make_journal_infographic.py` to your own email for OpenAlex polite-pool requests.
 - If font files are missing, run:
 
-```bash
-bash download_fonts.sh
-```
+  ```bash
+  bash download_fonts.sh
+  ```
 
 ## Known limitations
 
 - The `>30` authors filter is heuristic; some legitimate large-team papers may be removed.
 - Output depends on OpenAlex index state at fetch time; reruns at later dates may differ unless cache is reused.
-- There is no formal automated test suite in this repository; validation is currently done via representative single and batch runs.
+- There is no formal automated test suite; validation is done via representative single and batch runs.
+- `analyze_corpus.py` requires `pandas`, which is not currently listed in `pyproject.toml` and must be installed separately if using `pip install -e .` without an extra flag.

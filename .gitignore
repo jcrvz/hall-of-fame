@@ -4,7 +4,17 @@ __pycache__/
 build/
 dist/
 wheels/
-*.egg-info
+*.egg-info/
 
 # Virtual environments
-.venv
+.venv/
+
+# macOS metadata
+.DS_Store
+
+# Lock files and scratch
+uv.lock
+
+# Scratch / one-time outputs not for version control
+1cd
+journal_infographic_bundle.zip
