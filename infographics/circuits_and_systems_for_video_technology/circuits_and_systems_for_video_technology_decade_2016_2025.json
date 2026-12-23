@@ -1,0 +1,451 @@
+{
+ "years": [
+  2016,
+  2017,
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024,
+  2025
+ ],
+ "papers": 5192,
+ "authors_total": 14214,
+ "papers_with_top_authors": 612,
+ "papers_per_year": {
+  "2016": 300,
+  "2017": 273,
+  "2018": 266,
+  "2019": 330,
+  "2020": 348,
+  "2021": 464,
+  "2022": 527,
+  "2023": 786,
+  "2024": 904,
+  "2025": 994
+ },
+ "authors": [
+  {
+   "name": "Shiqi Wang",
+   "openalex_author_id": "https://openalex.org/A5100385178",
+   "affiliation": "City University of Hong Kong",
+   "by_year": {
+    "2016": 3,
+    "2017": 1,
+    "2018": 2,
+    "2019": 2,
+    "2020": 5,
+    "2021": 6,
+    "2022": 7,
+    "2023": 7,
+    "2024": 13,
+    "2025": 8
+   },
+   "total": 54,
+   "first": 2,
+   "middle": 41,
+   "last": 11
+  },
+  {
+   "name": "Sam Tak Wu Kwong",
+   "openalex_author_id": "https://openalex.org/A5008386708",
+   "affiliation": "City University of Hong Kong",
+   "by_year": {
+    "2016": 1,
+    "2017": 2,
+    "2018": 0,
+    "2019": 1,
+    "2020": 7,
+    "2021": 11,
+    "2022": 8,
+    "2023": 6,
+    "2024": 6,
+    "2025": 8
+   },
+   "total": 50,
+   "first": 0,
+   "middle": 17,
+   "last": 33
+  },
+  {
+   "name": "Yao Zhao",
+   "openalex_author_id": "https://openalex.org/A5100362745",
+   "affiliation": "Beijing Jiaotong University",
+   "by_year": {
+    "2016": 0,
+    "2017": 2,
+    "2018": 5,
+    "2019": 3,
+    "2020": 3,
+    "2021": 8,
+    "2022": 8,
+    "2023": 9,
+    "2024": 5,
+    "2025": 5
+   },
+   "total": 48,
+   "first": 0,
+   "middle": 15,
+   "last": 33
+  },
+  {
+   "name": "Xinbo Gao",
+   "openalex_author_id": "https://openalex.org/A5101785348",
+   "affiliation": "Chongqing University of Posts and Telecommunications",
+   "by_year": {
+    "2016": 1,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 1,
+    "2021": 4,
+    "2022": 3,
+    "2023": 10,
+    "2024": 11,
+    "2025": 14
+   },
+   "total": 44,
+   "first": 0,
+   "middle": 4,
+   "last": 40
+  },
+  {
+   "name": "Siwei Ma",
+   "openalex_author_id": "https://openalex.org/A5039832462",
+   "affiliation": "Peking University",
+   "by_year": {
+    "2016": 5,
+    "2017": 2,
+    "2018": 2,
+    "2019": 2,
+    "2020": 3,
+    "2021": 4,
+    "2022": 8,
+    "2023": 3,
+    "2024": 8,
+    "2025": 5
+   },
+   "total": 42,
+   "first": 2,
+   "middle": 30,
+   "last": 10
+  },
+  {
+   "name": "Qingming Huang",
+   "openalex_author_id": "https://openalex.org/A5028597017",
+   "affiliation": "University of Chinese Academy of Sciences",
+   "by_year": {
+    "2016": 4,
+    "2017": 0,
+    "2018": 3,
+    "2019": 2,
+    "2020": 4,
+    "2021": 4,
+    "2022": 3,
+    "2023": 8,
+    "2024": 5,
+    "2025": 6
+   },
+   "total": 39,
+   "first": 0,
+   "middle": 13,
+   "last": 26
+  },
+  {
+   "name": "Weisi Lin",
+   "openalex_author_id": "https://openalex.org/A5100403129",
+   "affiliation": "Nanyang Technological University",
+   "by_year": {
+    "2016": 4,
+    "2017": 3,
+    "2018": 2,
+    "2019": 1,
+    "2020": 0,
+    "2021": 6,
+    "2022": 4,
+    "2023": 8,
+    "2024": 5,
+    "2025": 5
+   },
+   "total": 38,
+   "first": 0,
+   "middle": 16,
+   "last": 22
+  },
+  {
+   "name": "An-An Liu",
+   "openalex_author_id": "https://openalex.org/A5081485810",
+   "affiliation": "Tianjin University",
+   "by_year": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 3,
+    "2019": 1,
+    "2020": 1,
+    "2021": 6,
+    "2022": 4,
+    "2023": 5,
+    "2024": 6,
+    "2025": 11
+   },
+   "total": 37,
+   "first": 5,
+   "middle": 10,
+   "last": 22
+  },
+  {
+   "name": "Yanning Zhang",
+   "openalex_author_id": "https://openalex.org/A5028235866",
+   "affiliation": "Northwestern Polytechnical University",
+   "by_year": {
+    "2016": 1,
+    "2017": 0,
+    "2018": 4,
+    "2019": 0,
+    "2020": 3,
+    "2021": 1,
+    "2022": 2,
+    "2023": 8,
+    "2024": 13,
+    "2025": 5
+   },
+   "total": 37,
+   "first": 0,
+   "middle": 7,
+   "last": 30
+  },
+  {
+   "name": "Wen Gao",
+   "openalex_author_id": "https://openalex.org/A5018478553",
+   "affiliation": "Peking University",
+   "by_year": {
+    "2016": 7,
+    "2017": 2,
+    "2018": 3,
+    "2019": 2,
+    "2020": 2,
+    "2021": 5,
+    "2022": 4,
+    "2023": 2,
+    "2024": 5,
+    "2025": 4
+   },
+   "total": 36,
+   "first": 1,
+   "middle": 4,
+   "last": 31
+  },
+  {
+   "name": "Heng Tao Shen",
+   "openalex_author_id": "https://openalex.org/A5052993469",
+   "affiliation": "University of Electronic Science and Technology of China",
+   "by_year": {
+    "2016": 1,
+    "2017": 0,
+    "2018": 1,
+    "2019": 1,
+    "2020": 3,
+    "2021": 3,
+    "2022": 4,
+    "2023": 10,
+    "2024": 8,
+    "2025": 3
+   },
+   "total": 34,
+   "first": 0,
+   "middle": 2,
+   "last": 32
+  },
+  {
+   "name": "Dong Liu",
+   "openalex_author_id": "https://openalex.org/A5100407381",
+   "affiliation": "University of Science and Technology of China",
+   "by_year": {
+    "2016": 1,
+    "2017": 4,
+    "2018": 2,
+    "2019": 5,
+    "2020": 4,
+    "2021": 2,
+    "2022": 2,
+    "2023": 3,
+    "2024": 4,
+    "2025": 5
+   },
+   "total": 32,
+   "first": 2,
+   "middle": 22,
+   "last": 8
+  },
+  {
+   "name": "Houqiang Li",
+   "openalex_author_id": "https://openalex.org/A5078141810",
+   "affiliation": "University of Science and Technology of China",
+   "by_year": {
+    "2016": 3,
+    "2017": 3,
+    "2018": 5,
+    "2019": 2,
+    "2020": 4,
+    "2021": 2,
+    "2022": 0,
+    "2023": 4,
+    "2024": 6,
+    "2025": 3
+   },
+   "total": 32,
+   "first": 0,
+   "middle": 11,
+   "last": 21
+  },
+  {
+   "name": "Guangtao Zhai",
+   "openalex_author_id": "https://openalex.org/A5064168853",
+   "affiliation": "Shanghai Jiao Tong University",
+   "by_year": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 1,
+    "2020": 0,
+    "2021": 2,
+    "2022": 4,
+    "2023": 4,
+    "2024": 5,
+    "2025": 15
+   },
+   "total": 31,
+   "first": 0,
+   "middle": 15,
+   "last": 16
+  },
+  {
+   "name": "Yuming Fang",
+   "openalex_author_id": "https://openalex.org/A5063013411",
+   "affiliation": "Jiangxi University of Finance and Economics",
+   "by_year": {
+    "2016": 2,
+    "2017": 1,
+    "2018": 0,
+    "2019": 4,
+    "2020": 4,
+    "2021": 4,
+    "2022": 4,
+    "2023": 1,
+    "2024": 6,
+    "2025": 5
+   },
+   "total": 31,
+   "first": 2,
+   "middle": 20,
+   "last": 9
+  },
+  {
+   "name": "Jianjun Lei",
+   "openalex_author_id": "https://openalex.org/A5081490093",
+   "affiliation": "Tianjin University",
+   "by_year": {
+    "2016": 3,
+    "2017": 3,
+    "2018": 3,
+    "2019": 1,
+    "2020": 3,
+    "2021": 3,
+    "2022": 6,
+    "2023": 4,
+    "2024": 1,
+    "2025": 3
+   },
+   "total": 30,
+   "first": 7,
+   "middle": 16,
+   "last": 7
+  },
+  {
+   "name": "Baocai Yin",
+   "openalex_author_id": "https://openalex.org/A5020527092",
+   "affiliation": "Beijing University of Technology",
+   "by_year": {
+    "2016": 1,
+    "2017": 1,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 6,
+    "2022": 2,
+    "2023": 9,
+    "2024": 6,
+    "2025": 4
+   },
+   "total": 29,
+   "first": 0,
+   "middle": 4,
+   "last": 25
+  },
+  {
+   "name": "Qiuping Jiang",
+   "openalex_author_id": "https://openalex.org/A5000581688",
+   "affiliation": "Ningbo University",
+   "by_year": {
+    "2016": 1,
+    "2017": 1,
+    "2018": 0,
+    "2019": 0,
+    "2020": 1,
+    "2021": 3,
+    "2022": 8,
+    "2023": 4,
+    "2024": 10,
+    "2025": 1
+   },
+   "total": 29,
+   "first": 4,
+   "middle": 17,
+   "last": 8
+  },
+  {
+   "name": "Yicong Zhou",
+   "openalex_author_id": "https://openalex.org/A5009595085",
+   "affiliation": "University of Macau",
+   "by_year": {
+    "2016": 1,
+    "2017": 1,
+    "2018": 0,
+    "2019": 0,
+    "2020": 1,
+    "2021": 5,
+    "2022": 6,
+    "2023": 8,
+    "2024": 5,
+    "2025": 2
+   },
+   "total": 29,
+   "first": 0,
+   "middle": 6,
+   "last": 23
+  },
+  {
+   "name": "Lei Zhu",
+   "openalex_author_id": "https://openalex.org/A5108048954",
+   "affiliation": "Shandong Normal University",
+   "by_year": {
+    "2016": 0,
+    "2017": 1,
+    "2018": 1,
+    "2019": 0,
+    "2020": 2,
+    "2021": 1,
+    "2022": 4,
+    "2023": 6,
+    "2024": 6,
+    "2025": 7
+   },
+   "total": 28,
+   "first": 1,
+   "middle": 24,
+   "last": 3
+  }
+ ]
+}

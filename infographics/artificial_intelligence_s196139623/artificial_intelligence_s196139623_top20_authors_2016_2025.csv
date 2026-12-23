@@ -105,7 +105,7 @@ year,rank,author_name,openalex_author_id,paper_count
 2021,4,Daniel Harabor,https://openalex.org/A5035664456,2
 2021,4,Peter J. Stuckey,https://openalex.org/A5064839018,2
 2021,4,Sven Koenig,https://openalex.org/A5026549557,2
-2021,4,Matti Järvisalo,https://openalex.org/A5081120128,2
+2021,4,Matti Järvisalo,https://openalex.org/A5081120128,2
 2021,4,Jialong Tang,https://openalex.org/A5006710064,2
 2021,4,Le Sun,https://openalex.org/A5034536222,2
 2021,4,Jörg Rothe,https://openalex.org/A5050661976,2
@@ -183,22 +183,25 @@ year,rank,author_name,openalex_author_id,paper_count
 2024,13,Pengyang Wang,https://openalex.org/A5036270316,1
 2024,13,Meng Xiao,https://openalex.org/A5101565106,1
 2025,1,Xiaowei Wu,https://openalex.org/A5072788986,3
-2025,1,Pedro A. Santos,https://openalex.org/A5056845990,3
-2025,3,Diogo S. Carvalho,https://openalex.org/A5009216751,2
-2025,3,Francisco S. Melo,https://openalex.org/A5101616573,2
-2025,3,Sebastian Ordyniak,https://openalex.org/A5017076947,2
-2025,3,Stefan Szeider,https://openalex.org/A5037092803,2
-2025,3,Bryan Loyall,https://openalex.org/A5076355576,2
-2025,3,Shuang Cui,https://openalex.org/A5043822784,2
-2025,3,Marcello Restelli,https://openalex.org/A5017130830,2
-2025,3,Alberto Maria Metelli,https://openalex.org/A5037963323,2
-2025,3,Piero A. Bonatti,https://openalex.org/A5046243825,2
-2025,3,Francesco Magliocca,https://openalex.org/A5114416947,2
-2025,3,Shahaf Shperberg,https://openalex.org/A5073638946,2
-2025,14,Yixin Ren,https://openalex.org/A5054723372,1
-2025,14,Juncai Zhang,https://openalex.org/A5085136714,1
-2025,14,Yewei Xia,https://openalex.org/A5066746163,1
-2025,14,Ruxin Wang,https://openalex.org/A5065798206,1
-2025,14,Feng Xie,https://openalex.org/A5046970127,1
-2025,14,Jihong Guan,https://openalex.org/A5086316879,1
-2025,14,Shuigeng Zhou,https://openalex.org/A5017862559,1
+2025,2,Lixin Fan,https://openalex.org/A5100373580,2
+2025,2,Hai Jin,https://openalex.org/A5022262922,2
+2025,2,Qiang Yang,https://openalex.org/A5100636286,2
+2025,2,Diogo S. Carvalho,https://openalex.org/A5009216751,2
+2025,2,Pedro A. Santos,https://openalex.org/A5056845990,2
+2025,2,Francisco S. Melo,https://openalex.org/A5101616573,2
+2025,2,Sebastian Ordyniak,https://openalex.org/A5017076947,2
+2025,2,Stefan Szeider,https://openalex.org/A5037092803,2
+2025,2,Bryan Loyall,https://openalex.org/A5076355576,2
+2025,2,Marcello Restelli,https://openalex.org/A5017130830,2
+2025,2,Alberto Maria Metelli,https://openalex.org/A5037963323,2
+2025,2,Piero Andrea Bonatti,https://openalex.org/A5046243825,2
+2025,2,Francesco Magliocca,https://openalex.org/A5114416947,2
+2025,2,Luigi Sauro,https://openalex.org/A5041558036,2
+2025,2,Shahaf S. Shperberg,https://openalex.org/A5073638946,2
+2025,2,Georgios Amanatidis,https://openalex.org/A5023281934,2
+2025,2,Ben Berger,https://openalex.org/A5079655982,2
+2025,2,Tomer Ezra,https://openalex.org/A5071692394,2
+2025,2,Michal Feldman,https://openalex.org/A5103282352,2
+2025,2,Federico Fusco,https://openalex.org/A5056878852,2
+2025,2,Rebecca Reiffenhäuser,https://openalex.org/A5080971464,2
+2025,2,Artem Tsikiridis,https://openalex.org/A5011252555,2

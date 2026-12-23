@@ -1,26 +1,13 @@
-$ /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/bin/python /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py --source-id S144620930 --name IEEE Transactions on Robotics --start 2016 --end 2025 --out robotics --hyperprolific-multiplier 2
+$ /private/tmp/claude-501/s/281657251881/scratchpad/venv/bin/python /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py --source-id S144620930 --name IEEE Transactions on Robotics --start 2016 --end 2025 --out robotics --hyperprolific-multiplier 2 --from-csv
 
 === STDOUT ===
 [thresholds] human ceiling=10  hyperprolific=20 (2× ceiling)
 [venues] venues_v2.json · scope: Computer Science · Core IEEE Transactions and leading ACM/publisher journals in Computer Science
 
 [select] IEEE Transactions on Robotics  →  S144620930
-[fetch] Downloading works for source S144620930 (2016-2025)…
-  … 200/2064 works
-  … 400/2064 works
-  … 600/2064 works
-  … 800/2064 works
-  … 1000/2064 works
-  … 1200/2064 works
-  … 1400/2064 works
-  … 1600/2064 works
-  … 1800/2064 works
-  … 2000/2064 works
-  … 2064/2064 works
-[fetch] Wrote 2064 works to /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/robotics/works_cache_v2/S144620930.jsonl
-[aggregate] 1899 papers kept, 16 skipped (masthead/>30 authors)
-[aggregate] 217 ranking rows across 10 years
-[csv] Wrote /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/robotics/robotics_top20_authors_2016_2025.csv
+[csv] Loading cached rows from /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/robotics/robotics_top20_authors_2016_2025.csv
+[table] Wrote /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/robotics/robotics_decade_2016_2025.json
+[csv] Loaded 217 ranking rows; total≈1900
 [render] Saved /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/robotics/robotics_infographic.pdf and /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/robotics/robotics_infographic.png
 
 

@@ -1,0 +1,451 @@
+{
+ "years": [
+  2016,
+  2017,
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024,
+  2025
+ ],
+ "papers": 2832,
+ "authors_total": 4462,
+ "papers_with_top_authors": 724,
+ "papers_per_year": {
+  "2016": 294,
+  "2017": 279,
+  "2018": 289,
+  "2019": 279,
+  "2020": 290,
+  "2021": 315,
+  "2022": 290,
+  "2023": 275,
+  "2024": 267,
+  "2025": 254
+ },
+ "authors": [
+  {
+   "name": "Vinton G. Cerf",
+   "openalex_author_id": "https://openalex.org/A5083922056",
+   "affiliation": "Google (United States)",
+   "by_year": {
+    "2016": 12,
+    "2017": 11,
+    "2018": 10,
+    "2019": 10,
+    "2020": 6,
+    "2021": 6,
+    "2022": 5,
+    "2023": 6,
+    "2024": 6,
+    "2025": 7
+   },
+   "total": 79,
+   "first": 77,
+   "middle": 0,
+   "last": 2
+  },
+  {
+   "name": "George V. Neville-Neil",
+   "openalex_author_id": "https://openalex.org/A5086373341",
+   "affiliation": "Queues Enforth Development (United States)",
+   "by_year": {
+    "2016": 5,
+    "2017": 6,
+    "2018": 6,
+    "2019": 5,
+    "2020": 6,
+    "2021": 7,
+    "2022": 6,
+    "2023": 8,
+    "2024": 3,
+    "2025": 6
+   },
+   "total": 58,
+   "first": 55,
+   "middle": 3,
+   "last": 0
+  },
+  {
+   "name": "Samuel Greengard",
+   "openalex_author_id": "https://openalex.org/A5011917757",
+   "affiliation": "Copiah-Lincoln Community College",
+   "by_year": {
+    "2016": 3,
+    "2017": 6,
+    "2018": 4,
+    "2019": 7,
+    "2020": 6,
+    "2021": 5,
+    "2022": 5,
+    "2023": 6,
+    "2024": 5,
+    "2025": 5
+   },
+   "total": 52,
+   "first": 52,
+   "middle": 0,
+   "last": 0
+  },
+  {
+   "name": "Moshe Y. Vardi",
+   "openalex_author_id": "https://openalex.org/A5000059818",
+   "affiliation": "Rice University",
+   "by_year": {
+    "2016": 4,
+    "2017": 5,
+    "2018": 5,
+    "2019": 2,
+    "2020": 3,
+    "2021": 6,
+    "2022": 5,
+    "2023": 6,
+    "2024": 5,
+    "2025": 7
+   },
+   "total": 48,
+   "first": 46,
+   "middle": 2,
+   "last": 0
+  },
+  {
+   "name": "Keith Kirkpatrick",
+   "openalex_author_id": "https://openalex.org/A5021846968",
+   "affiliation": "New York Proton Center",
+   "by_year": {
+    "2016": 5,
+    "2017": 6,
+    "2018": 5,
+    "2019": 6,
+    "2020": 6,
+    "2021": 6,
+    "2022": 4,
+    "2023": 5,
+    "2024": 1,
+    "2025": 0
+   },
+   "total": 44,
+   "first": 44,
+   "middle": 0,
+   "last": 0
+  },
+  {
+   "name": "Leah Hoffmann",
+   "openalex_author_id": "https://openalex.org/A5090526779",
+   "affiliation": "Pfleger Institute of Environmental Research",
+   "by_year": {
+    "2016": 4,
+    "2017": 4,
+    "2018": 4,
+    "2019": 4,
+    "2020": 5,
+    "2021": 4,
+    "2022": 4,
+    "2023": 5,
+    "2024": 3,
+    "2025": 4
+   },
+   "total": 41,
+   "first": 41,
+   "middle": 0,
+   "last": 0
+  },
+  {
+   "name": "Dennis Elliott Shasha",
+   "openalex_author_id": "https://openalex.org/A5055576104",
+   "affiliation": "New York University",
+   "by_year": {
+    "2016": 4,
+    "2017": 4,
+    "2018": 4,
+    "2019": 4,
+    "2020": 5,
+    "2021": 4,
+    "2022": 4,
+    "2023": 4,
+    "2024": 3,
+    "2025": 4
+   },
+   "total": 40,
+   "first": 40,
+   "middle": 0,
+   "last": 0
+  },
+  {
+   "name": "Peter James Denning",
+   "openalex_author_id": "https://openalex.org/A5042447314",
+   "affiliation": "Naval Postgraduate School",
+   "by_year": {
+    "2016": 5,
+    "2017": 5,
+    "2018": 3,
+    "2019": 4,
+    "2020": 4,
+    "2021": 4,
+    "2022": 4,
+    "2023": 4,
+    "2024": 4,
+    "2025": 3
+   },
+   "total": 40,
+   "first": 39,
+   "middle": 0,
+   "last": 1
+  },
+  {
+   "name": "Logan Kugler",
+   "openalex_author_id": "https://openalex.org/A5005372513",
+   "affiliation": "University of Tampa",
+   "by_year": {
+    "2016": 3,
+    "2017": 2,
+    "2018": 4,
+    "2019": 5,
+    "2020": 2,
+    "2021": 3,
+    "2022": 7,
+    "2023": 4,
+    "2024": 5,
+    "2025": 4
+   },
+   "total": 39,
+   "first": 39,
+   "middle": 0,
+   "last": 0
+  },
+  {
+   "name": "Mark Guzdial",
+   "openalex_author_id": "https://openalex.org/A5055660368",
+   "affiliation": "University of Michigan",
+   "by_year": {
+    "2016": 8,
+    "2017": 6,
+    "2018": 4,
+    "2019": 7,
+    "2020": 6,
+    "2021": 4,
+    "2022": 1,
+    "2023": 1,
+    "2024": 0,
+    "2025": 0
+   },
+   "total": 37,
+   "first": 25,
+   "middle": 0,
+   "last": 12
+  },
+  {
+   "name": "CACM Staff",
+   "openalex_author_id": "https://openalex.org/A5076263850",
+   "affiliation": "",
+   "by_year": {
+    "2016": 5,
+    "2017": 11,
+    "2018": 4,
+    "2019": 2,
+    "2020": 2,
+    "2021": 3,
+    "2022": 5,
+    "2023": 1,
+    "2024": 0,
+    "2025": 0
+   },
+   "total": 33,
+   "first": 33,
+   "middle": 0,
+   "last": 0
+  },
+  {
+   "name": "Andrew A. Chien",
+   "openalex_author_id": "https://openalex.org/A5085538238",
+   "affiliation": "Argonne National Laboratory",
+   "by_year": {
+    "2016": 0,
+    "2017": 4,
+    "2018": 6,
+    "2019": 4,
+    "2020": 3,
+    "2021": 6,
+    "2022": 5,
+    "2023": 2,
+    "2024": 0,
+    "2025": 1
+   },
+   "total": 31,
+   "first": 28,
+   "middle": 1,
+   "last": 2
+  },
+  {
+   "name": "Don Monroe",
+   "openalex_author_id": "https://openalex.org/A5083826554",
+   "affiliation": "Middlebury College",
+   "by_year": {
+    "2016": 1,
+    "2017": 2,
+    "2018": 3,
+    "2019": 3,
+    "2020": 4,
+    "2021": 2,
+    "2022": 4,
+    "2023": 3,
+    "2024": 4,
+    "2025": 0
+   },
+   "total": 26,
+   "first": 26,
+   "middle": 0,
+   "last": 0
+  },
+  {
+   "name": "Esther Shein",
+   "openalex_author_id": "https://openalex.org/A5009610993",
+   "affiliation": "Boston Area Research Initiative",
+   "by_year": {
+    "2016": 0,
+    "2017": 4,
+    "2018": 4,
+    "2019": 2,
+    "2020": 3,
+    "2021": 3,
+    "2022": 2,
+    "2023": 3,
+    "2024": 2,
+    "2025": 3
+   },
+   "total": 26,
+   "first": 26,
+   "middle": 0,
+   "last": 0
+  },
+  {
+   "name": "Pamela Samuelson",
+   "openalex_author_id": "https://openalex.org/A5111562753",
+   "affiliation": "University of California, Berkeley",
+   "by_year": {
+    "2016": 3,
+    "2017": 2,
+    "2018": 2,
+    "2019": 4,
+    "2020": 1,
+    "2021": 3,
+    "2022": 2,
+    "2023": 3,
+    "2024": 3,
+    "2025": 3
+   },
+   "total": 26,
+   "first": 26,
+   "middle": 0,
+   "last": 0
+  },
+  {
+   "name": "Chris Edwards",
+   "openalex_author_id": "https://openalex.org/A5031567903",
+   "affiliation": "University of Surrey",
+   "by_year": {
+    "2016": 2,
+    "2017": 3,
+    "2018": 6,
+    "2019": 1,
+    "2020": 1,
+    "2021": 5,
+    "2022": 0,
+    "2023": 1,
+    "2024": 3,
+    "2025": 1
+   },
+   "total": 23,
+   "first": 23,
+   "middle": 0,
+   "last": 0
+  },
+  {
+   "name": "Kate Matsudaira",
+   "openalex_author_id": "https://openalex.org/A5072151331",
+   "affiliation": "Amazon (Germany)",
+   "by_year": {
+    "2016": 6,
+    "2017": 4,
+    "2018": 5,
+    "2019": 5,
+    "2020": 0,
+    "2021": 0,
+    "2022": 0,
+    "2023": 0,
+    "2024": 1,
+    "2025": 0
+   },
+   "total": 21,
+   "first": 21,
+   "middle": 0,
+   "last": 0
+  },
+  {
+   "name": "Michael A. Cusumano",
+   "openalex_author_id": "https://openalex.org/A5038199503",
+   "affiliation": "Tokyo University of Science",
+   "by_year": {
+    "2016": 2,
+    "2017": 2,
+    "2018": 2,
+    "2019": 2,
+    "2020": 2,
+    "2021": 2,
+    "2022": 2,
+    "2023": 2,
+    "2024": 2,
+    "2025": 3
+   },
+   "total": 21,
+   "first": 21,
+   "middle": 0,
+   "last": 0
+  },
+  {
+   "name": "Neil Savage",
+   "openalex_author_id": "https://openalex.org/A5103882045",
+   "affiliation": "University of Massachusetts Lowell",
+   "by_year": {
+    "2016": 2,
+    "2017": 4,
+    "2018": 3,
+    "2019": 2,
+    "2020": 4,
+    "2021": 2,
+    "2022": 1,
+    "2023": 2,
+    "2024": 1,
+    "2025": 0
+   },
+   "total": 21,
+   "first": 21,
+   "middle": 0,
+   "last": 0
+  },
+  {
+   "name": "Gregory Mone",
+   "openalex_author_id": "https://openalex.org/A5071030387",
+   "affiliation": "Martha's Vineyard Hospital",
+   "by_year": {
+    "2016": 3,
+    "2017": 3,
+    "2018": 2,
+    "2019": 1,
+    "2020": 3,
+    "2021": 0,
+    "2022": 1,
+    "2023": 1,
+    "2024": 3,
+    "2025": 1
+   },
+   "total": 18,
+   "first": 18,
+   "middle": 0,
+   "last": 0
+  }
+ ]
+}

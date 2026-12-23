@@ -1,25 +1,13 @@
-$ /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/bin/python /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py --source-id S157921468 --name ACM Computing Surveys --start 2016 --end 2025 --out acm_computing_surveys --hyperprolific-multiplier 2
+$ /private/tmp/claude-501/s/281657251881/scratchpad/venv/bin/python /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py --source-id S157921468 --name ACM Computing Surveys --start 2016 --end 2025 --out acm_computing_surveys --hyperprolific-multiplier 2 --from-csv
 
 === STDOUT ===
 [thresholds] human ceiling=10  hyperprolific=20 (2× ceiling)
 [venues] venues_v2.json · scope: Computer Science · Core IEEE Transactions and leading ACM/publisher journals in Computer Science
 
 [select] ACM Computing Surveys  →  S157921468
-[fetch] Downloading works for source S157921468 (2016-2025)…
-  … 200/1898 works
-  … 400/1898 works
-  … 600/1898 works
-  … 800/1898 works
-  … 1000/1898 works
-  … 1200/1898 works
-  … 1400/1898 works
-  … 1600/1898 works
-  … 1800/1898 works
-  … 1898/1898 works
-[fetch] Wrote 1898 works to /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/acm_computing_surveys/works_cache_v2/S157921468.jsonl
-[aggregate] 1895 papers kept, 2 skipped (masthead/>30 authors)
-[aggregate] 211 ranking rows across 10 years
-[csv] Wrote /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/acm_computing_surveys/acm_computing_surveys_top20_authors_2016_2025.csv
+[csv] Loading cached rows from /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/acm_computing_surveys/acm_computing_surveys_top20_authors_2016_2025.csv
+[table] Wrote /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/acm_computing_surveys/acm_computing_surveys_decade_2016_2025.json
+[csv] Loaded 211 ranking rows; total≈1857
 [render] Saved /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/acm_computing_surveys/acm_computing_surveys_infographic.pdf and /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/acm_computing_surveys/acm_computing_surveys_infographic.png
 
 

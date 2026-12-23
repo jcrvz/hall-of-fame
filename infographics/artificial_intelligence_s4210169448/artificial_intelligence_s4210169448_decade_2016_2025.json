@@ -1,0 +1,451 @@
+{
+ "years": [
+  2016,
+  2017,
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024,
+  2025
+ ],
+ "papers": 1357,
+ "authors_total": 4647,
+ "papers_with_top_authors": 116,
+ "papers_per_year": {
+  "2016": 0,
+  "2017": 0,
+  "2018": 0,
+  "2019": 0,
+  "2020": 20,
+  "2021": 117,
+  "2022": 174,
+  "2023": 233,
+  "2024": 387,
+  "2025": 426
+ },
+ "authors": [
+  {
+   "name": "C. L. Philip Chen",
+   "openalex_author_id": "https://openalex.org/A5100643265",
+   "affiliation": "South China University of Technology",
+   "by_year": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 3,
+    "2022": 1,
+    "2023": 2,
+    "2024": 5,
+    "2025": 2
+   },
+   "total": 13,
+   "first": 0,
+   "middle": 4,
+   "last": 9
+  },
+  {
+   "name": "Yu Kang",
+   "openalex_author_id": "https://openalex.org/A5025987638",
+   "affiliation": "University of Science and Technology of China",
+   "by_year": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 2,
+    "2022": 2,
+    "2023": 2,
+    "2024": 3,
+    "2025": 0
+   },
+   "total": 9,
+   "first": 1,
+   "middle": 6,
+   "last": 2
+  },
+  {
+   "name": "Min Wu",
+   "openalex_author_id": "https://openalex.org/A5100340964",
+   "affiliation": "Agency for Science, Technology and Research",
+   "by_year": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 0,
+    "2023": 3,
+    "2024": 3,
+    "2025": 2
+   },
+   "total": 8,
+   "first": 0,
+   "middle": 8,
+   "last": 0
+  },
+  {
+   "name": "Zhenghua Chen",
+   "openalex_author_id": "https://openalex.org/A5080343454",
+   "affiliation": "Agency for Science, Technology and Research",
+   "by_year": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 0,
+    "2023": 3,
+    "2024": 3,
+    "2025": 2
+   },
+   "total": 8,
+   "first": 0,
+   "middle": 4,
+   "last": 4
+  },
+  {
+   "name": "Ali Etemad",
+   "openalex_author_id": "https://openalex.org/A5039812985",
+   "affiliation": "Queen's University",
+   "by_year": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 1,
+    "2022": 3,
+    "2023": 2,
+    "2024": 1,
+    "2025": 0
+   },
+   "total": 7,
+   "first": 0,
+   "middle": 1,
+   "last": 6
+  },
+  {
+   "name": "Prayag Tiwari",
+   "openalex_author_id": "https://openalex.org/A5082046789",
+   "affiliation": "Halmstad University",
+   "by_year": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 3,
+    "2023": 3,
+    "2024": 1,
+    "2025": 0
+   },
+   "total": 7,
+   "first": 0,
+   "middle": 7,
+   "last": 0
+  },
+  {
+   "name": "Weiping Ding",
+   "openalex_author_id": "https://openalex.org/A5069969191",
+   "affiliation": "Nantong University",
+   "by_year": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 2,
+    "2022": 0,
+    "2023": 1,
+    "2024": 2,
+    "2025": 2
+   },
+   "total": 7,
+   "first": 0,
+   "middle": 4,
+   "last": 3
+  },
+  {
+   "name": "Badri Narayan Subudhi",
+   "openalex_author_id": "https://openalex.org/A5026675739",
+   "affiliation": "Indian Institute of Technology Jammu",
+   "by_year": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 1,
+    "2023": 1,
+    "2024": 1,
+    "2025": 3
+   },
+   "total": 6,
+   "first": 0,
+   "middle": 6,
+   "last": 0
+  },
+  {
+   "name": "Jia Xin Wu",
+   "openalex_author_id": "https://openalex.org/A5007475662",
+   "affiliation": "Macquarie University",
+   "by_year": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 0,
+    "2023": 1,
+    "2024": 3,
+    "2025": 2
+   },
+   "total": 6,
+   "first": 0,
+   "middle": 5,
+   "last": 1
+  },
+  {
+   "name": "Licheng Jiao",
+   "openalex_author_id": "https://openalex.org/A5050630882",
+   "affiliation": "Xidian University",
+   "by_year": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 1,
+    "2022": 2,
+    "2023": 0,
+    "2024": 1,
+    "2025": 2
+   },
+   "total": 6,
+   "first": 4,
+   "middle": 0,
+   "last": 2
+  },
+  {
+   "name": "Mengjie Zhang",
+   "openalex_author_id": "https://openalex.org/A5100400258",
+   "affiliation": "Victoria University of Wellington",
+   "by_year": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 1,
+    "2022": 0,
+    "2023": 0,
+    "2024": 3,
+    "2025": 2
+   },
+   "total": 6,
+   "first": 0,
+   "middle": 3,
+   "last": 3
+  },
+  {
+   "name": "Rajesh Mahanand Hegde",
+   "openalex_author_id": "https://openalex.org/A5085503354",
+   "affiliation": "Indian Institute of Technology Kanpur",
+   "by_year": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 0,
+    "2023": 0,
+    "2024": 2,
+    "2025": 4
+   },
+   "total": 6,
+   "first": 0,
+   "middle": 0,
+   "last": 6
+  },
+  {
+   "name": "Shaocheng Tong",
+   "openalex_author_id": "https://openalex.org/A5020522846",
+   "affiliation": "Liaoning University of Technology",
+   "by_year": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 0,
+    "2023": 1,
+    "2024": 2,
+    "2025": 3
+   },
+   "total": 6,
+   "first": 0,
+   "middle": 0,
+   "last": 6
+  },
+  {
+   "name": "Shuigeng Zhou",
+   "openalex_author_id": "https://openalex.org/A5017862559",
+   "affiliation": "Fudan University",
+   "by_year": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 0,
+    "2023": 0,
+    "2024": 1,
+    "2025": 5
+   },
+   "total": 6,
+   "first": 0,
+   "middle": 2,
+   "last": 4
+  },
+  {
+   "name": "Vinit Jakhetiya",
+   "openalex_author_id": "https://openalex.org/A5019388627",
+   "affiliation": "Indian Institute of Technology Jammu",
+   "by_year": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 1,
+    "2023": 1,
+    "2024": 1,
+    "2025": 3
+   },
+   "total": 6,
+   "first": 0,
+   "middle": 3,
+   "last": 3
+  },
+  {
+   "name": "Yang Cao",
+   "openalex_author_id": "https://openalex.org/A5004299336",
+   "affiliation": "University of Science and Technology of China",
+   "by_year": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 1,
+    "2022": 2,
+    "2023": 2,
+    "2024": 1,
+    "2025": 0
+   },
+   "total": 6,
+   "first": 0,
+   "middle": 3,
+   "last": 3
+  },
+  {
+   "name": "Yaochu Jin",
+   "openalex_author_id": "https://openalex.org/A5032314861",
+   "affiliation": "Westlake University",
+   "by_year": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 1,
+    "2021": 1,
+    "2022": 1,
+    "2023": 0,
+    "2024": 2,
+    "2025": 1
+   },
+   "total": 6,
+   "first": 0,
+   "middle": 2,
+   "last": 4
+  },
+  {
+   "name": "Yuhu Cheng",
+   "openalex_author_id": "https://openalex.org/A5091364297",
+   "affiliation": "China University of Mining and Technology",
+   "by_year": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 2,
+    "2022": 2,
+    "2023": 0,
+    "2024": 2,
+    "2025": 0
+   },
+   "total": 6,
+   "first": 2,
+   "middle": 2,
+   "last": 2
+  },
+  {
+   "name": "Zhiqiang Ge",
+   "openalex_author_id": "https://openalex.org/A5067726465",
+   "affiliation": "Peng Cheng Laboratory",
+   "by_year": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 3,
+    "2023": 1,
+    "2024": 1,
+    "2025": 1
+   },
+   "total": 6,
+   "first": 2,
+   "middle": 0,
+   "last": 4
+  },
+  {
+   "name": "Amir Hussain",
+   "openalex_author_id": "https://openalex.org/A5062211930",
+   "affiliation": "Edinburgh Napier University",
+   "by_year": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 1,
+    "2022": 1,
+    "2023": 0,
+    "2024": 2,
+    "2025": 1
+   },
+   "total": 5,
+   "first": 0,
+   "middle": 2,
+   "last": 3
+  }
+ ]
+}

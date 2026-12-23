@@ -1,6 +1,6 @@
 # Journal Infographics — Index
 
-Generated 2026-07-26 00:02.
+Generated 2026-12-23 22:46.
 
 Total journals: 46
 
@@ -20,26 +20,26 @@ Total journals: 46
 | 11 | ACM Transactions on Graphics | ok | `acm_transactions_on_graphics/acm_transactions_on_graphics_infographic.pdf` |
 | 12 | IEEE Transactions on Multimedia | ok | `multimedia/multimedia_infographic.pdf` |
 | 13 | IEEE Transactions on Circuits and Systems for Video Technology | ok | `circuits_and_systems_for_video_technology/circuits_and_systems_for_video_technology_infographic.pdf` |
-| 14 | IEEE Transactions on Knowledge and Data Engineering | ok | `knowledge_and_data_engineering/knowledge_and_data_engineering_infographic.pdf` |
-| 15 | IEEE Transactions on Information Theory | ok | `information_theory/information_theory_infographic.pdf` |
-| 16 | IEEE Transactions on Dependable and Secure Computing | ok | `dependable_and_secure_computing/dependable_and_secure_computing_infographic.pdf` |
-| 17 | Communications of the ACM | ok | `communications_of_the_acm/communications_of_the_acm_infographic.pdf` |
-| 18 | IEEE Transactions on Visualization and Computer Graphics | ok | `visualization_and_computer_graphics/visualization_and_computer_graphics_infographic.pdf` |
+| 14 | IEEE Transactions on Information Theory | ok | `information_theory/information_theory_infographic.pdf` |
+| 15 | IEEE Transactions on Knowledge and Data Engineering | ok | `knowledge_and_data_engineering/knowledge_and_data_engineering_infographic.pdf` |
+| 16 | IEEE Transactions on Visualization and Computer Graphics | ok | `visualization_and_computer_graphics/visualization_and_computer_graphics_infographic.pdf` |
+| 17 | IEEE Transactions on Dependable and Secure Computing | ok | `dependable_and_secure_computing/dependable_and_secure_computing_infographic.pdf` |
+| 18 | Communications of the ACM | ok | `communications_of_the_acm/communications_of_the_acm_infographic.pdf` |
 | 19 | IEEE Transactions on Software Engineering | ok | `software_engineering/software_engineering_infographic.pdf` |
 | 20 | IEEE Transactions on Information Forensics and Security | ok | `information_forensics_and_security/information_forensics_and_security_infographic.pdf` |
-| 21 | IEEE Transactions on Parallel and Distributed Systems | ok | `parallel_and_distributed_systems/parallel_and_distributed_systems_infographic.pdf` |
-| 22 | IEEE Transactions on Computers | ok | `computers/computers_infographic.pdf` |
-| 23 | IEEE Transactions on Networking | ok | `networking/networking_infographic.pdf` |
-| 24 | IEEE Transactions on Services Computing | ok | `services_computing/services_computing_infographic.pdf` |
-| 25 | IEEE Transactions on Network and Service Management | ok | `network_and_service_management/network_and_service_management_infographic.pdf` |
+| 21 | IEEE Transactions on Computers | ok | `computers/computers_infographic.pdf` |
+| 22 | IEEE Transactions on Parallel and Distributed Systems | ok | `parallel_and_distributed_systems/parallel_and_distributed_systems_infographic.pdf` |
+| 23 | IEEE Transactions on Services Computing | ok | `services_computing/services_computing_infographic.pdf` |
+| 24 | IEEE Transactions on Network and Service Management | ok | `network_and_service_management/network_and_service_management_infographic.pdf` |
+| 25 | IEEE Transactions on Networking | ok | `networking/networking_infographic.pdf` |
 | 26 | ACM Computing Surveys | ok | `acm_computing_surveys/acm_computing_surveys_infographic.pdf` |
 | 27 | IEEE Transactions on Haptics | ok | `haptics/haptics_infographic.pdf` |
 | 28 | IEEE Transactions on Robotics | ok | `robotics/robotics_infographic.pdf` |
 | 29 | IEEE Transactions on Cloud Computing | ok | `cloud_computing/cloud_computing_infographic.pdf` |
 | 30 | The VLDB Journal | ok | `the_vldb_journal/the_vldb_journal_infographic.pdf` |
-| 31 | ACM Transactions on Software Engineering and Methodology | ok | `acm_transactions_on_software_engineering_and_methodology/acm_transactions_on_software_engineering_and_methodology_infographic.pdf` |
-| 32 | IEEE Transactions on Big Data | ok | `big_data/big_data_infographic.pdf` |
-| 33 | Machine Learning | ok | `machine_learning/machine_learning_infographic.pdf` |
+| 31 | IEEE Transactions on Big Data | ok | `big_data/big_data_infographic.pdf` |
+| 32 | Machine Learning | ok | `machine_learning/machine_learning_infographic.pdf` |
+| 33 | ACM Transactions on Software Engineering and Methodology | ok | `acm_transactions_on_software_engineering_and_methodology/acm_transactions_on_software_engineering_and_methodology_infographic.pdf` |
 | 34 | IEEE Transactions on Affective Computing | ok | `affective_computing/affective_computing_infographic.pdf` |
 | 35 | Data Mining and Knowledge Discovery | ok | `data_mining_and_knowledge_discovery/data_mining_and_knowledge_discovery_infographic.pdf` |
 | 36 | IEEE Transactions on Cognitive and Developmental Systems | ok | `cognitive_and_developmental_systems/cognitive_and_developmental_systems_infographic.pdf` |
@@ -50,6 +50,6 @@ Total journals: 46
 | 41 | Journal of the ACM | ok | `journal_of_the_acm/journal_of_the_acm_infographic.pdf` |
 | 42 | IEEE Transactions on Artificial Intelligence | ok | `artificial_intelligence_s4210169448/artificial_intelligence_s4210169448_infographic.pdf` |
 | 43 | IEEE Transactions on Learning Technologies | ok | `learning_technologies/learning_technologies_infographic.pdf` |
-| 44 | ACM Transactions on Database Systems | ok | `acm_transactions_on_database_systems/acm_transactions_on_database_systems_infographic.pdf` |
-| 45 | Journal of Machine Learning Research | ok | `journal_of_machine_learning_research/journal_of_machine_learning_research_infographic.pdf` |
+| 44 | Journal of Machine Learning Research | ok | `journal_of_machine_learning_research/journal_of_machine_learning_research_infographic.pdf` |
+| 45 | ACM Transactions on Database Systems | ok | `acm_transactions_on_database_systems/acm_transactions_on_database_systems_infographic.pdf` |
 | 46 | ACM Transactions on Programming Languages and Systems | ok | `acm_transactions_on_programming_languages_and_systems/acm_transactions_on_programming_languages_and_systems_infographic.pdf` |

@@ -67,7 +67,7 @@ year,rank,author_name,openalex_author_id,paper_count
 2019,4,Zhenchang Xing,https://openalex.org/A5028641941,1
 2019,4,Xin Xia,https://openalex.org/A5006669765,1
 2019,4,Xinyu Wang,https://openalex.org/A5100352800,1
-2019,4,John Grundy,https://openalex.org/A5082913979,1
+2019,4,John C. Grundy,https://openalex.org/A5082913979,1
 2019,4,Stefan Wagner,https://openalex.org/A5041829889,1
 2019,4,Daniel Méndez,https://openalex.org/A5059051408,1
 2019,4,Antonio Vetrò,https://openalex.org/A5047965231,1
@@ -84,7 +84,7 @@ year,rank,author_name,openalex_author_id,paper_count
 2020,2,David Lo,https://openalex.org/A5081036622,3
 2020,4,Haipeng Cai,https://openalex.org/A5076081056,2
 2020,4,Zhenchang Xing,https://openalex.org/A5028641941,2
-2020,4,John Grundy,https://openalex.org/A5082913979,2
+2020,4,John C. Grundy,https://openalex.org/A5082913979,2
 2020,4,Shaukat Ali,https://openalex.org/A5076142098,2
 2020,4,Tao Yue,https://openalex.org/A5058828089,2
 2020,4,Sven Apel,https://openalex.org/A5054951840,2
@@ -105,10 +105,10 @@ year,rank,author_name,openalex_author_id,paper_count
 2021,4,Maxime Cordy,https://openalex.org/A5000695937,3
 2021,4,Yves Le Traon,https://openalex.org/A5040574362,3
 2021,4,Zhen Ming Jiang,https://openalex.org/A5085576468,3
-2021,4,Tegawendé F. Bissyandé,https://openalex.org/A5082835974,3
+2021,4,Tegawendé François Bissyandé,https://openalex.org/A5082835974,3
 2021,4,Jacques Klein,https://openalex.org/A5040326968,3
-2021,4,Michael R. Lyu,https://openalex.org/A5069596903,3
-2021,4,John Grundy,https://openalex.org/A5082913979,3
+2021,4,Michael Rung-Tsong Lyu,https://openalex.org/A5069596903,3
+2021,4,John C. Grundy,https://openalex.org/A5082913979,3
 2021,4,Gabriele Bavota,https://openalex.org/A5056526226,3
 2021,4,Foutse Khomh,https://openalex.org/A5071052367,3
 2021,13,Christian Bird,https://openalex.org/A5036278905,2
@@ -122,19 +122,19 @@ year,rank,author_name,openalex_author_id,paper_count
 2022,1,Xin Xia,https://openalex.org/A5006669765,8
 2022,2,David Lo,https://openalex.org/A5081036622,6
 2022,3,Ahmed E. Hassan,https://openalex.org/A5091586373,5
-2022,3,Lionel Briand,https://openalex.org/A5078533117,5
+2022,3,Lionel Claude Briand,https://openalex.org/A5078533117,5
 2022,5,Lei Ma,https://openalex.org/A5101468661,4
 2022,5,Yang Liu,https://openalex.org/A5100355692,4
 2022,5,Robert Feldt,https://openalex.org/A5063787358,4
 2022,5,Yves Le Traon,https://openalex.org/A5040574362,4
 2022,5,Jacques Klein,https://openalex.org/A5040326968,4
-2022,5,Tegawendé F. Bissyandé,https://openalex.org/A5082835974,4
+2022,5,Tegawendé François Bissyandé,https://openalex.org/A5082835974,4
 2022,11,Paolo Tonella,https://openalex.org/A5025438762,3
 2022,11,Sebastiano Panichella,https://openalex.org/A5063227479,3
 2022,11,Shin Yoo,https://openalex.org/A5070401254,3
 2022,11,Xiaoguang Mao,https://openalex.org/A5080183182,3
-2022,11,Zhi Jin,https://openalex.org/A5049100391,3
-2022,11,John Grundy,https://openalex.org/A5082913979,3
+2022,11,Zhi Gang Jin,https://openalex.org/A5049100391,3
+2022,11,John C. Grundy,https://openalex.org/A5082913979,3
 2022,11,Massimiliano Di Penta,https://openalex.org/A5025099559,3
 2022,11,Mike Papadakis,https://openalex.org/A5081145634,3
 2022,11,Fabrizio Pastore,https://openalex.org/A5042872250,3
@@ -159,50 +159,48 @@ year,rank,author_name,openalex_author_id,paper_count
 2023,15,Junjie Chen,https://openalex.org/A5100365555,3
 2023,15,Jiajun Jiang,https://openalex.org/A5044689090,3
 2023,15,Haoyu Wang,https://openalex.org/A5115695530,3
-2024,1,David Lo,https://openalex.org/A5081036622,13
-2024,2,Yang Liu,https://openalex.org/A5100355692,8
-2024,3,Li Li,https://openalex.org/A5106407830,7
-2024,3,Chunrong Fang,https://openalex.org/A5075174750,7
-2024,5,Zhi Jin,https://openalex.org/A5049100391,6
-2024,5,Ge Li,https://openalex.org/A5100447682,6
-2024,5,Quanjun Zhang,https://openalex.org/A5101756397,6
-2024,5,Zhenyu Chen,https://openalex.org/A5100422935,6
-2024,5,Foutse Khomh,https://openalex.org/A5071052367,6
-2024,10,Daniel Russo,https://openalex.org/A5051068084,5
-2024,10,Chakkrit Tantithamthavorn,https://openalex.org/A5081449581,5
-2024,10,Zhenpeng Chen,https://openalex.org/A5031457464,5
-2024,10,Hongyu Zhang,https://openalex.org/A5100412598,5
-2024,10,Lionel Briand,https://openalex.org/A5078533117,5
-2024,10,Xiaofei Xie,https://openalex.org/A5084396416,5
-2024,10,Haoyu Wang,https://openalex.org/A5115695530,5
-2024,10,Junjie Chen,https://openalex.org/A5100365555,5
-2024,10,John Grundy,https://openalex.org/A5082913979,5
-2024,10,Tegawendé F. Bissyandé,https://openalex.org/A5082835974,5
-2024,20,Jie M. Zhang,https://openalex.org/A5088708850,4
-2025,1,David Lo,https://openalex.org/A5081036622,14
-2025,2,Junjie Chen,https://openalex.org/A5100365555,8
-2025,2,Tegawendé F. Bissyandé,https://openalex.org/A5082835974,8
-2025,2,Chunrong Fang,https://openalex.org/A5075174750,8
-2025,5,Xing Hu,https://openalex.org/A5047688641,7
-2025,5,Xin Xia,https://openalex.org/A5006669765,7
-2025,5,Yang Liu,https://openalex.org/A5100355692,7
-2025,5,Jacques Klein,https://openalex.org/A5040326968,7
-2025,5,Zibin Zheng,https://openalex.org/A5000582109,7
-2025,5,Zhenyu Chen,https://openalex.org/A5100422935,7
-2025,11,Peng Liang,https://openalex.org/A5049939779,6
-2025,11,Xiaofei Xie,https://openalex.org/A5084396416,6
-2025,11,Hongyu Zhang,https://openalex.org/A5100412598,6
-2025,11,Hui Liu,https://openalex.org/A5024721944,6
-2025,15,Zhi Jin,https://openalex.org/A5049100391,5
-2025,15,Xiang Chen,https://openalex.org/A5100441911,5
-2025,15,Haipeng Cai,https://openalex.org/A5076081056,5
-2025,15,Haoyu Wang,https://openalex.org/A5115695530,5
-2025,15,Tao Xie,https://openalex.org/A5048118068,5
-2025,15,Federica Sarro,https://openalex.org/A5012165852,5
-2025,15,Michael R. Lyu,https://openalex.org/A5069596903,5
-2025,15,Lu Zhang,https://openalex.org/A5100388576,5
-2025,15,Shikai Guo,https://openalex.org/A5018071549,5
-2025,15,Jidong Ge,https://openalex.org/A5075214885,5
-2025,15,Chuanyi Li,https://openalex.org/A5103039853,5
-2025,15,Andreas Zeller,https://openalex.org/A5051672229,5
-2025,15,Foutse Khomh,https://openalex.org/A5071052367,5
+2024,1,Chakkrit Tantithamthavorn,https://openalex.org/A5081449581,5
+2024,1,Junjie Chen,https://openalex.org/A5100365555,5
+2024,3,Zhi Gang Jin,https://openalex.org/A5049100391,4
+2024,3,Ge Li,https://openalex.org/A5100447682,4
+2024,3,Daniel Russo,https://openalex.org/A5051068084,4
+2024,3,Li Li,https://openalex.org/A5106407830,4
+2024,3,David Lo,https://openalex.org/A5081036622,4
+2024,3,Lionel Claude Briand,https://openalex.org/A5078533117,4
+2024,3,Xiaofei Xie,https://openalex.org/A5084396416,4
+2024,3,Yang Liu,https://openalex.org/A5100355692,4
+2024,3,Hongyu Zhang,https://openalex.org/A5100412598,4
+2024,3,John C. Grundy,https://openalex.org/A5082913979,4
+2024,3,Foutse Khomh,https://openalex.org/A5071052367,4
+2024,3,Chunrong Fang,https://openalex.org/A5075174750,4
+2024,15,Yue Liu,https://openalex.org/A5100320074,3
+2024,15,Zhenpeng Chen,https://openalex.org/A5031457464,3
+2024,15,Federica Sarro,https://openalex.org/A5012165852,3
+2024,15,Lei Ma,https://openalex.org/A5101468661,3
+2024,15,Zhenchang Xing,https://openalex.org/A5028641941,3
+2024,15,Xiapu Luo,https://openalex.org/A5100400376,3
+2024,15,Dan Hao,https://openalex.org/A5085393851,3
+2024,15,Zhen Ming Jiang,https://openalex.org/A5085576468,3
+2024,15,Quanjun Zhang,https://openalex.org/A5101756397,3
+2024,15,Zhenyu Chen,https://openalex.org/A5100422935,3
+2024,15,Shing-Chi Cheung,https://openalex.org/A5034057959,3
+2025,1,David Lo,https://openalex.org/A5081036622,15
+2025,2,Xin Xia,https://openalex.org/A5006669765,8
+2025,3,Xing Hu,https://openalex.org/A5047688641,7
+2025,3,Yang Liu,https://openalex.org/A5100355692,7
+2025,5,Haoyu Wang,https://openalex.org/A5115695530,6
+2025,5,Xiaofei Xie,https://openalex.org/A5084396416,6
+2025,5,Chunrong Fang,https://openalex.org/A5075174750,6
+2025,5,Zhenyu Chen,https://openalex.org/A5100422935,6
+2025,9,Zhi Gang Jin,https://openalex.org/A5049100391,5
+2025,9,Zibin Zheng,https://openalex.org/A5000582109,5
+2025,9,Xiang Chen,https://openalex.org/A5100441911,5
+2025,9,Jacques Klein,https://openalex.org/A5040326968,5
+2025,9,Tegawendé François Bissyandé,https://openalex.org/A5082835974,5
+2025,9,Li Li,https://openalex.org/A5106407830,5
+2025,9,Tao Xie,https://openalex.org/A5048118068,5
+2025,9,Jidong Ge,https://openalex.org/A5075214885,5
+2025,9,Chuanyi Li,https://openalex.org/A5103039853,5
+2025,9,LiGuo Huang,https://openalex.org/A5028716858,5
+2025,9,Hui Liu,https://openalex.org/A5024721944,5
+2025,20,Ge Li,https://openalex.org/A5100447682,4

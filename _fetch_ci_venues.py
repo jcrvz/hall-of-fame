@@ -1,12 +1,12 @@
 """One-shot script to build venues_v3.json from verified OpenAlex source IDs."""
-import json, requests, time
+import json, os, requests, time
 from pathlib import Path
 
 HERE = Path(__file__).parent
 
 def fetch(source_id: str) -> dict:
     url = f"https://api.openalex.org/sources/{source_id}"
-    r = requests.get(url, params={"mailto": "mrcrois@gmail.com"}, timeout=30)
+    r = requests.get(url, params={"mailto": os.environ.get("OPENALEX_MAILTO", "")}, timeout=30)
     r.raise_for_status()
     return r.json()
 
@@ -97,7 +97,7 @@ SEARCH_EXTRA = [
 print("\nSearching for additional venues …\n")
 for q in SEARCH_EXTRA:
     r = requests.get('https://api.openalex.org/sources',
-        params={'search': q, 'per-page': 1, 'mailto': 'mrcrois@gmail.com'}, timeout=30)
+        params={'search': q, 'per-page': 1, 'mailto': os.environ.get('OPENALEX_MAILTO', '')}, timeout=30)
     r.raise_for_status()
     hits = r.json().get('results', [])
     if hits:

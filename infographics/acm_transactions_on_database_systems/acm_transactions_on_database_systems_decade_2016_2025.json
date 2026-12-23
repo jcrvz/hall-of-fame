@@ -1,0 +1,451 @@
+{
+ "years": [
+  2016,
+  2017,
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024,
+  2025
+ ],
+ "papers": 187,
+ "authors_total": 587,
+ "papers_with_top_authors": 67,
+ "papers_per_year": {
+  "2016": 36,
+  "2017": 22,
+  "2018": 17,
+  "2019": 18,
+  "2020": 18,
+  "2021": 14,
+  "2022": 18,
+  "2023": 11,
+  "2024": 14,
+  "2025": 19
+ },
+ "authors": [
+  {
+   "name": "Wenfei Fan",
+   "openalex_author_id": "https://openalex.org/A5070565287",
+   "affiliation": "Beihang University",
+   "by_year": {
+    "2016": 1,
+    "2017": 0,
+    "2018": 2,
+    "2019": 1,
+    "2020": 3,
+    "2021": 0,
+    "2022": 1,
+    "2023": 0,
+    "2024": 2,
+    "2025": 0
+   },
+   "total": 10,
+   "first": 8,
+   "middle": 2,
+   "last": 0
+  },
+  {
+   "name": "Ping Lü",
+   "openalex_author_id": "https://openalex.org/A5013499387",
+   "affiliation": "Beihang University",
+   "by_year": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 2,
+    "2019": 1,
+    "2020": 3,
+    "2021": 0,
+    "2022": 0,
+    "2023": 0,
+    "2024": 2,
+    "2025": 0
+   },
+   "total": 8,
+   "first": 0,
+   "middle": 5,
+   "last": 3
+  },
+  {
+   "name": "Benny Kimelfeld",
+   "openalex_author_id": "https://openalex.org/A5006706357",
+   "affiliation": "Technion – Israel Institute of Technology",
+   "by_year": {
+    "2016": 1,
+    "2017": 1,
+    "2018": 1,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 1,
+    "2023": 1,
+    "2024": 1,
+    "2025": 0
+   },
+   "total": 6,
+   "first": 1,
+   "middle": 5,
+   "last": 0
+  },
+  {
+   "name": "Dan Olteanu",
+   "openalex_author_id": "https://openalex.org/A5035180920",
+   "affiliation": "University of Oxford",
+   "by_year": {
+    "2016": 2,
+    "2017": 1,
+    "2018": 0,
+    "2019": 0,
+    "2020": 3,
+    "2021": 0,
+    "2022": 0,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0
+   },
+   "total": 6,
+   "first": 1,
+   "middle": 4,
+   "last": 1
+  },
+  {
+   "name": "Cristian Riveros",
+   "openalex_author_id": "https://openalex.org/A5083030983",
+   "affiliation": "Pontificia Universidad Católica de Chile",
+   "by_year": {
+    "2016": 1,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 1,
+    "2021": 1,
+    "2022": 0,
+    "2023": 0,
+    "2024": 2,
+    "2025": 0
+   },
+   "total": 5,
+   "first": 0,
+   "middle": 4,
+   "last": 1
+  },
+  {
+   "name": "Hung Q. Ngo",
+   "openalex_author_id": "https://openalex.org/A5062573204",
+   "affiliation": "",
+   "by_year": {
+    "2016": 1,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 3,
+    "2021": 1,
+    "2022": 0,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0
+   },
+   "total": 5,
+   "first": 0,
+   "middle": 5,
+   "last": 0
+  },
+  {
+   "name": "Yufei Tao",
+   "openalex_author_id": "https://openalex.org/A5048609852",
+   "affiliation": "Chinese University of Hong Kong",
+   "by_year": {
+    "2016": 0,
+    "2017": 1,
+    "2018": 0,
+    "2019": 1,
+    "2020": 1,
+    "2021": 0,
+    "2022": 1,
+    "2023": 1,
+    "2024": 0,
+    "2025": 0
+   },
+   "total": 5,
+   "first": 0,
+   "middle": 2,
+   "last": 3
+  },
+  {
+   "name": "Balder ten Cate",
+   "openalex_author_id": "https://openalex.org/A5080220262",
+   "affiliation": "University of California, Santa Cruz",
+   "by_year": {
+    "2016": 1,
+    "2017": 2,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 1,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0
+   },
+   "total": 4,
+   "first": 2,
+   "middle": 2,
+   "last": 0
+  },
+  {
+   "name": "Christoph E. Koch",
+   "openalex_author_id": "https://openalex.org/A5101903922",
+   "affiliation": "École Polytechnique Fédérale de Lausanne",
+   "by_year": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 1,
+    "2019": 0,
+    "2020": 1,
+    "2021": 0,
+    "2022": 1,
+    "2023": 0,
+    "2024": 0,
+    "2025": 1
+   },
+   "total": 4,
+   "first": 0,
+   "middle": 2,
+   "last": 2
+  },
+  {
+   "name": "Christopher Ré",
+   "openalex_author_id": "https://openalex.org/A5103852640",
+   "affiliation": "Stanford University",
+   "by_year": {
+    "2016": 2,
+    "2017": 1,
+    "2018": 1,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 0,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0
+   },
+   "total": 4,
+   "first": 0,
+   "middle": 1,
+   "last": 3
+  },
+  {
+   "name": "Ke Yi",
+   "openalex_author_id": "https://openalex.org/A5009196125",
+   "affiliation": "Hong Kong University of Science and Technology",
+   "by_year": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 2,
+    "2020": 0,
+    "2021": 0,
+    "2022": 1,
+    "2023": 0,
+    "2024": 1,
+    "2025": 0
+   },
+   "total": 4,
+   "first": 0,
+   "middle": 4,
+   "last": 0
+  },
+  {
+   "name": "Lei Chen",
+   "openalex_author_id": "https://openalex.org/A5100333516",
+   "affiliation": "Hong Kong University of Science and Technology",
+   "by_year": {
+    "2016": 0,
+    "2017": 2,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 1,
+    "2023": 0,
+    "2024": 0,
+    "2025": 1
+   },
+   "total": 4,
+   "first": 0,
+   "middle": 3,
+   "last": 1
+  },
+  {
+   "name": "Mahmoud Abo Khamis",
+   "openalex_author_id": "https://openalex.org/A5034538466",
+   "affiliation": "",
+   "by_year": {
+    "2016": 1,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 2,
+    "2021": 1,
+    "2022": 0,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0
+   },
+   "total": 4,
+   "first": 4,
+   "middle": 0,
+   "last": 0
+  },
+  {
+   "name": "Marcelo Arenas",
+   "openalex_author_id": "https://openalex.org/A5011691423",
+   "affiliation": "Pontificia Universidad Católica de Chile",
+   "by_year": {
+    "2016": 1,
+    "2017": 2,
+    "2018": 1,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 0,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0
+   },
+   "total": 4,
+   "first": 4,
+   "middle": 0,
+   "last": 0
+  },
+  {
+   "name": "Martín Ugarte",
+   "openalex_author_id": "https://openalex.org/A5024206144",
+   "affiliation": "Millennium Institute for Integrative Biology",
+   "by_year": {
+    "2016": 0,
+    "2017": 2,
+    "2018": 0,
+    "2019": 0,
+    "2020": 1,
+    "2021": 1,
+    "2022": 0,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0
+   },
+   "total": 4,
+   "first": 0,
+   "middle": 2,
+   "last": 2
+  },
+  {
+   "name": "Phokion G. Kolaitis",
+   "openalex_author_id": "https://openalex.org/A5041825861",
+   "affiliation": "University of California, Santa Cruz",
+   "by_year": {
+    "2016": 1,
+    "2017": 1,
+    "2018": 0,
+    "2019": 0,
+    "2020": 1,
+    "2021": 1,
+    "2022": 0,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0
+   },
+   "total": 4,
+   "first": 1,
+   "middle": 3,
+   "last": 0
+  },
+  {
+   "name": "Pierre Bourhis",
+   "openalex_author_id": "https://openalex.org/A5078941176",
+   "affiliation": "Institut national de recherche en sciences et technologies du numérique",
+   "by_year": {
+    "2016": 2,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 1,
+    "2021": 1,
+    "2022": 0,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0
+   },
+   "total": 4,
+   "first": 2,
+   "middle": 2,
+   "last": 0
+  },
+  {
+   "name": "Shaoxu Song",
+   "openalex_author_id": "https://openalex.org/A5084430029",
+   "affiliation": "Tsinghua University",
+   "by_year": {
+    "2016": 0,
+    "2017": 1,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 1,
+    "2022": 1,
+    "2023": 0,
+    "2024": 0,
+    "2025": 1
+   },
+   "total": 4,
+   "first": 2,
+   "middle": 2,
+   "last": 0
+  },
+  {
+   "name": "Wim Martens",
+   "openalex_author_id": "https://openalex.org/A5016412428",
+   "affiliation": "University of Bayreuth",
+   "by_year": {
+    "2016": 0,
+    "2017": 1,
+    "2018": 0,
+    "2019": 2,
+    "2020": 0,
+    "2021": 0,
+    "2022": 0,
+    "2023": 1,
+    "2024": 0,
+    "2025": 0
+   },
+   "total": 4,
+   "first": 2,
+   "middle": 1,
+   "last": 1
+  },
+  {
+   "name": "Wolfgang Gatterbauer",
+   "openalex_author_id": "https://openalex.org/A5086781628",
+   "affiliation": "Northeastern University",
+   "by_year": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 1,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 0,
+    "2023": 2,
+    "2024": 0,
+    "2025": 1
+   },
+   "total": 4,
+   "first": 0,
+   "middle": 3,
+   "last": 1
+  }
+ ]
+}

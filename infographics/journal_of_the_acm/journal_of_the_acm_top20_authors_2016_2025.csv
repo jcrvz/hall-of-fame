@@ -159,27 +159,27 @@ year,rank,author_name,openalex_author_id,paper_count
 2023,3,Guido Tagliavini,https://openalex.org/A5001892955,1
 2023,3,Ehud Hrushovski,https://openalex.org/A5053070582,1
 2023,3,Amaury Pouly,https://openalex.org/A5072806743,1
-2024,1,Jason M. Altschuler,https://openalex.org/A5039466187,2
 2024,1,Sinho Chewi,https://openalex.org/A5052571538,2
 2024,1,Alexandros Hollender,https://openalex.org/A5065826113,2
-2024,4,Juan A. Garay,https://openalex.org/A5005281401,1
-2024,4,Aggelos Kiayias,https://openalex.org/A5073753740,1
-2024,4,Nikos Leonardos,https://openalex.org/A5044456685,1
-2024,4,Oded Regev,https://openalex.org/A5049700941,1
-2024,4,Amin Timany,https://openalex.org/A5030831735,1
-2024,4,Robbert Krebbers,https://openalex.org/A5029418370,1
-2024,4,Derek Dreyer,https://openalex.org/A5050585539,1
-2024,4,Lars Birkedal,https://openalex.org/A5055959064,1
-2024,4,Takashi Yamakawa,https://openalex.org/A5101434973,1
-2024,4,Mark Zhandry,https://openalex.org/A5024874638,1
-2024,4,Matthieu Sozeau,https://openalex.org/A5065124885,1
-2024,4,Yannick Forster,https://openalex.org/A5080496189,1
-2024,4,Meven Lennon-Bertrand,https://openalex.org/A5037347110,1
-2024,4,Jakob Botsch Nielsen,https://openalex.org/A5021249825,1
-2024,4,Nicolas Tabareau,https://openalex.org/A5033499088,1
-2024,4,Théo Winterhalter,https://openalex.org/A5066566147,1
-2024,4,Édouard Bonnet,https://openalex.org/A5083806838,1
-2025,1,Richard Peng,https://openalex.org/A5102611578,3
+2024,3,Juan A. Garay,https://openalex.org/A5005281401,1
+2024,3,Aggelos Kiayias,https://openalex.org/A5073753740,1
+2024,3,Nikos Leonardos,https://openalex.org/A5044456685,1
+2024,3,Amin Timany,https://openalex.org/A5030831735,1
+2024,3,Robbert Krebbers,https://openalex.org/A5029418370,1
+2024,3,Derek Dreyer,https://openalex.org/A5050585539,1
+2024,3,Lars Birkedal,https://openalex.org/A5055959064,1
+2024,3,Takashi Yamakawa,https://openalex.org/A5101434973,1
+2024,3,Mark Zhandry,https://openalex.org/A5024874638,1
+2024,3,Édouard Bonnet,https://openalex.org/A5083806838,1
+2024,3,Ugo Giocanti,https://openalex.org/A5045368261,1
+2024,3,Patrice Ossona de Mendez,https://openalex.org/A5004397700,1
+2024,3,Pierre Simon,https://openalex.org/A5108734495,1
+2024,3,Stéphan Thomassé,https://openalex.org/A5033238040,1
+2024,3,Szymon Toruńczyk,https://openalex.org/A5085711958,1
+2024,3,Mladen Mikša,https://openalex.org/A5090900538,1
+2024,3,Jakob Nordström,https://openalex.org/A5003633660,1
+2024,3,Jason M. Altschuler,https://openalex.org/A5039466187,1
+2025,1,Richard Peng,https://openalex.org/A5112534230,3
 2025,2,Sushant Sachdeva,https://openalex.org/A5067464936,2
 2025,2,Jason Li,https://openalex.org/A5026118558,2
 2025,2,Debmalya Panigrahi,https://openalex.org/A5087182068,2
@@ -187,15 +187,15 @@ year,rank,author_name,openalex_author_id,paper_count
 2025,2,Zihan Zhang,https://openalex.org/A5065287257,2
 2025,2,Yuxin Chen,https://openalex.org/A5100416078,2
 2025,2,Jason D. Lee,https://openalex.org/A5059740024,2
-2025,2,Simon S. Du,https://openalex.org/A5033061754,2
+2025,2,Simon Shaolei Du,https://openalex.org/A5033061754,2
+2025,2,Martin Grohe,https://openalex.org/A5073893026,2
+2025,2,Moritz Lichter,https://openalex.org/A5050723678,2
+2025,2,Daniel Neuen,https://openalex.org/A5008306814,2
+2025,2,Pascal Schweitzer,https://openalex.org/A5017685495,2
 2025,2,Danupon Nanongkai,https://openalex.org/A5074369690,2
 2025,2,Alexandros Hollender,https://openalex.org/A5065826113,2
-2025,12,Li Chen,https://openalex.org/A5030444476,1
-2025,12,Rasmus Kyng,https://openalex.org/A5053449713,1
-2025,12,Yang P. Liu,https://openalex.org/A5063729451,1
-2025,12,Maximilian Probst Gutenberg,https://openalex.org/A5015325792,1
-2025,12,Huijia Lin,https://openalex.org/A5112276639,1
-2025,12,Amit Sahai,https://openalex.org/A5103835895,1
-2025,12,André Platzer,https://openalex.org/A5080481427,1
-2025,12,Long Qian,https://openalex.org/A5101963221,1
-2025,12,Vera Traub,https://openalex.org/A5065421870,1
+2025,16,Oded Regev,https://openalex.org/A5049700941,1
+2025,16,Li Chen,https://openalex.org/A5030444476,1
+2025,16,Rasmus Kyng,https://openalex.org/A5053449713,1
+2025,16,Yang P. Liu,https://openalex.org/A5063729451,1
+2025,16,Maximilian Probst Gutenberg,https://openalex.org/A5015325792,1

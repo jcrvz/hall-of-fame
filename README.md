@@ -1,6 +1,6 @@
 # Hall of Fame: Journal Author Infographics
 
-Generate publication-ready infographics from OpenAlex data that show the top authors per year for a journal, then optionally combine many journals into a single bound PDF volume.
+Generate publication-ready infographics from OpenAlex data that show who signs the most papers in a journal over a decade, then optionally combine many journals into a single bound PDF volume.
 
 This repository includes both the pipeline code and generated outputs under `infographics/`.
 
@@ -37,7 +37,8 @@ hall-of-fame/
 │   ├── all_journals_infographic.pdf
 │   ├── INDEX.md
 │   └── <slug>/                     # Per-journal subdirectory
-│       ├── <slug>_top20_authors_<start>_<end>.csv
+│       ├── <slug>_top20_authors_<start>_<end>.csv   # top 20 of each year
+│       ├── <slug>_decade_<start>_<end>.json         # top 20 of the whole window (drawn on the page)
 │       ├── <slug>_infographic.pdf
 │       ├── <slug>_infographic.png
 │       ├── works_cache_v2/<source_id>.jsonl
@@ -145,7 +146,7 @@ python3 make_journal_infographic.py --source-id S1234567 --name "Your Journal"
 | `--name STR` | — | Display name when `--source-id` is not in the venues file |
 | `--start YEAR` | `2016` | Start year, inclusive |
 | `--end YEAR` | `2025` | End year, inclusive |
-| `--hyperprolific-multiplier INT` | `2` | Multiplier over the 10-paper human ceiling for hot-zone colouring |
+| `--hyperprolific-multiplier INT` | `2` | Accepted for compatibility; only affects the summary page of the bound volume |
 | `--refresh` | off | Force re-download even when cache exists |
 | `--from-csv` | off | Re-render from `<slug>_top20_authors_<start>_<end>.csv` if present |
 | `--out STR` | `<slug>_infographic` | Output filename stem |
@@ -158,7 +159,7 @@ python3 make_journal_infographic.py --source-id S1234567 --name "Your Journal"
 | `--start YEAR` | `2016` | Start year, inclusive |
 | `--end YEAR` | `2025` | End year, inclusive |
 | `--workers INT` | `2` | Parallel workers for journal runs |
-| `--hyperprolific-multiplier INT` | `2` | Hyperprolific threshold multiplier |
+| `--hyperprolific-multiplier INT` | `2` | Papers per year counted on the summary page = N × 10 (default 20) |
 | `--refresh` | off | Rebuild even when journal PDF already exists |
 | `--from-csv` | off | Re-render journals from existing CSVs when available |
 | `--fail-fast` | off | Stop immediately on the first journal failure |
@@ -180,7 +181,8 @@ python3 make_journal_infographic.py --source-id S1234567 --name "Your Journal"
 
 Per journal (`infographics/<slug>/` in batch mode):
 
-- `<slug>_top20_authors_<start>_<end>.csv`
+- `<slug>_top20_authors_<start>_<end>.csv`: top 20 of each year
+- `<slug>_decade_<start>_<end>.json`: top 20 of the whole window, with yearly counts and byline positions
 - `<slug>_infographic.pdf`
 - `<slug>_infographic.png`
 - `works_cache_v2/<source_id>.jsonl`
@@ -196,8 +198,13 @@ Batch output (`infographics/`):
 - **Data source:** OpenAlex `works` endpoint with `type:article` and cursor pagination.
 - **Input fields fetched:** `id`, `publication_year`, `type`, `authorships`.
 - **Exclusion criteria:** a work is dropped if its ID appears in `bad_works.txt`, or if its authorship list exceeds 30 authors (masthead/front-matter heuristic).
-- **Ranking:** dense rank per year with a top-20 cutoff plus tie extension. If tie extension would exceed 30 rows for a year, fallback is strict first 20.
-- **Heat scale:** colour warmth is linear between the human ceiling (10 papers/year) and the hyperprolific threshold (`--hyperprolific-multiplier × 10`, default 20).
+- **Page ranking:** the infographic lists the 20 authors with the most papers over the whole window. Ties are ordered by name and the list is cut strictly at 20. An author is counted once per paper.
+- **Headline share:** papers with at least one of those 20 authors, divided by all papers kept.
+- **Byline bar:** share of each author's papers signed as first, middle and last author, as given by OpenAlex.
+- **CSV ranking:** dense rank per year with a top-20 cutoff plus tie extension. If tie extension would exceed 30 rows for a year, fallback is strict first 20.
+- **Red bars:** 10 or more papers in the journal in one year. This is a reading aid, not a limit on what a person can do.
+- **Summary page:** counts authors across all journals in the volume, from the local caches. It is skipped if any cache is missing.
+- **Interpretation:** counts describe signatures, not contribution or misconduct.
 
 ## Reproducibility notes
 
@@ -208,8 +215,8 @@ Batch output (`infographics/`):
 
 ## Configuration tips
 
-- Update `OPENALEX_MAILTO` in `make_journal_infographic.py` to your own email for OpenAlex polite-pool requests.
-- **OpenAlex API key (required for fresh fetches):** As of late 2026, OpenAlex requires a free API key for cursor-based pagination past the first page. Without it, `fetch_works` will fail with HTTP 401 after the first 200 results. Register at <https://openalex.org/> and pass the key via the `api_key` parameter in the `fetch_works` request params (or set it as an environment variable). Existing `works_cache_v2/` JSONL caches are unaffected — use `--from-csv` or `--refresh` only when you have a valid key.
+- Optionally set the `OPENALEX_MAILTO` environment variable to your own email; it is then sent with OpenAlex requests.
+- **OpenAlex API key (required for fresh fetches):** As of late 2026, OpenAlex requires a free API key for cursor-based pagination past the first page. Without it, `fetch_works` will fail with HTTP 401 after the first 200 results. `--refresh` re-downloads the whole window and replaces the cache. Register at <https://openalex.org/> and pass the key via the `api_key` parameter in the `fetch_works` request params (or set it as an environment variable). Existing `works_cache_v2/` JSONL caches are unaffected — use `--from-csv` or `--refresh` only when you have a valid key.
 - If font files are missing, run:
 
   ```bash

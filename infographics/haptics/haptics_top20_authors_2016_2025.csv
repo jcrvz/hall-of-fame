@@ -48,7 +48,7 @@ year,rank,author_name,openalex_author_id,paper_count
 2018,3,Hong Z. Tan,https://openalex.org/A5017494050,2
 2018,3,Γεώργιος Κορρές,https://openalex.org/A5062362119,2
 2018,3,Wanjoo Park,https://openalex.org/A5078570593,2
-2018,3,Mohamad Eid,https://openalex.org/A5058485804,2
+2018,3,Mohamad A. Eid,https://openalex.org/A5058485804,2
 2018,3,Shogo Okamoto,https://openalex.org/A5029156864,2
 2018,3,Yoji Yamada,https://openalex.org/A5003234718,2
 2018,3,Hikaru Nagano,https://openalex.org/A5027734240,2
@@ -117,7 +117,7 @@ year,rank,author_name,openalex_author_id,paper_count
 2021,8,Yuki Ban,https://openalex.org/A5018439268,2
 2021,8,Allison M. Okamura,https://openalex.org/A5067958710,2
 2021,8,Wanjoo Park,https://openalex.org/A5078570593,2
-2021,8,Mohamad Eid,https://openalex.org/A5058485804,2
+2021,8,Mohamad A. Eid,https://openalex.org/A5058485804,2
 2021,8,Andreas Noll,https://openalex.org/A5028732191,2
 2021,8,Başak Güleçyüz,https://openalex.org/A5014021091,2
 2021,8,Zane A. Zook,https://openalex.org/A5036124676,2
@@ -186,7 +186,7 @@ year,rank,author_name,openalex_author_id,paper_count
 2024,4,Antonio Bicchi,https://openalex.org/A5082180334,3
 2024,4,Masashi Konyo,https://openalex.org/A5003204631,3
 2024,9,Ilana Nisky,https://openalex.org/A5080865180,2
-2024,9,Helge Würdemann,https://openalex.org/A5062557484,2
+2024,9,Helge Arne Wurdemann,https://openalex.org/A5062557484,2
 2024,9,Astrid M. L. Kappers,https://openalex.org/A5048993641,2
 2024,9,Myrthe A. Plaisier,https://openalex.org/A5086892740,2
 2024,9,Kyle T. Yoshida,https://openalex.org/A5029066624,2
@@ -198,22 +198,27 @@ year,rank,author_name,openalex_author_id,paper_count
 2024,9,Baojiang Li,https://openalex.org/A5020543460,2
 2024,9,Xichao Wang,https://openalex.org/A5071986695,2
 2025,1,Hiroyuki Kajimoto,https://openalex.org/A5001297995,4
+2025,2,Lynette A. Jones,https://openalex.org/A5055325742,3
 2025,2,Mine Saraç,https://openalex.org/A5001130163,3
+2025,2,Hiroyuki Shinoda,https://openalex.org/A5007429654,3
 2025,2,Knut Drewing,https://openalex.org/A5062527971,3
-2025,4,Lynette A. Jones,https://openalex.org/A5055325742,2
-2025,4,Yasutoshi Makino,https://openalex.org/A5067545363,2
-2025,4,Hiroyuki Shinoda,https://openalex.org/A5007429654,2
-2025,4,Izumi Mizoguchi,https://openalex.org/A5078306311,2
-2025,4,Philipp Beckerle,https://openalex.org/A5082242689,2
-2025,4,Müge Cavdan,https://openalex.org/A5002823322,2
-2025,4,Jennifer L. Tennison,https://openalex.org/A5085635463,2
-2025,4,Jenna L. Gorlewicz,https://openalex.org/A5059355837,2
-2025,4,Krishna Dheeraj Kommuri,https://openalex.org/A5056808722,2
-2025,4,Irene A. Kuling,https://openalex.org/A5084082291,2
-2025,4,Keigo Ushiyama,https://openalex.org/A5037994383,2
-2025,4,Patrick Haggard,https://openalex.org/A5033133332,2
-2025,4,Ryoya Onishi,https://openalex.org/A5027977731,2
-2025,4,Shun Suzuki,https://openalex.org/A5055369139,2
-2025,4,Justine Saint-Aubert,https://openalex.org/A5015606892,2
-2025,4,Hasti Seifi,https://openalex.org/A5043917822,2
-2025,4,Seungmoon Choi,https://openalex.org/A5086283693,2
+2025,6,Yasutoshi Makino,https://openalex.org/A5067545363,2
+2025,6,Izumi Mizoguchi,https://openalex.org/A5078306311,2
+2025,6,Philipp Beckerle,https://openalex.org/A5082242689,2
+2025,6,Müge Cavdan,https://openalex.org/A5002823322,2
+2025,6,Jennifer L. Tennison,https://openalex.org/A5085635463,2
+2025,6,Jenna L. Gorlewicz,https://openalex.org/A5059355837,2
+2025,6,Krishna Dheeraj Kommuri,https://openalex.org/A5056808722,2
+2025,6,Irene A. Kuling,https://openalex.org/A5084082291,2
+2025,6,Keigo Ushiyama,https://openalex.org/A5037994383,2
+2025,6,Patrick Haggard,https://openalex.org/A5033133332,2
+2025,6,Ryoya Onishi,https://openalex.org/A5027977731,2
+2025,6,Shun Suzuki,https://openalex.org/A5055369139,2
+2025,6,Gunhyuk Park,https://openalex.org/A5102775087,2
+2025,6,Dimitris Voudouris,https://openalex.org/A5018120969,2
+2025,6,Petros Georgiadis,https://openalex.org/A5031335410,2
+2025,6,Katja Fiehler,https://openalex.org/A5005405457,2
+2025,6,Belkis Ezgi Arikan,https://openalex.org/A5017875071,2
+2025,6,Justine Saint-Aubert,https://openalex.org/A5015606892,2
+2025,6,Hasti Seifi,https://openalex.org/A5043917822,2
+2025,6,Seungmoon Choi,https://openalex.org/A5086283693,2

@@ -1,0 +1,451 @@
+{
+ "years": [
+  2016,
+  2017,
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024,
+  2025
+ ],
+ "papers": 5947,
+ "authors_total": 10173,
+ "papers_with_top_authors": 1213,
+ "papers_per_year": {
+  "2016": 454,
+  "2017": 531,
+  "2018": 541,
+  "2019": 549,
+  "2020": 578,
+  "2021": 553,
+  "2022": 534,
+  "2023": 599,
+  "2024": 739,
+  "2025": 869
+ },
+ "authors": [
+  {
+   "name": "Lajos Hanzo",
+   "openalex_author_id": "https://openalex.org/A5091122305",
+   "affiliation": "University of Southampton",
+   "by_year": {
+    "2016": 2,
+    "2017": 4,
+    "2018": 15,
+    "2019": 12,
+    "2020": 24,
+    "2021": 18,
+    "2022": 11,
+    "2023": 18,
+    "2024": 13,
+    "2025": 10
+   },
+   "total": 127,
+   "first": 0,
+   "middle": 1,
+   "last": 126
+  },
+  {
+   "name": "H. Vincent Poor",
+   "openalex_author_id": "https://openalex.org/A5042307561",
+   "affiliation": "Princeton University",
+   "by_year": {
+    "2016": 4,
+    "2017": 9,
+    "2018": 11,
+    "2019": 13,
+    "2020": 15,
+    "2021": 14,
+    "2022": 10,
+    "2023": 11,
+    "2024": 7,
+    "2025": 8
+   },
+   "total": 102,
+   "first": 0,
+   "middle": 23,
+   "last": 79
+  },
+  {
+   "name": "Shi Jin",
+   "openalex_author_id": "https://openalex.org/A5013079905",
+   "affiliation": "Southeast University",
+   "by_year": {
+    "2016": 4,
+    "2017": 5,
+    "2018": 7,
+    "2019": 6,
+    "2020": 6,
+    "2021": 8,
+    "2022": 8,
+    "2023": 8,
+    "2024": 19,
+    "2025": 22
+   },
+   "total": 93,
+   "first": 0,
+   "middle": 59,
+   "last": 34
+  },
+  {
+   "name": "Mohamed‐Slim Alouini",
+   "openalex_author_id": "https://openalex.org/A5083193286",
+   "affiliation": "King Abdullah University of Science and Technology",
+   "by_year": {
+    "2016": 11,
+    "2017": 7,
+    "2018": 14,
+    "2019": 11,
+    "2020": 13,
+    "2021": 10,
+    "2022": 7,
+    "2023": 3,
+    "2024": 5,
+    "2025": 5
+   },
+   "total": 86,
+   "first": 0,
+   "middle": 8,
+   "last": 78
+  },
+  {
+   "name": "Yuanwei Liu",
+   "openalex_author_id": "https://openalex.org/A5076863392",
+   "affiliation": "Queen Mary University of London",
+   "by_year": {
+    "2016": 1,
+    "2017": 5,
+    "2018": 5,
+    "2019": 4,
+    "2020": 9,
+    "2021": 5,
+    "2022": 5,
+    "2023": 13,
+    "2024": 14,
+    "2025": 23
+   },
+   "total": 84,
+   "first": 0,
+   "middle": 68,
+   "last": 16
+  },
+  {
+   "name": "Dusit Tao Niyato",
+   "openalex_author_id": "https://openalex.org/A5091266202",
+   "affiliation": "Nanyang Technological University",
+   "by_year": {
+    "2016": 0,
+    "2017": 2,
+    "2018": 5,
+    "2019": 4,
+    "2020": 2,
+    "2021": 8,
+    "2022": 9,
+    "2023": 11,
+    "2024": 14,
+    "2025": 28
+   },
+   "total": 83,
+   "first": 0,
+   "middle": 41,
+   "last": 42
+  },
+  {
+   "name": "Derrick Wing Kwan Ng",
+   "openalex_author_id": "https://openalex.org/A5006080984",
+   "affiliation": "UNSW Sydney",
+   "by_year": {
+    "2016": 0,
+    "2017": 6,
+    "2018": 7,
+    "2019": 8,
+    "2020": 14,
+    "2021": 6,
+    "2022": 6,
+    "2023": 12,
+    "2024": 11,
+    "2025": 10
+   },
+   "total": 80,
+   "first": 0,
+   "middle": 52,
+   "last": 28
+  },
+  {
+   "name": "Zhiguo Ding",
+   "openalex_author_id": "https://openalex.org/A5002904166",
+   "affiliation": "University of Manchester",
+   "by_year": {
+    "2016": 2,
+    "2017": 10,
+    "2018": 9,
+    "2019": 15,
+    "2020": 10,
+    "2021": 10,
+    "2022": 5,
+    "2023": 7,
+    "2024": 3,
+    "2025": 8
+   },
+   "total": 79,
+   "first": 11,
+   "middle": 40,
+   "last": 28
+  },
+  {
+   "name": "Arumugam Nallanathan",
+   "openalex_author_id": "https://openalex.org/A5002265731",
+   "affiliation": "Queen Mary University of London",
+   "by_year": {
+    "2016": 2,
+    "2017": 7,
+    "2018": 6,
+    "2019": 8,
+    "2020": 8,
+    "2021": 3,
+    "2022": 9,
+    "2023": 10,
+    "2024": 8,
+    "2025": 16
+   },
+   "total": 77,
+   "first": 0,
+   "middle": 23,
+   "last": 54
+  },
+  {
+   "name": "Tony Q. S. Quek",
+   "openalex_author_id": "https://openalex.org/A5030858163",
+   "affiliation": "Singapore University of Technology and Design",
+   "by_year": {
+    "2016": 5,
+    "2017": 4,
+    "2018": 7,
+    "2019": 6,
+    "2020": 9,
+    "2021": 4,
+    "2022": 4,
+    "2023": 10,
+    "2024": 11,
+    "2025": 14
+   },
+   "total": 74,
+   "first": 0,
+   "middle": 31,
+   "last": 43
+  },
+  {
+   "name": "Nan Zhao",
+   "openalex_author_id": "https://openalex.org/A5100656619",
+   "affiliation": "Dalian University of Technology",
+   "by_year": {
+    "2016": 0,
+    "2017": 1,
+    "2018": 5,
+    "2019": 6,
+    "2020": 11,
+    "2021": 7,
+    "2022": 12,
+    "2023": 9,
+    "2024": 10,
+    "2025": 10
+   },
+   "total": 71,
+   "first": 3,
+   "middle": 62,
+   "last": 6
+  },
+  {
+   "name": "Jinhong Yuan",
+   "openalex_author_id": "https://openalex.org/A5091837980",
+   "affiliation": "UNSW Sydney",
+   "by_year": {
+    "2016": 7,
+    "2017": 4,
+    "2018": 9,
+    "2019": 2,
+    "2020": 9,
+    "2021": 10,
+    "2022": 4,
+    "2023": 7,
+    "2024": 12,
+    "2025": 6
+   },
+   "total": 70,
+   "first": 0,
+   "middle": 33,
+   "last": 37
+  },
+  {
+   "name": "Qingqing Wu",
+   "openalex_author_id": "https://openalex.org/A5048817096",
+   "affiliation": "Shanghai Jiao Tong University",
+   "by_year": {
+    "2016": 0,
+    "2017": 1,
+    "2018": 1,
+    "2019": 2,
+    "2020": 3,
+    "2021": 5,
+    "2022": 8,
+    "2023": 10,
+    "2024": 12,
+    "2025": 19
+   },
+   "total": 61,
+   "first": 3,
+   "middle": 49,
+   "last": 9
+  },
+  {
+   "name": "Zhu Han",
+   "openalex_author_id": "https://openalex.org/A5063667378",
+   "affiliation": "Kyung Hee University",
+   "by_year": {
+    "2016": 3,
+    "2017": 10,
+    "2018": 5,
+    "2019": 7,
+    "2020": 2,
+    "2021": 4,
+    "2022": 3,
+    "2023": 5,
+    "2024": 7,
+    "2025": 15
+   },
+   "total": 61,
+   "first": 0,
+   "middle": 18,
+   "last": 43
+  },
+  {
+   "name": "Julian Cheng",
+   "openalex_author_id": "https://openalex.org/A5045995606",
+   "affiliation": "University of British Columbia",
+   "by_year": {
+    "2016": 2,
+    "2017": 7,
+    "2018": 4,
+    "2019": 8,
+    "2020": 12,
+    "2021": 10,
+    "2022": 4,
+    "2023": 5,
+    "2024": 7,
+    "2025": 0
+   },
+   "total": 59,
+   "first": 0,
+   "middle": 33,
+   "last": 26
+  },
+  {
+   "name": "Robert Schober",
+   "openalex_author_id": "https://openalex.org/A5033990377",
+   "affiliation": "Friedrich-Alexander-Universität Erlangen-Nürnberg",
+   "by_year": {
+    "2016": 1,
+    "2017": 6,
+    "2018": 5,
+    "2019": 6,
+    "2020": 9,
+    "2021": 5,
+    "2022": 8,
+    "2023": 5,
+    "2024": 7,
+    "2025": 5
+   },
+   "total": 57,
+   "first": 0,
+   "middle": 17,
+   "last": 40
+  },
+  {
+   "name": "Kai‐Kit Wong",
+   "openalex_author_id": "https://openalex.org/A5011048761",
+   "affiliation": "University College London",
+   "by_year": {
+    "2016": 2,
+    "2017": 4,
+    "2018": 5,
+    "2019": 2,
+    "2020": 4,
+    "2021": 5,
+    "2022": 6,
+    "2023": 6,
+    "2024": 7,
+    "2025": 12
+   },
+   "total": 53,
+   "first": 1,
+   "middle": 23,
+   "last": 29
+  },
+  {
+   "name": "George K. Karagiannidis",
+   "openalex_author_id": "https://openalex.org/A5061744244",
+   "affiliation": "Aristotle University of Thessaloniki",
+   "by_year": {
+    "2016": 4,
+    "2017": 5,
+    "2018": 4,
+    "2019": 9,
+    "2020": 8,
+    "2021": 4,
+    "2022": 5,
+    "2023": 5,
+    "2024": 3,
+    "2025": 0
+   },
+   "total": 47,
+   "first": 0,
+   "middle": 11,
+   "last": 36
+  },
+  {
+   "name": "Yongming Huang",
+   "openalex_author_id": "https://openalex.org/A5056225611",
+   "affiliation": "Purple Mountain Laboratories",
+   "by_year": {
+    "2016": 0,
+    "2017": 2,
+    "2018": 2,
+    "2019": 1,
+    "2020": 3,
+    "2021": 3,
+    "2022": 9,
+    "2023": 12,
+    "2024": 7,
+    "2025": 8
+   },
+   "total": 47,
+   "first": 0,
+   "middle": 37,
+   "last": 10
+  },
+  {
+   "name": "Chau Yuen",
+   "openalex_author_id": "https://openalex.org/A5060020877",
+   "affiliation": "Nanyang Technological University",
+   "by_year": {
+    "2016": 1,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 4,
+    "2022": 5,
+    "2023": 6,
+    "2024": 10,
+    "2025": 18
+   },
+   "total": 44,
+   "first": 0,
+   "middle": 19,
+   "last": 25
+  }
+ ]
+}

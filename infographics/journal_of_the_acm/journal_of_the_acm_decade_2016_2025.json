@@ -1,0 +1,451 @@
+{
+ "years": [
+  2016,
+  2017,
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024,
+  2025
+ ],
+ "papers": 428,
+ "authors_total": 981,
+ "papers_with_top_authors": 73,
+ "papers_per_year": {
+  "2016": 48,
+  "2017": 54,
+  "2018": 46,
+  "2019": 36,
+  "2020": 36,
+  "2021": 46,
+  "2022": 47,
+  "2023": 38,
+  "2024": 32,
+  "2025": 45
+ },
+ "authors": [
+  {
+   "name": "Éva Tardos",
+   "openalex_author_id": "https://openalex.org/A5025175846",
+   "affiliation": "Cornell University",
+   "by_year": {
+    "2016": 2,
+    "2017": 2,
+    "2018": 0,
+    "2019": 2,
+    "2020": 1,
+    "2021": 2,
+    "2022": 1,
+    "2023": 1,
+    "2024": 0,
+    "2025": 0
+   },
+   "total": 11,
+   "first": 10,
+   "middle": 0,
+   "last": 1
+  },
+  {
+   "name": "Alexandros Hollender",
+   "openalex_author_id": "https://openalex.org/A5065826113",
+   "affiliation": "University of Oxford",
+   "by_year": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 1,
+    "2023": 0,
+    "2024": 2,
+    "2025": 2
+   },
+   "total": 5,
+   "first": 1,
+   "middle": 4,
+   "last": 0
+  },
+  {
+   "name": "James Worrell",
+   "openalex_author_id": "https://openalex.org/A5068165188",
+   "affiliation": "University of Oxford",
+   "by_year": {
+    "2016": 1,
+    "2017": 0,
+    "2018": 0,
+    "2019": 1,
+    "2020": 0,
+    "2021": 0,
+    "2022": 0,
+    "2023": 2,
+    "2024": 0,
+    "2025": 1
+   },
+   "total": 5,
+   "first": 0,
+   "middle": 0,
+   "last": 5
+  },
+  {
+   "name": "Martin Grohe",
+   "openalex_author_id": "https://openalex.org/A5073893026",
+   "affiliation": "RWTH Aachen University",
+   "by_year": {
+    "2016": 0,
+    "2017": 1,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 2,
+    "2023": 0,
+    "2024": 0,
+    "2025": 2
+   },
+   "total": 5,
+   "first": 5,
+   "middle": 0,
+   "last": 0
+  },
+  {
+   "name": "Seth Pettie",
+   "openalex_author_id": "https://openalex.org/A5076564426",
+   "affiliation": "University of Michigan",
+   "by_year": {
+    "2016": 1,
+    "2017": 0,
+    "2018": 1,
+    "2019": 0,
+    "2020": 0,
+    "2021": 1,
+    "2022": 0,
+    "2023": 1,
+    "2024": 1,
+    "2025": 0
+   },
+   "total": 5,
+   "first": 0,
+   "middle": 4,
+   "last": 1
+  },
+  {
+   "name": "Amaury Pouly",
+   "openalex_author_id": "https://openalex.org/A5072806743",
+   "affiliation": "Centre National de la Recherche Scientifique",
+   "by_year": {
+    "2016": 0,
+    "2017": 1,
+    "2018": 0,
+    "2019": 1,
+    "2020": 0,
+    "2021": 0,
+    "2022": 0,
+    "2023": 1,
+    "2024": 0,
+    "2025": 1
+   },
+   "total": 4,
+   "first": 0,
+   "middle": 3,
+   "last": 1
+  },
+  {
+   "name": "Elaine Shi",
+   "openalex_author_id": "https://openalex.org/A5089202539",
+   "affiliation": "Cornell University",
+   "by_year": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 1,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 2,
+    "2023": 0,
+    "2024": 0,
+    "2025": 1
+   },
+   "total": 4,
+   "first": 0,
+   "middle": 2,
+   "last": 2
+  },
+  {
+   "name": "Fedor V. Fomin",
+   "openalex_author_id": "https://openalex.org/A5075328697",
+   "affiliation": "University of Bergen",
+   "by_year": {
+    "2016": 2,
+    "2017": 1,
+    "2018": 1,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 0,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0
+   },
+   "total": 4,
+   "first": 2,
+   "middle": 2,
+   "last": 0
+  },
+  {
+   "name": "Ilan Komargodski",
+   "openalex_author_id": "https://openalex.org/A5032483797",
+   "affiliation": "Hebrew University of Jerusalem",
+   "by_year": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 1,
+    "2020": 0,
+    "2021": 0,
+    "2022": 2,
+    "2023": 0,
+    "2024": 0,
+    "2025": 1
+   },
+   "total": 4,
+   "first": 1,
+   "middle": 3,
+   "last": 0
+  },
+  {
+   "name": "Joël Ouaknine",
+   "openalex_author_id": "https://openalex.org/A5045412407",
+   "affiliation": "Max Planck Institute for Software Systems",
+   "by_year": {
+    "2016": 1,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 0,
+    "2023": 2,
+    "2024": 0,
+    "2025": 1
+   },
+   "total": 4,
+   "first": 0,
+   "middle": 4,
+   "last": 0
+  },
+  {
+   "name": "Li-Yang Tan",
+   "openalex_author_id": "https://openalex.org/A5029451171",
+   "affiliation": "Toyota Technological Institute at Chicago",
+   "by_year": {
+    "2016": 0,
+    "2017": 1,
+    "2018": 1,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 2,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0
+   },
+   "total": 4,
+   "first": 0,
+   "middle": 1,
+   "last": 3
+  },
+  {
+   "name": "Michael Elkin",
+   "openalex_author_id": "https://openalex.org/A5075683085",
+   "affiliation": "Ben-Gurion University of the Negev",
+   "by_year": {
+    "2016": 1,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 2,
+    "2021": 1,
+    "2022": 0,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0
+   },
+   "total": 4,
+   "first": 2,
+   "middle": 2,
+   "last": 0
+  },
+  {
+   "name": "Moritz Lichter",
+   "openalex_author_id": "https://openalex.org/A5050723678",
+   "affiliation": "RWTH Aachen University",
+   "by_year": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 1,
+    "2023": 0,
+    "2024": 1,
+    "2025": 2
+   },
+   "total": 4,
+   "first": 2,
+   "middle": 2,
+   "last": 0
+  },
+  {
+   "name": "Pascal Schweitzer",
+   "openalex_author_id": "https://openalex.org/A5017685495",
+   "affiliation": "Technische Universität Darmstadt",
+   "by_year": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 1,
+    "2020": 0,
+    "2021": 0,
+    "2022": 0,
+    "2023": 0,
+    "2024": 1,
+    "2025": 2
+   },
+   "total": 4,
+   "first": 0,
+   "middle": 0,
+   "last": 4
+  },
+  {
+   "name": "Ran Raz",
+   "openalex_author_id": "https://openalex.org/A5041545934",
+   "affiliation": "Princeton University",
+   "by_year": {
+    "2016": 1,
+    "2017": 0,
+    "2018": 1,
+    "2019": 0,
+    "2020": 0,
+    "2021": 1,
+    "2022": 1,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0
+   },
+   "total": 4,
+   "first": 2,
+   "middle": 1,
+   "last": 1
+  },
+  {
+   "name": "Robert Kleinberg",
+   "openalex_author_id": "https://openalex.org/A5040052580",
+   "affiliation": "Cornell University",
+   "by_year": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 2,
+    "2019": 1,
+    "2020": 0,
+    "2021": 1,
+    "2022": 0,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0
+   },
+   "total": 4,
+   "first": 1,
+   "middle": 2,
+   "last": 1
+  },
+  {
+   "name": "Ron D. Rothblum",
+   "openalex_author_id": "https://openalex.org/A5049757682",
+   "affiliation": "Technion – Israel Institute of Technology",
+   "by_year": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 1,
+    "2022": 0,
+    "2023": 1,
+    "2024": 1,
+    "2025": 1
+   },
+   "total": 4,
+   "first": 0,
+   "middle": 1,
+   "last": 3
+  },
+  {
+   "name": "Tim Roughgarden",
+   "openalex_author_id": "https://openalex.org/A5022886322",
+   "affiliation": "Stanford University",
+   "by_year": {
+    "2016": 1,
+    "2017": 0,
+    "2018": 2,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 0,
+    "2023": 0,
+    "2024": 1,
+    "2025": 0
+   },
+   "total": 4,
+   "first": 2,
+   "middle": 2,
+   "last": 0
+  },
+  {
+   "name": "Vincent Cohen-Addad",
+   "openalex_author_id": "https://openalex.org/A5074251728",
+   "affiliation": "Centre National de la Recherche Scientifique",
+   "by_year": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 1,
+    "2020": 0,
+    "2021": 2,
+    "2022": 0,
+    "2023": 0,
+    "2024": 1,
+    "2025": 0
+   },
+   "total": 4,
+   "first": 4,
+   "middle": 0,
+   "last": 0
+  },
+  {
+   "name": "Aleksandrs Slivkins",
+   "openalex_author_id": "https://openalex.org/A5058550942",
+   "affiliation": "Microsoft (United States)",
+   "by_year": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 1,
+    "2019": 1,
+    "2020": 0,
+    "2021": 0,
+    "2022": 1,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0
+   },
+   "total": 3,
+   "first": 0,
+   "middle": 1,
+   "last": 2
+  }
+ ]
+}

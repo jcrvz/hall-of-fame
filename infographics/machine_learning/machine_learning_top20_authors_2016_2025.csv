@@ -57,7 +57,7 @@ year,rank,author_name,openalex_author_id,paper_count
 2018,3,Ye Zhu,https://openalex.org/A5086734254,2
 2018,3,Yuangang Pan,https://openalex.org/A5020554727,2
 2018,3,Bo Han,https://openalex.org/A5047240103,2
-2018,3,Ivor W. Tsang,https://openalex.org/A5021751767,2
+2018,3,Ivor Wai-Hung Tsang,https://openalex.org/A5021751767,2
 2018,3,Henrik Boström,https://openalex.org/A5033008105,2
 2018,3,Ajin George Joseph,https://openalex.org/A5051174675,2
 2018,3,Shalabh Bhatnagar,https://openalex.org/A5038163398,2
@@ -162,7 +162,7 @@ year,rank,author_name,openalex_author_id,paper_count
 2023,17,Firuz Kamalov,https://openalex.org/A5051609871,1
 2023,17,Gabriel Aguiar,https://openalex.org/A5113161001,1
 2024,1,Jianye Hao,https://openalex.org/A5047509839,2
-2024,1,Jesse Davis,https://openalex.org/A5029479248,2
+2024,1,Jesse J. Davis,https://openalex.org/A5029479248,2
 2024,1,Wannes Meert,https://openalex.org/A5074451226,2
 2024,1,Ioanna Miliou,https://openalex.org/A5060236527,2
 2024,1,Panagiotis Papapetrou,https://openalex.org/A5044999523,2
@@ -184,20 +184,20 @@ year,rank,author_name,openalex_author_id,paper_count
 2025,1,Alejandro Moreo,https://openalex.org/A5086354805,3
 2025,1,Negar Arabzadeh,https://openalex.org/A5049487742,3
 2025,1,Ebrahim Bagheri,https://openalex.org/A5064660738,3
-2025,1,Stefan Krämer,https://openalex.org/A5102744434,3
+2025,1,Bin Li,https://openalex.org/A5100365239,3
+2025,1,Xiangyang Xue,https://openalex.org/A5003418019,3
 2025,1,Sašo Džeroski,https://openalex.org/A5064609702,3
-2025,1,Ivor W. Tsang,https://openalex.org/A5021751767,3
-2025,7,Jiacheng Ruan,https://openalex.org/A5114416551,2
-2025,7,Jingsheng Gao,https://openalex.org/A5026260510,2
-2025,7,Suncheng Xiang,https://openalex.org/A5027871520,2
-2025,7,Riccardo Cantini,https://openalex.org/A5048960708,2
-2025,7,Domenico Talia,https://openalex.org/A5028177734,2
-2025,7,Rui Luo,https://openalex.org/A5053995020,2
-2025,7,Nicolò Colombo,https://openalex.org/A5079590996,2
-2025,7,Vilém Sklenák,https://openalex.org/A5038071044,2
-2025,7,Tomáš Kliegr,https://openalex.org/A5008712376,2
-2025,7,Mingming Gong,https://openalex.org/A5102023771,2
-2025,7,Michelangelo Ceci,https://openalex.org/A5073750332,2
-2025,7,Xuelin Qian,https://openalex.org/A5074032555,2
-2025,7,Xiangyang Xue,https://openalex.org/A5003418019,2
-2025,7,Zitao Liu,https://openalex.org/A5014957271,2
+2025,1,Ivor Wai-Hung Tsang,https://openalex.org/A5021751767,3
+2025,1,Eyke Hüllermeier,https://openalex.org/A5059439673,3
+2025,9,Jiacheng Ruan,https://openalex.org/A5020776216,2
+2025,9,Jingsheng Gao,https://openalex.org/A5026260510,2
+2025,9,Suncheng Xiang,https://openalex.org/A5027871520,2
+2025,9,Riccardo Cantini,https://openalex.org/A5048960708,2
+2025,9,Domenico Talia,https://openalex.org/A5028177734,2
+2025,9,Rui Luo,https://openalex.org/A5103025031,2
+2025,9,Nicolò Colombo,https://openalex.org/A5079590996,2
+2025,9,Vilém Sklenák,https://openalex.org/A5038071044,2
+2025,9,Tomáš Kliegr,https://openalex.org/A5008712376,2
+2025,9,Mingming Gong,https://openalex.org/A5102023771,2
+2025,9,Michelangelo Ceci,https://openalex.org/A5073750332,2
+2025,9,Xuelin Qian,https://openalex.org/A5074032555,2

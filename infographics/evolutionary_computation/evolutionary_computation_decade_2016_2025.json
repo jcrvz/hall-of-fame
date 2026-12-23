@@ -1,0 +1,451 @@
+{
+ "years": [
+  2016,
+  2017,
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024,
+  2025
+ ],
+ "papers": 1138,
+ "authors_total": 2217,
+ "papers_with_top_authors": 560,
+ "papers_per_year": {
+  "2016": 64,
+  "2017": 93,
+  "2018": 59,
+  "2019": 82,
+  "2020": 52,
+  "2021": 123,
+  "2022": 176,
+  "2023": 133,
+  "2024": 166,
+  "2025": 190
+ },
+ "authors": [
+  {
+   "name": "Mengjie Zhang",
+   "openalex_author_id": "https://openalex.org/A5100400258",
+   "affiliation": "Victoria University of Wellington",
+   "by_year": {
+    "2016": 1,
+    "2017": 4,
+    "2018": 4,
+    "2019": 4,
+    "2020": 4,
+    "2021": 12,
+    "2022": 19,
+    "2023": 17,
+    "2024": 13,
+    "2025": 17
+   },
+   "total": 95,
+   "first": 0,
+   "middle": 25,
+   "last": 70
+  },
+  {
+   "name": "Yaochu Jin",
+   "openalex_author_id": "https://openalex.org/A5032314861",
+   "affiliation": "University of Surrey",
+   "by_year": {
+    "2016": 4,
+    "2017": 4,
+    "2018": 6,
+    "2019": 5,
+    "2020": 5,
+    "2021": 8,
+    "2022": 8,
+    "2023": 9,
+    "2024": 12,
+    "2025": 12
+   },
+   "total": 73,
+   "first": 1,
+   "middle": 37,
+   "last": 35
+  },
+  {
+   "name": "Bing Xue",
+   "openalex_author_id": "https://openalex.org/A5077569089",
+   "affiliation": "Victoria University of Wellington",
+   "by_year": {
+    "2016": 1,
+    "2017": 2,
+    "2018": 4,
+    "2019": 4,
+    "2020": 3,
+    "2021": 7,
+    "2022": 13,
+    "2023": 11,
+    "2024": 7,
+    "2025": 14
+   },
+   "total": 66,
+   "first": 0,
+   "middle": 64,
+   "last": 2
+  },
+  {
+   "name": "Kay Chen Tan",
+   "openalex_author_id": "https://openalex.org/A5025285243",
+   "affiliation": "Hong Kong Polytechnic University",
+   "by_year": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 2,
+    "2021": 10,
+    "2022": 13,
+    "2023": 11,
+    "2024": 15,
+    "2025": 7
+   },
+   "total": 58,
+   "first": 0,
+   "middle": 22,
+   "last": 36
+  },
+  {
+   "name": "Xin Yao",
+   "openalex_author_id": "https://openalex.org/A5100635494",
+   "affiliation": "Southern University of Science and Technology",
+   "by_year": {
+    "2016": 4,
+    "2017": 8,
+    "2018": 3,
+    "2019": 5,
+    "2020": 3,
+    "2021": 10,
+    "2022": 5,
+    "2023": 6,
+    "2024": 3,
+    "2025": 5
+   },
+   "total": 52,
+   "first": 0,
+   "middle": 4,
+   "last": 48
+  },
+  {
+   "name": "Qingfu Zhang",
+   "openalex_author_id": "https://openalex.org/A5000546219",
+   "affiliation": "City University of Hong Kong",
+   "by_year": {
+    "2016": 2,
+    "2017": 5,
+    "2018": 6,
+    "2019": 2,
+    "2020": 3,
+    "2021": 2,
+    "2022": 6,
+    "2023": 5,
+    "2024": 6,
+    "2025": 8
+   },
+   "total": 45,
+   "first": 0,
+   "middle": 21,
+   "last": 24
+  },
+  {
+   "name": "Jun Zhang",
+   "openalex_author_id": "https://openalex.org/A5100400217",
+   "affiliation": "South China University of Technology",
+   "by_year": {
+    "2016": 7,
+    "2017": 3,
+    "2018": 5,
+    "2019": 7,
+    "2020": 2,
+    "2021": 3,
+    "2022": 0,
+    "2023": 0,
+    "2024": 0,
+    "2025": 11
+   },
+   "total": 38,
+   "first": 0,
+   "middle": 2,
+   "last": 36
+  },
+  {
+   "name": "Hisao Ishibuchi",
+   "openalex_author_id": "https://openalex.org/A5035595838",
+   "affiliation": "Southern University of Science and Technology",
+   "by_year": {
+    "2016": 2,
+    "2017": 2,
+    "2018": 3,
+    "2019": 3,
+    "2020": 3,
+    "2021": 7,
+    "2022": 8,
+    "2023": 2,
+    "2024": 3,
+    "2025": 3
+   },
+   "total": 36,
+   "first": 2,
+   "middle": 21,
+   "last": 13
+  },
+  {
+   "name": "Shengxiang Yang",
+   "openalex_author_id": "https://openalex.org/A5040583251",
+   "affiliation": "De Montfort University",
+   "by_year": {
+    "2016": 1,
+    "2017": 5,
+    "2018": 0,
+    "2019": 3,
+    "2020": 0,
+    "2021": 1,
+    "2022": 3,
+    "2023": 7,
+    "2024": 5,
+    "2025": 8
+   },
+   "total": 33,
+   "first": 0,
+   "middle": 19,
+   "last": 14
+  },
+  {
+   "name": "Zhi‐Hui Zhan",
+   "openalex_author_id": "https://openalex.org/A5011145004",
+   "affiliation": "South China University of Technology",
+   "by_year": {
+    "2016": 2,
+    "2017": 1,
+    "2018": 1,
+    "2019": 2,
+    "2020": 1,
+    "2021": 4,
+    "2022": 5,
+    "2023": 5,
+    "2024": 6,
+    "2025": 5
+   },
+   "total": 32,
+   "first": 1,
+   "middle": 30,
+   "last": 1
+  },
+  {
+   "name": "Kalyanmoy Deb",
+   "openalex_author_id": "https://openalex.org/A5088394271",
+   "affiliation": "Michigan State University",
+   "by_year": {
+    "2016": 2,
+    "2017": 5,
+    "2018": 2,
+    "2019": 1,
+    "2020": 3,
+    "2021": 3,
+    "2022": 2,
+    "2023": 7,
+    "2024": 0,
+    "2025": 3
+   },
+   "total": 28,
+   "first": 4,
+   "middle": 10,
+   "last": 14
+  },
+  {
+   "name": "Yi Mei",
+   "openalex_author_id": "https://openalex.org/A5073282655",
+   "affiliation": "Victoria University of Wellington",
+   "by_year": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 4,
+    "2022": 8,
+    "2023": 7,
+    "2024": 4,
+    "2025": 5
+   },
+   "total": 28,
+   "first": 1,
+   "middle": 27,
+   "last": 0
+  },
+  {
+   "name": "Gary G. Yen",
+   "openalex_author_id": "https://openalex.org/A5010638666",
+   "affiliation": "Oklahoma State University",
+   "by_year": {
+    "2016": 1,
+    "2017": 1,
+    "2018": 3,
+    "2019": 4,
+    "2020": 3,
+    "2021": 3,
+    "2022": 7,
+    "2023": 3,
+    "2024": 1,
+    "2025": 1
+   },
+   "total": 27,
+   "first": 0,
+   "middle": 14,
+   "last": 13
+  },
+  {
+   "name": "Ling Wang",
+   "openalex_author_id": "https://openalex.org/A5100398661",
+   "affiliation": "Tsinghua University",
+   "by_year": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 2,
+    "2020": 0,
+    "2021": 2,
+    "2022": 8,
+    "2023": 3,
+    "2024": 8,
+    "2025": 3
+   },
+   "total": 26,
+   "first": 0,
+   "middle": 12,
+   "last": 14
+  },
+  {
+   "name": "Maoguo Gong",
+   "openalex_author_id": "https://openalex.org/A5091227928",
+   "affiliation": "Xidian University",
+   "by_year": {
+    "2016": 1,
+    "2017": 1,
+    "2018": 3,
+    "2019": 2,
+    "2020": 2,
+    "2021": 2,
+    "2022": 3,
+    "2023": 4,
+    "2024": 2,
+    "2025": 6
+   },
+   "total": 26,
+   "first": 4,
+   "middle": 21,
+   "last": 1
+  },
+  {
+   "name": "Qiuzhen Lin",
+   "openalex_author_id": "https://openalex.org/A5066935890",
+   "affiliation": "Shenzhen University",
+   "by_year": {
+    "2016": 1,
+    "2017": 0,
+    "2018": 2,
+    "2019": 0,
+    "2020": 2,
+    "2021": 2,
+    "2022": 4,
+    "2023": 3,
+    "2024": 6,
+    "2025": 6
+   },
+   "total": 26,
+   "first": 5,
+   "middle": 19,
+   "last": 2
+  },
+  {
+   "name": "Jing Liang",
+   "openalex_author_id": "https://openalex.org/A5100676081",
+   "affiliation": "Zhengzhou University",
+   "by_year": {
+    "2016": 0,
+    "2017": 1,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 8,
+    "2023": 7,
+    "2024": 3,
+    "2025": 6
+   },
+   "total": 25,
+   "first": 6,
+   "middle": 17,
+   "last": 2
+  },
+  {
+   "name": "Ke Tang",
+   "openalex_author_id": "https://openalex.org/A5021254405",
+   "affiliation": "Southern University of Science and Technology",
+   "by_year": {
+    "2016": 2,
+    "2017": 3,
+    "2018": 2,
+    "2019": 1,
+    "2020": 0,
+    "2021": 2,
+    "2022": 1,
+    "2023": 3,
+    "2024": 3,
+    "2025": 7
+   },
+   "total": 24,
+   "first": 1,
+   "middle": 14,
+   "last": 9
+  },
+  {
+   "name": "Dunwei Gong",
+   "openalex_author_id": "https://openalex.org/A5101490563",
+   "affiliation": "Qingdao University of Science and Technology",
+   "by_year": {
+    "2016": 1,
+    "2017": 1,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 4,
+    "2022": 7,
+    "2023": 3,
+    "2024": 4,
+    "2025": 3
+   },
+   "total": 23,
+   "first": 2,
+   "middle": 18,
+   "last": 3
+  },
+  {
+   "name": "Carlos A. Coello Coello",
+   "openalex_author_id": "https://openalex.org/A5085548317",
+   "affiliation": "Centro de Investigación y de Estudios Avanzados del Instituto Politécnico Nacional",
+   "by_year": {
+    "2016": 1,
+    "2017": 2,
+    "2018": 3,
+    "2019": 2,
+    "2020": 1,
+    "2021": 4,
+    "2022": 3,
+    "2023": 1,
+    "2024": 2,
+    "2025": 3
+   },
+   "total": 22,
+   "first": 0,
+   "middle": 12,
+   "last": 10
+  }
+ ]
+}

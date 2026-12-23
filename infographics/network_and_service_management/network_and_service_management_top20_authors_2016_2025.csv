@@ -113,7 +113,7 @@ year,rank,author_name,openalex_author_id,paper_count
 2021,11,Antonio Pescapè,https://openalex.org/A5064292700,3
 2021,11,Mauro Conti,https://openalex.org/A5063847107,3
 2021,11,Chadi Assi,https://openalex.org/A5072393948,3
-2021,11,Nguyen H. Tran,https://openalex.org/A5027558961,3
+2021,11,Nguyen Hoang Khoi Tran,https://openalex.org/A5027558961,3
 2021,11,Yi Yue,https://openalex.org/A5018908348,3
 2021,11,Xuan Liu,https://openalex.org/A5100362313,3
 2021,11,Biyi Li,https://openalex.org/A5070843333,3
@@ -185,7 +185,7 @@ year,rank,author_name,openalex_author_id,paper_count
 2024,8,Amin Ebrahimzadeh,https://openalex.org/A5023434379,3
 2024,8,Roch Glitho,https://openalex.org/A5041878389,3
 2024,8,Lei Liu,https://openalex.org/A5100349496,3
-2024,8,Dusit Niyato,https://openalex.org/A5091266202,3
+2024,8,Dusit Tao Niyato,https://openalex.org/A5091266202,3
 2024,8,Shui Yu,https://openalex.org/A5005228053,3
 2024,8,Aisha Syed,https://openalex.org/A5018710229,3
 2024,8,W. Sean Kennedy,https://openalex.org/A5054767234,3
@@ -200,23 +200,23 @@ year,rank,author_name,openalex_author_id,paper_count
 2024,8,Hongke Zhang,https://openalex.org/A5091713195,3
 2024,8,Tao Huang,https://openalex.org/A5087767046,3
 2024,8,Takehiro Sato,https://openalex.org/A5067787810,3
-2025,1,Eiji Oki,https://openalex.org/A5047825950,7
-2025,2,Dusit Niyato,https://openalex.org/A5091266202,6
+2025,1,Dusit Tao Niyato,https://openalex.org/A5091266202,6
+2025,1,Eiji Oki,https://openalex.org/A5063723368,6
+2025,3,Mohsen Guizani,https://openalex.org/A5057916222,5
 2025,3,Keqin Li,https://openalex.org/A5087894632,5
-2025,4,Mohsen Guizani,https://openalex.org/A5057916222,4
-2025,4,Massimo Tornatore,https://openalex.org/A5038468421,4
-2025,4,Gang Sun,https://openalex.org/A5053945147,4
-2025,4,Hongfang Yu,https://openalex.org/A5101507232,4
-2025,4,Lei Feng,https://openalex.org/A5059665891,4
-2025,4,Fanqin Zhou,https://openalex.org/A5021772015,4
-2025,4,Wenjing Li,https://openalex.org/A5100442689,4
-2025,11,Mauro Conti,https://openalex.org/A5063847107,3
-2025,11,Baojiang Cui,https://openalex.org/A5084818732,3
-2025,11,Roch Glitho,https://openalex.org/A5041878389,3
-2025,11,Om Jee Pandey,https://openalex.org/A5067182182,3
-2025,11,Guang Cheng,https://openalex.org/A5043707940,3
-2025,11,Jian Li,https://openalex.org/A5080383317,3
-2025,11,Kaiping Xue,https://openalex.org/A5100688242,3
-2025,11,Qibin Sun,https://openalex.org/A5102908901,3
-2025,11,Jun Lu,https://openalex.org/A5101746798,3
-2025,11,Zuqing Zhu,https://openalex.org/A5008574028,3
+2025,5,Massimo Tornatore,https://openalex.org/A5038468421,4
+2025,5,Gang Sun,https://openalex.org/A5053945147,4
+2025,5,Hongfang Yu,https://openalex.org/A5101507232,4
+2025,5,Lei Feng,https://openalex.org/A5059665891,4
+2025,5,Fanqin Zhou,https://openalex.org/A5021772015,4
+2025,5,Neeraj Kumar,https://openalex.org/A5100409306,4
+2025,5,Wenjing Li,https://openalex.org/A5100442689,4
+2025,12,Mauro Conti,https://openalex.org/A5063847107,3
+2025,12,Baojiang Cui,https://openalex.org/A5084818732,3
+2025,12,Roch Glitho,https://openalex.org/A5041878389,3
+2025,12,Om Jee Pandey,https://openalex.org/A5067182182,3
+2025,12,Guang Cheng,https://openalex.org/A5043707940,3
+2025,12,Jian Li,https://openalex.org/A5080383317,3
+2025,12,Kaiping Xue,https://openalex.org/A5100688242,3
+2025,12,Qibin Sun,https://openalex.org/A5102908901,3
+2025,12,Jun Lu,https://openalex.org/A5101746798,3

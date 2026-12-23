@@ -1,0 +1,451 @@
+{
+ "years": [
+  2016,
+  2017,
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024,
+  2025
+ ],
+ "papers": 2957,
+ "authors_total": 5456,
+ "papers_with_top_authors": 664,
+ "papers_per_year": {
+  "2016": 248,
+  "2017": 323,
+  "2018": 291,
+  "2019": 257,
+  "2020": 279,
+  "2021": 443,
+  "2022": 291,
+  "2023": 268,
+  "2024": 271,
+  "2025": 286
+ },
+ "authors": [
+  {
+   "name": "Daniel Cohen‐Or",
+   "openalex_author_id": "https://openalex.org/A5036688260",
+   "affiliation": "Tel Aviv University",
+   "by_year": {
+    "2016": 5,
+    "2017": 10,
+    "2018": 10,
+    "2019": 2,
+    "2020": 6,
+    "2021": 9,
+    "2022": 6,
+    "2023": 6,
+    "2024": 2,
+    "2025": 2
+   },
+   "total": 58,
+   "first": 0,
+   "middle": 26,
+   "last": 32
+  },
+  {
+   "name": "Christian Theobalt",
+   "openalex_author_id": "https://openalex.org/A5020664641",
+   "affiliation": "Max Planck Institute for Informatics",
+   "by_year": {
+    "2016": 5,
+    "2017": 5,
+    "2018": 5,
+    "2019": 5,
+    "2020": 7,
+    "2021": 9,
+    "2022": 2,
+    "2023": 5,
+    "2024": 5,
+    "2025": 2
+   },
+   "total": 50,
+   "first": 0,
+   "middle": 20,
+   "last": 30
+  },
+  {
+   "name": "Daniele Panozzo",
+   "openalex_author_id": "https://openalex.org/A5046160172",
+   "affiliation": "New York University",
+   "by_year": {
+    "2016": 2,
+    "2017": 10,
+    "2018": 5,
+    "2019": 5,
+    "2020": 6,
+    "2021": 7,
+    "2022": 5,
+    "2023": 2,
+    "2024": 2,
+    "2025": 5
+   },
+   "total": 49,
+   "first": 0,
+   "middle": 29,
+   "last": 20
+  },
+  {
+   "name": "Ravi Ramamoorthi",
+   "openalex_author_id": "https://openalex.org/A5034754633",
+   "affiliation": "University of California System",
+   "by_year": {
+    "2016": 4,
+    "2017": 8,
+    "2018": 5,
+    "2019": 6,
+    "2020": 2,
+    "2021": 11,
+    "2022": 1,
+    "2023": 3,
+    "2024": 4,
+    "2025": 5
+   },
+   "total": 49,
+   "first": 0,
+   "middle": 24,
+   "last": 25
+  },
+  {
+   "name": "Wojciech Matusik",
+   "openalex_author_id": "https://openalex.org/A5018010391",
+   "affiliation": "MIT Computer Science and Artificial Intelligence Laboratory",
+   "by_year": {
+    "2016": 8,
+    "2017": 11,
+    "2018": 5,
+    "2019": 1,
+    "2020": 4,
+    "2021": 11,
+    "2022": 4,
+    "2023": 3,
+    "2024": 2,
+    "2025": 0
+   },
+   "total": 49,
+   "first": 0,
+   "middle": 14,
+   "last": 35
+  },
+  {
+   "name": "Chenfanfu Jiang",
+   "openalex_author_id": "https://openalex.org/A5068163735",
+   "affiliation": "California University of Pennsylvania",
+   "by_year": {
+    "2016": 1,
+    "2017": 4,
+    "2018": 3,
+    "2019": 4,
+    "2020": 7,
+    "2021": 13,
+    "2022": 7,
+    "2023": 3,
+    "2024": 3,
+    "2025": 3
+   },
+   "total": 48,
+   "first": 1,
+   "middle": 25,
+   "last": 22
+  },
+  {
+   "name": "Ling‐Qi Yan",
+   "openalex_author_id": "https://openalex.org/A5100756588",
+   "affiliation": "University of California System",
+   "by_year": {
+    "2016": 1,
+    "2017": 5,
+    "2018": 1,
+    "2019": 4,
+    "2020": 2,
+    "2021": 13,
+    "2022": 8,
+    "2023": 3,
+    "2024": 5,
+    "2025": 4
+   },
+   "total": 46,
+   "first": 4,
+   "middle": 15,
+   "last": 27
+  },
+  {
+   "name": "Wenping Wang",
+   "openalex_author_id": "https://openalex.org/A5100668416",
+   "affiliation": "Texas A&M University",
+   "by_year": {
+    "2016": 3,
+    "2017": 4,
+    "2018": 4,
+    "2019": 3,
+    "2020": 2,
+    "2021": 1,
+    "2022": 4,
+    "2023": 4,
+    "2024": 7,
+    "2025": 11
+   },
+   "total": 43,
+   "first": 0,
+   "middle": 22,
+   "last": 21
+  },
+  {
+   "name": "Hui Fei Huang",
+   "openalex_author_id": "https://openalex.org/A5034304352",
+   "affiliation": "Shenzhen University",
+   "by_year": {
+    "2016": 3,
+    "2017": 6,
+    "2018": 7,
+    "2019": 1,
+    "2020": 3,
+    "2021": 5,
+    "2022": 4,
+    "2023": 4,
+    "2024": 4,
+    "2025": 4
+   },
+   "total": 41,
+   "first": 1,
+   "middle": 12,
+   "last": 28
+  },
+  {
+   "name": "Bo Zhu",
+   "openalex_author_id": "https://openalex.org/A5101440019",
+   "affiliation": "Dartmouth College",
+   "by_year": {
+    "2016": 0,
+    "2017": 3,
+    "2018": 1,
+    "2019": 1,
+    "2020": 4,
+    "2021": 8,
+    "2022": 6,
+    "2023": 2,
+    "2024": 8,
+    "2025": 7
+   },
+   "total": 40,
+   "first": 3,
+   "middle": 13,
+   "last": 24
+  },
+  {
+   "name": "Denis Zorin",
+   "openalex_author_id": "https://openalex.org/A5061986862",
+   "affiliation": "New York University",
+   "by_year": {
+    "2016": 2,
+    "2017": 2,
+    "2018": 3,
+    "2019": 5,
+    "2020": 6,
+    "2021": 8,
+    "2022": 5,
+    "2023": 1,
+    "2024": 3,
+    "2025": 5
+   },
+   "total": 40,
+   "first": 0,
+   "middle": 21,
+   "last": 19
+  },
+  {
+   "name": "Baoquan Chen",
+   "openalex_author_id": "https://openalex.org/A5010714340",
+   "affiliation": "Peking University",
+   "by_year": {
+    "2016": 3,
+    "2017": 4,
+    "2018": 4,
+    "2019": 3,
+    "2020": 4,
+    "2021": 6,
+    "2022": 5,
+    "2023": 3,
+    "2024": 6,
+    "2025": 1
+   },
+   "total": 39,
+   "first": 0,
+   "middle": 10,
+   "last": 29
+  },
+  {
+   "name": "Danny M. Kaufman",
+   "openalex_author_id": "https://openalex.org/A5056691897",
+   "affiliation": "Adobe Systems (United States)",
+   "by_year": {
+    "2016": 3,
+    "2017": 6,
+    "2018": 3,
+    "2019": 2,
+    "2020": 5,
+    "2021": 10,
+    "2022": 2,
+    "2023": 3,
+    "2024": 2,
+    "2025": 3
+   },
+   "total": 39,
+   "first": 0,
+   "middle": 26,
+   "last": 13
+  },
+  {
+   "name": "Alec Jacobson",
+   "openalex_author_id": "https://openalex.org/A5060647975",
+   "affiliation": "University of Toronto",
+   "by_year": {
+    "2016": 3,
+    "2017": 1,
+    "2018": 4,
+    "2019": 4,
+    "2020": 5,
+    "2021": 6,
+    "2022": 5,
+    "2023": 4,
+    "2024": 2,
+    "2025": 4
+   },
+   "total": 38,
+   "first": 0,
+   "middle": 20,
+   "last": 18
+  },
+  {
+   "name": "Ligang Liu",
+   "openalex_author_id": "https://openalex.org/A5100635702",
+   "affiliation": "University of Science and Technology of China",
+   "by_year": {
+    "2016": 1,
+    "2017": 3,
+    "2018": 1,
+    "2019": 4,
+    "2020": 1,
+    "2021": 6,
+    "2022": 5,
+    "2023": 7,
+    "2024": 4,
+    "2025": 5
+   },
+   "total": 37,
+   "first": 1,
+   "middle": 20,
+   "last": 16
+  },
+  {
+   "name": "Niloy J. Mitra",
+   "openalex_author_id": "https://openalex.org/A5058170430",
+   "affiliation": "University College London",
+   "by_year": {
+    "2016": 7,
+    "2017": 7,
+    "2018": 3,
+    "2019": 3,
+    "2020": 4,
+    "2021": 5,
+    "2022": 4,
+    "2023": 1,
+    "2024": 0,
+    "2025": 3
+   },
+   "total": 37,
+   "first": 0,
+   "middle": 12,
+   "last": 25
+  },
+  {
+   "name": "Hans‐Peter Seidel",
+   "openalex_author_id": "https://openalex.org/A5058028526",
+   "affiliation": "Max Planck Institute for Informatics",
+   "by_year": {
+    "2016": 5,
+    "2017": 3,
+    "2018": 4,
+    "2019": 3,
+    "2020": 6,
+    "2021": 6,
+    "2022": 2,
+    "2023": 3,
+    "2024": 2,
+    "2025": 2
+   },
+   "total": 36,
+   "first": 0,
+   "middle": 32,
+   "last": 4
+  },
+  {
+   "name": "Hao Zhang",
+   "openalex_author_id": "https://openalex.org/A5100397026",
+   "affiliation": "Simon Fraser University",
+   "by_year": {
+    "2016": 5,
+    "2017": 7,
+    "2018": 7,
+    "2019": 4,
+    "2020": 2,
+    "2021": 3,
+    "2022": 2,
+    "2023": 2,
+    "2024": 2,
+    "2025": 1
+   },
+   "total": 35,
+   "first": 0,
+   "middle": 14,
+   "last": 21
+  },
+  {
+   "name": "Justin Solomon",
+   "openalex_author_id": "https://openalex.org/A5036542947",
+   "affiliation": "Massachusetts Institute of Technology",
+   "by_year": {
+    "2016": 1,
+    "2017": 6,
+    "2018": 4,
+    "2019": 4,
+    "2020": 2,
+    "2021": 8,
+    "2022": 3,
+    "2023": 2,
+    "2024": 2,
+    "2025": 2
+   },
+   "total": 34,
+   "first": 5,
+   "middle": 12,
+   "last": 17
+  },
+  {
+   "name": "Minchen Li",
+   "openalex_author_id": "https://openalex.org/A5087311970",
+   "affiliation": "California University of Pennsylvania",
+   "by_year": {
+    "2016": 1,
+    "2017": 0,
+    "2018": 2,
+    "2019": 4,
+    "2020": 5,
+    "2021": 8,
+    "2022": 7,
+    "2023": 3,
+    "2024": 1,
+    "2025": 3
+   },
+   "total": 34,
+   "first": 6,
+   "middle": 25,
+   "last": 3
+  }
+ ]
+}

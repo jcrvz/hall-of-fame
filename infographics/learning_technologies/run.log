@@ -1,45 +1,15 @@
-$ /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/bin/python /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py --source-id S130363450 --name IEEE Transactions on Learning Technologies --start 2016 --end 2025 --out learning_technologies --hyperprolific-multiplier 2
+$ /private/tmp/claude-501/s/281657251881/scratchpad/venv/bin/python /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py --source-id S130363450 --name IEEE Transactions on Learning Technologies --start 2016 --end 2025 --out learning_technologies --hyperprolific-multiplier 2 --from-csv
 
 === STDOUT ===
 [thresholds] human ceiling=10  hyperprolific=20 (2× ceiling)
 [venues] venues_v2.json · scope: Computer Science · Core IEEE Transactions and leading ACM/publisher journals in Computer Science
 
 [select] IEEE Transactions on Learning Technologies  →  S130363450
-[fetch] Downloading works for source S130363450 (2016-2025)…
-  … 200/699 works
-  … 400/699 works
-  … 600/699 works
-  … 699/699 works
-[fetch] Wrote 699 works to /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/learning_technologies/works_cache_v2/S130363450.jsonl
-[aggregate] 666 papers kept, 6 skipped (masthead/>30 authors)
-[aggregate] 200 ranking rows across 10 years
-[csv] Wrote /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/learning_technologies/learning_technologies_top20_authors_2016_2025.csv
+[csv] Loading cached rows from /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/learning_technologies/learning_technologies_top20_authors_2016_2025.csv
+[table] Wrote /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/learning_technologies/learning_technologies_decade_2016_2025.json
+[csv] Loaded 200 ranking rows; total≈666
 [render] Saved /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/learning_technologies/learning_technologies_infographic.pdf and /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/learning_technologies/learning_technologies_infographic.png
 
 
 === STDERR ===
-/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py:764: UserWarning: Glyph 925 (\N{GREEK CAPITAL LETTER NU}) missing from font(s) Inter SemiBold.
-  fig.savefig(out_pdf, facecolor=BG)
-/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py:764: UserWarning: Glyph 928 (\N{GREEK CAPITAL LETTER PI}) missing from font(s) Inter SemiBold.
-  fig.savefig(out_pdf, facecolor=BG)
-/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py:764: UserWarning: Glyph 949 (\N{GREEK SMALL LETTER EPSILON}) missing from font(s) Inter SemiBold.
-  fig.savefig(out_pdf, facecolor=BG)
-/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py:764: UserWarning: Glyph 955 (\N{GREEK SMALL LETTER LAMDA}) missing from font(s) Inter SemiBold.
-  fig.savefig(out_pdf, facecolor=BG)
-/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py:764: UserWarning: Glyph 945 (\N{GREEK SMALL LETTER ALPHA}) missing from font(s) Inter SemiBold.
-  fig.savefig(out_pdf, facecolor=BG)
-/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py:764: UserWarning: Glyph 962 (\N{GREEK SMALL LETTER FINAL SIGMA}) missing from font(s) Inter SemiBold.
-  fig.savefig(out_pdf, facecolor=BG)
-/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py:765: UserWarning: Glyph 925 (\N{GREEK CAPITAL LETTER NU}) missing from font(s) Inter SemiBold.
-  fig.savefig(out_png, facecolor=BG, dpi=300)
-/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py:765: UserWarning: Glyph 928 (\N{GREEK CAPITAL LETTER PI}) missing from font(s) Inter SemiBold.
-  fig.savefig(out_png, facecolor=BG, dpi=300)
-/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py:765: UserWarning: Glyph 949 (\N{GREEK SMALL LETTER EPSILON}) missing from font(s) Inter SemiBold.
-  fig.savefig(out_png, facecolor=BG, dpi=300)
-/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py:765: UserWarning: Glyph 955 (\N{GREEK SMALL LETTER LAMDA}) missing from font(s) Inter SemiBold.
-  fig.savefig(out_png, facecolor=BG, dpi=300)
-/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py:765: UserWarning: Glyph 945 (\N{GREEK SMALL LETTER ALPHA}) missing from font(s) Inter SemiBold.
-  fig.savefig(out_png, facecolor=BG, dpi=300)
-/Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py:765: UserWarning: Glyph 962 (\N{GREEK SMALL LETTER FINAL SIGMA}) missing from font(s) Inter SemiBold.
-  fig.savefig(out_png, facecolor=BG, dpi=300)
 

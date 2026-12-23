@@ -1,0 +1,451 @@
+{
+ "years": [
+  2016,
+  2017,
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024,
+  2025
+ ],
+ "papers": 970,
+ "authors_total": 3571,
+ "papers_with_top_authors": 145,
+ "papers_per_year": {
+  "2016": 76,
+  "2017": 133,
+  "2018": 69,
+  "2019": 58,
+  "2020": 65,
+  "2021": 49,
+  "2022": 90,
+  "2023": 85,
+  "2024": 169,
+  "2025": 176
+ },
+ "authors": [
+  {
+   "name": "Hai Jin",
+   "openalex_author_id": "https://openalex.org/A5022262922",
+   "affiliation": "Huazhong University of Science and Technology",
+   "by_year": {
+    "2016": 0,
+    "2017": 1,
+    "2018": 1,
+    "2019": 2,
+    "2020": 3,
+    "2021": 2,
+    "2022": 1,
+    "2023": 0,
+    "2024": 2,
+    "2025": 1
+   },
+   "total": 13,
+   "first": 1,
+   "middle": 6,
+   "last": 6
+  },
+  {
+   "name": "Laurence Tianruo Yang",
+   "openalex_author_id": "https://openalex.org/A5049154222",
+   "affiliation": "St. Francis Xavier University",
+   "by_year": {
+    "2016": 0,
+    "2017": 3,
+    "2018": 5,
+    "2019": 1,
+    "2020": 1,
+    "2021": 0,
+    "2022": 0,
+    "2023": 0,
+    "2024": 0,
+    "2025": 1
+   },
+   "total": 11,
+   "first": 0,
+   "middle": 10,
+   "last": 1
+  },
+  {
+   "name": "Xindong Wu",
+   "openalex_author_id": "https://openalex.org/A5080738591",
+   "affiliation": "Hefei University of Technology",
+   "by_year": {
+    "2016": 1,
+    "2017": 1,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 2,
+    "2022": 1,
+    "2023": 0,
+    "2024": 4,
+    "2025": 2
+   },
+   "total": 11,
+   "first": 0,
+   "middle": 2,
+   "last": 9
+  },
+  {
+   "name": "Philip S. Yu",
+   "openalex_author_id": "https://openalex.org/A5036357902",
+   "affiliation": "University of Illinois Chicago",
+   "by_year": {
+    "2016": 0,
+    "2017": 2,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 2,
+    "2023": 0,
+    "2024": 4,
+    "2025": 2
+   },
+   "total": 10,
+   "first": 0,
+   "middle": 2,
+   "last": 8
+  },
+  {
+   "name": "Baocai Yin",
+   "openalex_author_id": "https://openalex.org/A5020527092",
+   "affiliation": "Beijing University of Technology",
+   "by_year": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 2,
+    "2023": 2,
+    "2024": 3,
+    "2025": 2
+   },
+   "total": 9,
+   "first": 0,
+   "middle": 0,
+   "last": 9
+  },
+  {
+   "name": "Jia Xin Wu",
+   "openalex_author_id": "https://openalex.org/A5007475662",
+   "affiliation": "Macquarie University",
+   "by_year": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 1,
+    "2023": 4,
+    "2024": 2,
+    "2025": 2
+   },
+   "total": 9,
+   "first": 0,
+   "middle": 7,
+   "last": 2
+  },
+  {
+   "name": "Guoren Wang",
+   "openalex_author_id": "https://openalex.org/A5054991337",
+   "affiliation": "Beijing Institute of Technology",
+   "by_year": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 1,
+    "2021": 1,
+    "2022": 0,
+    "2023": 1,
+    "2024": 4,
+    "2025": 1
+   },
+   "total": 8,
+   "first": 0,
+   "middle": 3,
+   "last": 5
+  },
+  {
+   "name": "Rongxing Lu",
+   "openalex_author_id": "https://openalex.org/A5070447777",
+   "affiliation": "University of New Brunswick",
+   "by_year": {
+    "2016": 0,
+    "2017": 1,
+    "2018": 0,
+    "2019": 0,
+    "2020": 1,
+    "2021": 1,
+    "2022": 3,
+    "2023": 1,
+    "2024": 1,
+    "2025": 0
+   },
+   "total": 8,
+   "first": 0,
+   "middle": 6,
+   "last": 2
+  },
+  {
+   "name": "Xin Luo",
+   "openalex_author_id": "https://openalex.org/A5088955392",
+   "affiliation": "Hong Kong Polytechnic University",
+   "by_year": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 1,
+    "2020": 4,
+    "2021": 1,
+    "2022": 1,
+    "2023": 1,
+    "2024": 0,
+    "2025": 0
+   },
+   "total": 8,
+   "first": 1,
+   "middle": 5,
+   "last": 2
+  },
+  {
+   "name": "Ye Yuan",
+   "openalex_author_id": "https://openalex.org/A5014346487",
+   "affiliation": "Beijing Institute of Technology",
+   "by_year": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 1,
+    "2021": 1,
+    "2022": 0,
+    "2023": 0,
+    "2024": 6,
+    "2025": 0
+   },
+   "total": 8,
+   "first": 0,
+   "middle": 8,
+   "last": 0
+  },
+  {
+   "name": "Yu Zheng",
+   "openalex_author_id": "https://openalex.org/A5100681023",
+   "affiliation": "Xidian University",
+   "by_year": {
+    "2016": 0,
+    "2017": 2,
+    "2018": 1,
+    "2019": 0,
+    "2020": 4,
+    "2021": 0,
+    "2022": 0,
+    "2023": 0,
+    "2024": 1,
+    "2025": 0
+   },
+   "total": 8,
+   "first": 0,
+   "middle": 0,
+   "last": 8
+  },
+  {
+   "name": "Dong Wang",
+   "openalex_author_id": "https://openalex.org/A5100391517",
+   "affiliation": "University of Notre Dame",
+   "by_year": {
+    "2016": 0,
+    "2017": 2,
+    "2018": 1,
+    "2019": 1,
+    "2020": 0,
+    "2021": 2,
+    "2022": 0,
+    "2023": 0,
+    "2024": 0,
+    "2025": 1
+   },
+   "total": 7,
+   "first": 0,
+   "middle": 4,
+   "last": 3
+  },
+  {
+   "name": "Enhong Chen",
+   "openalex_author_id": "https://openalex.org/A5048237545",
+   "affiliation": "University of Science and Technology of China",
+   "by_year": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 2,
+    "2019": 1,
+    "2020": 0,
+    "2021": 0,
+    "2022": 1,
+    "2023": 1,
+    "2024": 1,
+    "2025": 1
+   },
+   "total": 7,
+   "first": 0,
+   "middle": 3,
+   "last": 4
+  },
+  {
+   "name": "Qiang Yang",
+   "openalex_author_id": "https://openalex.org/A5100636286",
+   "affiliation": "Hong Kong University of Science and Technology",
+   "by_year": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 4,
+    "2023": 0,
+    "2024": 2,
+    "2025": 1
+   },
+   "total": 7,
+   "first": 0,
+   "middle": 1,
+   "last": 6
+  },
+  {
+   "name": "Rong-Hua Li",
+   "openalex_author_id": "https://openalex.org/A5100742464",
+   "affiliation": "Beijing Institute of Technology",
+   "by_year": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 1,
+    "2021": 2,
+    "2022": 1,
+    "2023": 0,
+    "2024": 1,
+    "2025": 2
+   },
+   "total": 7,
+   "first": 0,
+   "middle": 7,
+   "last": 0
+  },
+  {
+   "name": "Shu Zhao",
+   "openalex_author_id": "https://openalex.org/A5100661274",
+   "affiliation": "Anhui University",
+   "by_year": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 0,
+    "2023": 3,
+    "2024": 3,
+    "2025": 1
+   },
+   "total": 7,
+   "first": 2,
+   "middle": 3,
+   "last": 2
+  },
+  {
+   "name": "Victor O. K. Li",
+   "openalex_author_id": "https://openalex.org/A5056877599",
+   "affiliation": "University of Hong Kong",
+   "by_year": {
+    "2016": 0,
+    "2017": 2,
+    "2018": 0,
+    "2019": 0,
+    "2020": 2,
+    "2021": 1,
+    "2022": 0,
+    "2023": 1,
+    "2024": 0,
+    "2025": 1
+   },
+   "total": 7,
+   "first": 0,
+   "middle": 6,
+   "last": 1
+  },
+  {
+   "name": "Yanhua Li",
+   "openalex_author_id": "https://openalex.org/A5100630059",
+   "affiliation": "Worcester Polytechnic Institute",
+   "by_year": {
+    "2016": 1,
+    "2017": 1,
+    "2018": 2,
+    "2019": 0,
+    "2020": 3,
+    "2021": 0,
+    "2022": 0,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0
+   },
+   "total": 7,
+   "first": 1,
+   "middle": 6,
+   "last": 0
+  },
+  {
+   "name": "Yongli Hu",
+   "openalex_author_id": "https://openalex.org/A5027329007",
+   "affiliation": "Beijing University of Technology",
+   "by_year": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 2,
+    "2023": 1,
+    "2024": 3,
+    "2025": 1
+   },
+   "total": 7,
+   "first": 0,
+   "middle": 7,
+   "last": 0
+  },
+  {
+   "name": "Haiying Shen",
+   "openalex_author_id": "https://openalex.org/A5064217355",
+   "affiliation": "University of Virginia",
+   "by_year": {
+    "2016": 1,
+    "2017": 4,
+    "2018": 1,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 0,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0
+   },
+   "total": 6,
+   "first": 2,
+   "middle": 1,
+   "last": 3
+  }
+ ]
+}

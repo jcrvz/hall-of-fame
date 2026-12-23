@@ -1,21 +1,13 @@
-$ /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/bin/python /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py --source-id S2488537894 --name IEEE Transactions on Cognitive and Developmental Systems --start 2016 --end 2025 --out cognitive_and_developmental_systems --hyperprolific-multiplier 2
+$ /private/tmp/claude-501/s/281657251881/scratchpad/venv/bin/python /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py --source-id S2488537894 --name IEEE Transactions on Cognitive and Developmental Systems --start 2016 --end 2025 --out cognitive_and_developmental_systems --hyperprolific-multiplier 2 --from-csv
 
 === STDOUT ===
 [thresholds] human ceiling=10  hyperprolific=20 (2× ceiling)
 [venues] venues_v2.json · scope: Computer Science · Core IEEE Transactions and leading ACM/publisher journals in Computer Science
 
 [select] IEEE Transactions on Cognitive and Developmental Systems  →  S2488537894
-[fetch] Downloading works for source S2488537894 (2016-2025)…
-  … 200/1084 works
-  … 400/1084 works
-  … 600/1084 works
-  … 800/1084 works
-  … 1000/1084 works
-  … 1084/1084 works
-[fetch] Wrote 1084 works to /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/cognitive_and_developmental_systems/works_cache_v2/S2488537894.jsonl
-[aggregate] 1036 papers kept, 0 skipped (masthead/>30 authors)
-[aggregate] 224 ranking rows across 10 years
-[csv] Wrote /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/cognitive_and_developmental_systems/cognitive_and_developmental_systems_top20_authors_2016_2025.csv
+[csv] Loading cached rows from /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/cognitive_and_developmental_systems/cognitive_and_developmental_systems_top20_authors_2016_2025.csv
+[table] Wrote /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/cognitive_and_developmental_systems/cognitive_and_developmental_systems_decade_2016_2025.json
+[csv] Loaded 226 ranking rows; total≈1036
 [render] Saved /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/cognitive_and_developmental_systems/cognitive_and_developmental_systems_infographic.pdf and /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/cognitive_and_developmental_systems/cognitive_and_developmental_systems_infographic.png
 
 

@@ -1,0 +1,451 @@
+{
+ "years": [
+  2016,
+  2017,
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024,
+  2025
+ ],
+ "papers": 501,
+ "authors_total": 1640,
+ "papers_with_top_authors": 177,
+ "papers_per_year": {
+  "2016": 34,
+  "2017": 38,
+  "2018": 40,
+  "2019": 56,
+  "2020": 36,
+  "2021": 71,
+  "2022": 53,
+  "2023": 56,
+  "2024": 55,
+  "2025": 62
+ },
+ "authors": [
+  {
+   "name": "Xuemin Lin",
+   "openalex_author_id": "https://openalex.org/A5079659938",
+   "affiliation": "UNSW Sydney",
+   "by_year": {
+    "2016": 2,
+    "2017": 4,
+    "2018": 2,
+    "2019": 5,
+    "2020": 2,
+    "2021": 8,
+    "2022": 4,
+    "2023": 2,
+    "2024": 2,
+    "2025": 4
+   },
+   "total": 35,
+   "first": 0,
+   "middle": 25,
+   "last": 10
+  },
+  {
+   "name": "Lu Qin",
+   "openalex_author_id": "https://openalex.org/A5046220908",
+   "affiliation": "University of Technology Sydney",
+   "by_year": {
+    "2016": 1,
+    "2017": 2,
+    "2018": 1,
+    "2019": 4,
+    "2020": 3,
+    "2021": 7,
+    "2022": 2,
+    "2023": 2,
+    "2024": 1,
+    "2025": 2
+   },
+   "total": 25,
+   "first": 0,
+   "middle": 24,
+   "last": 1
+  },
+  {
+   "name": "Ying Zhang",
+   "openalex_author_id": "https://openalex.org/A5100386104",
+   "affiliation": "University of Technology Sydney",
+   "by_year": {
+    "2016": 1,
+    "2017": 1,
+    "2018": 2,
+    "2019": 4,
+    "2020": 1,
+    "2021": 8,
+    "2022": 2,
+    "2023": 2,
+    "2024": 2,
+    "2025": 2
+   },
+   "total": 25,
+   "first": 0,
+   "middle": 18,
+   "last": 7
+  },
+  {
+   "name": "Wenjie Zhang",
+   "openalex_author_id": "https://openalex.org/A5100385498",
+   "affiliation": "UNSW Sydney",
+   "by_year": {
+    "2016": 2,
+    "2017": 3,
+    "2018": 1,
+    "2019": 3,
+    "2020": 1,
+    "2021": 6,
+    "2022": 1,
+    "2023": 2,
+    "2024": 2,
+    "2025": 2
+   },
+   "total": 23,
+   "first": 0,
+   "middle": 18,
+   "last": 5
+  },
+  {
+   "name": "Lei Chen",
+   "openalex_author_id": "https://openalex.org/A5100333516",
+   "affiliation": "Hong Kong University of Science and Technology",
+   "by_year": {
+    "2016": 1,
+    "2017": 2,
+    "2018": 2,
+    "2019": 2,
+    "2020": 1,
+    "2021": 2,
+    "2022": 2,
+    "2023": 1,
+    "2024": 1,
+    "2025": 6
+   },
+   "total": 20,
+   "first": 1,
+   "middle": 13,
+   "last": 6
+  },
+  {
+   "name": "Christian S. Jensen",
+   "openalex_author_id": "https://openalex.org/A5029380368",
+   "affiliation": "Aalborg University",
+   "by_year": {
+    "2016": 1,
+    "2017": 2,
+    "2018": 2,
+    "2019": 2,
+    "2020": 2,
+    "2021": 5,
+    "2022": 0,
+    "2023": 1,
+    "2024": 2,
+    "2025": 0
+   },
+   "total": 17,
+   "first": 0,
+   "middle": 8,
+   "last": 9
+  },
+  {
+   "name": "Guoliang Li",
+   "openalex_author_id": "https://openalex.org/A5100451576",
+   "affiliation": "Tsinghua University",
+   "by_year": {
+    "2016": 1,
+    "2017": 0,
+    "2018": 2,
+    "2019": 1,
+    "2020": 1,
+    "2021": 4,
+    "2022": 1,
+    "2023": 2,
+    "2024": 3,
+    "2025": 1
+   },
+   "total": 16,
+   "first": 0,
+   "middle": 12,
+   "last": 4
+  },
+  {
+   "name": "Jeffrey Xu Yu",
+   "openalex_author_id": "https://openalex.org/A5075642293",
+   "affiliation": "Chinese University of Hong Kong",
+   "by_year": {
+    "2016": 0,
+    "2017": 4,
+    "2018": 1,
+    "2019": 1,
+    "2020": 2,
+    "2021": 0,
+    "2022": 0,
+    "2023": 2,
+    "2024": 1,
+    "2025": 1
+   },
+   "total": 12,
+   "first": 0,
+   "middle": 7,
+   "last": 5
+  },
+  {
+   "name": "Themis Palpanas",
+   "openalex_author_id": "https://openalex.org/A5053726723",
+   "affiliation": "Délégation Paris 5",
+   "by_year": {
+    "2016": 3,
+    "2017": 0,
+    "2018": 1,
+    "2019": 1,
+    "2020": 1,
+    "2021": 2,
+    "2022": 1,
+    "2023": 0,
+    "2024": 1,
+    "2025": 2
+   },
+   "total": 12,
+   "first": 0,
+   "middle": 6,
+   "last": 6
+  },
+  {
+   "name": "Xiaofang Zhou",
+   "openalex_author_id": "https://openalex.org/A5011384237",
+   "affiliation": "Hong Kong University of Science and Technology",
+   "by_year": {
+    "2016": 1,
+    "2017": 2,
+    "2018": 1,
+    "2019": 2,
+    "2020": 0,
+    "2021": 1,
+    "2022": 4,
+    "2023": 1,
+    "2024": 0,
+    "2025": 0
+   },
+   "total": 12,
+   "first": 0,
+   "middle": 1,
+   "last": 11
+  },
+  {
+   "name": "Bin Cui",
+   "openalex_author_id": "https://openalex.org/A5062357883",
+   "affiliation": "Peking University",
+   "by_year": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 1,
+    "2020": 1,
+    "2021": 2,
+    "2022": 3,
+    "2023": 0,
+    "2024": 2,
+    "2025": 2
+   },
+   "total": 11,
+   "first": 0,
+   "middle": 4,
+   "last": 7
+  },
+  {
+   "name": "Xiaoyong Du",
+   "openalex_author_id": "https://openalex.org/A5008721449",
+   "affiliation": "Renmin University of China",
+   "by_year": {
+    "2016": 1,
+    "2017": 1,
+    "2018": 0,
+    "2019": 0,
+    "2020": 2,
+    "2021": 1,
+    "2022": 1,
+    "2023": 2,
+    "2024": 1,
+    "2025": 2
+   },
+   "total": 11,
+   "first": 0,
+   "middle": 5,
+   "last": 6
+  },
+  {
+   "name": "Lijun Chang",
+   "openalex_author_id": "https://openalex.org/A5037530341",
+   "affiliation": "The University of Sydney",
+   "by_year": {
+    "2016": 1,
+    "2017": 1,
+    "2018": 1,
+    "2019": 2,
+    "2020": 1,
+    "2021": 1,
+    "2022": 0,
+    "2023": 2,
+    "2024": 1,
+    "2025": 0
+   },
+   "total": 10,
+   "first": 2,
+   "middle": 6,
+   "last": 2
+  },
+  {
+   "name": "Nikos Mamoulis",
+   "openalex_author_id": "https://openalex.org/A5045731304",
+   "affiliation": "University of Ioannina",
+   "by_year": {
+    "2016": 2,
+    "2017": 0,
+    "2018": 0,
+    "2019": 3,
+    "2020": 1,
+    "2021": 1,
+    "2022": 0,
+    "2023": 1,
+    "2024": 1,
+    "2025": 0
+   },
+   "total": 9,
+   "first": 0,
+   "middle": 5,
+   "last": 4
+  },
+  {
+   "name": "Sihem Amer-Yahia",
+   "openalex_author_id": "https://openalex.org/A5081664259",
+   "affiliation": "Centre National de la Recherche Scientifique",
+   "by_year": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 2,
+    "2019": 1,
+    "2020": 3,
+    "2021": 0,
+    "2022": 2,
+    "2023": 0,
+    "2024": 0,
+    "2025": 1
+   },
+   "total": 9,
+   "first": 2,
+   "middle": 6,
+   "last": 1
+  },
+  {
+   "name": "Nan Tang",
+   "openalex_author_id": "https://openalex.org/A5101824160",
+   "affiliation": "Qatar Airways (Qatar)",
+   "by_year": {
+    "2016": 1,
+    "2017": 0,
+    "2018": 1,
+    "2019": 1,
+    "2020": 0,
+    "2021": 1,
+    "2022": 1,
+    "2023": 1,
+    "2024": 0,
+    "2025": 1
+   },
+   "total": 7,
+   "first": 0,
+   "middle": 7,
+   "last": 0
+  },
+  {
+   "name": "Thomas Neumann",
+   "openalex_author_id": "https://openalex.org/A5101880157",
+   "affiliation": "Technical University of Munich",
+   "by_year": {
+    "2016": 2,
+    "2017": 1,
+    "2018": 0,
+    "2019": 1,
+    "2020": 1,
+    "2021": 1,
+    "2022": 1,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0
+   },
+   "total": 7,
+   "first": 0,
+   "middle": 3,
+   "last": 4
+  },
+  {
+   "name": "Yunjun Gao",
+   "openalex_author_id": "https://openalex.org/A5006238145",
+   "affiliation": "Zhejiang Lab",
+   "by_year": {
+    "2016": 1,
+    "2017": 1,
+    "2018": 0,
+    "2019": 1,
+    "2020": 0,
+    "2021": 2,
+    "2022": 0,
+    "2023": 0,
+    "2024": 1,
+    "2025": 1
+   },
+   "total": 7,
+   "first": 1,
+   "middle": 6,
+   "last": 0
+  },
+  {
+   "name": "Bin Yang",
+   "openalex_author_id": "https://openalex.org/A5072309548",
+   "affiliation": "Aalborg University",
+   "by_year": {
+    "2016": 0,
+    "2017": 1,
+    "2018": 1,
+    "2019": 1,
+    "2020": 1,
+    "2021": 0,
+    "2022": 0,
+    "2023": 1,
+    "2024": 1,
+    "2025": 0
+   },
+   "total": 6,
+   "first": 1,
+   "middle": 5,
+   "last": 0
+  },
+  {
+   "name": "Bin Yao",
+   "openalex_author_id": "https://openalex.org/A5100757927",
+   "affiliation": "Shanghai Jiao Tong University",
+   "by_year": {
+    "2016": 1,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 1,
+    "2021": 1,
+    "2022": 1,
+    "2023": 0,
+    "2024": 1,
+    "2025": 1
+   },
+   "total": 6,
+   "first": 0,
+   "middle": 6,
+   "last": 0
+  }
+ ]
+}

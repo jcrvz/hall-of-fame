@@ -45,13 +45,11 @@ import subprocess
 import sys
 import textwrap
 import time
+from collections import Counter
 from pathlib import Path
-
-import numpy as np
 
 # Matplotlib for the cover + TOC pages (same typography as the infographics)
 from matplotlib import font_manager as fm
-import matplotlib.colors as mcolors
 import matplotlib.pyplot as plt
 from matplotlib.backends.backend_pdf import PdfPages
 
@@ -70,20 +68,15 @@ except Exception:
 # ───────────────────────────────────────────────────────────────────────────
 
 # --- Design tokens (mirror make_journal_infographic.py) ---
-DISPLAY   = "DM Sans"
-BODY_REG  = "Inter"
-BODY_MED  = "Inter Medium"
-BODY_SEMI = "Inter SemiBold"
-SERIF     = "Source Serif 4"
-BG         = "#F7F6F2"
-BORDER     = "#D4D1CA"
-TEXT       = "#28251D"
-TEXT_MUTE  = "#7A7974"
-TEXT_FAINT = "#BAB9B4"
-TEAL       = "#01696F"
-TEAL_SOFT  = "#D0E8EB"
-WARNING    = "#964219"
-RED_HOT    = "#A13544"
+SERIF      = "Source Serif 4"
+SERIF_SEMI = "Source Serif 4 SemiBold"
+BG         = "#FFFFFF"
+TEXT       = "#1A1A1A"
+TEXT_MUTE  = "#6B6B6B"
+RULE       = "#D9D9D9"
+BAR        = "#9A9A9A"
+RED        = "#B3261E"
+PAGE_W, PAGE_H, MARGIN = 10.0, 11.4, 0.5
 
 HUMAN_THRESHOLD       = 10
 HYPERPROLIFIC_THRESHOLD = 3 * HUMAN_THRESHOLD  # overridden at runtime by main()
@@ -93,36 +86,6 @@ PIPELINE = HERE / "make_journal_infographic.py"
 VENUES = HERE / "venues_v2.json"
 FONT_DIR = HERE / "fonts"
 OUT_ROOT = HERE / "infographics"
-
-
-def clean(s: str) -> str:
-    return (s.replace("\u2010", "-").replace("\u2013", "-")
-             .replace("\u2014", "-").replace("\u2212", "-"))
-
-
-def heat_color(count: int) -> str:
-    """Teal → warning-orange → red gradient (mirrors make_journal_infographic.py)."""
-    if count <= HUMAN_THRESHOLD:
-        return TEAL
-    span = HYPERPROLIFIC_THRESHOLD - HUMAN_THRESHOLD
-    t = min(1.0, (count - HUMAN_THRESHOLD) / span)
-    if t < 0.5:
-        k = t / 0.5
-        a, b = mcolors.to_rgb(TEAL), mcolors.to_rgb(WARNING)
-    else:
-        k = (t - 0.5) / 0.5
-        a, b = mcolors.to_rgb(WARNING), mcolors.to_rgb(RED_HOT)
-    return mcolors.to_hex(tuple(a[i] + (b[i] - a[i]) * k for i in range(3)))
-
-
-def _numpy_kde(data: np.ndarray, ys: np.ndarray, bw_factor: float = 0.55) -> np.ndarray:
-    """Gaussian KDE via pure numpy — no scipy required."""
-    h = bw_factor * float(np.std(data)) * max(len(data), 1) ** (-0.2)
-    if h < 1e-9:
-        return np.zeros_like(ys, dtype=float)
-    diff = (ys[:, None] - data[None, :]) / h
-    density = np.mean(np.exp(-0.5 * diff ** 2), axis=1)
-    return density / (h * np.sqrt(2 * np.pi))
 
 
 def register_fonts():
@@ -247,86 +210,47 @@ def run_one(journal_name: str, source_id: str, slug: str, start: int, end: int,
     return "ok", pdf_path, f"{journal_name}: {tag} in {dt:.1f} s"
 
 
+def _page(fontsize: float = 10):
+    """Blank page plus a text helper, in the same style as the journal pages."""
+    register_fonts()
+    plt.rcParams.update({"font.family": SERIF, "font.size": fontsize, "pdf.fonttype": 42,
+                         "ps.fonttype": 42, "axes.unicode_minus": False})
+    fig = plt.figure(figsize=(PAGE_W, PAGE_H), facecolor=BG)
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(0, PAGE_W)
+    ax.set_ylim(0, PAGE_H)
+    ax.axis("off")
+
+    def put(x, y, s, size=10, color=TEXT, ha="left", semi=False, **kw):
+        ax.text(x, y, s, fontsize=size, color=color, ha=ha, va=kw.pop("va", "baseline"),
+                family=SERIF_SEMI if semi else SERIF, fontweight=600 if semi else 400, **kw)
+    return fig, ax, put
+
+
 def render_cover(path: Path, journal_count: int, start: int, end: int,
                  total_papers: int | None = None, topic: str = "Computer Science"):
-    """Editorial cover page matching the infographic design system."""
-    register_fonts()
-    plt.rcParams.update({"font.family": BODY_REG, "pdf.fonttype": 42,
-                         "ps.fonttype": 42, "axes.unicode_minus": False})
-    FW, FH = 12.5, 17.2
-    fig = plt.figure(figsize=(FW, FH), dpi=200, facecolor=BG)
-    ax = fig.add_axes([0, 0, 1, 1])
-    ax.set_xlim(0, FW)
-    ax.set_ylim(0, FH)
-    ax.set_facecolor(BG)
-    ax.axis("off")
-    M = 0.85
-
-    # Top rule
-    ax.plot([M, FW - M], [FH - 0.55, FH - 0.55], color=TEXT, lw=1.2)
-    ax.text(M, FH - 0.85, f"A DECADE OF {topic.upper()} JOURNALS",
-            family=BODY_SEMI, fontsize=10, color=TEAL,
-            ha="left", va="top", transform=fig.dpi_scale_trans)
-
-    # Hero (centred block)
-    ax.text(M, FH - 4.2, "The Most\n(Hyper-)Productive\nVoices",
-            family=DISPLAY, fontweight="bold", fontsize=56, color=TEXT,
-            ha="left", va="center", linespacing=1.1, transform=fig.dpi_scale_trans)
-
-    # Editorial deck
-    import textwrap as _tw
-    deck = _tw.fill(f"A decade of authorship across the journals in {topic.lower()}.", width=45)
-    ax.text(M, FH - 9.0, deck,
-            family=SERIF, style="italic", fontsize=22, color=TEXT,
-            ha="left", va="top", linespacing=1.30, transform=fig.dpi_scale_trans)
-
-    # Authorship credit — the person who curated the volume
-    ax.text(M, FH - 10.85,
-            "Compiled and curated by Jorge Mario CRUZ-DUARTE,",
-            family=SERIF, style="italic", fontsize=13, color=TEXT_MUTE,
-            ha="left", va="top", transform=fig.dpi_scale_trans)
-    ax.text(M, FH - 11.15,
-            "with AI-assisted tooling.",
-            family=SERIF, style="italic", fontsize=13, color=TEXT_FAINT,
-            ha="left", va="top", transform=fig.dpi_scale_trans)
-
-    # Meta block — journal/year KPIs, laid out evenly across the page width
-    meta_y = FH - 12.6
-    ax.plot([M, FW - M], [meta_y + 0.35, meta_y + 0.35], color=BORDER, lw=0.7)
-    inner_w = FW - 2 * M
-    col_xs = [M, M + inner_w / 3, M + 2 * inner_w / 3]  # three evenly-spaced columns
-
-    kpi_items = [(f"{journal_count}", "journals profiled"),
-                 (f"{start}\u2013{end}", f"{end - start + 1}-year publication window")]
-    if total_papers:
-        kpi_items.append((f"{total_papers:,}", "articles indexed"))
-
-    # The year-range glyph is much wider than plain numbers, so use a smaller size for it.
-    for (val, lbl), x in zip(kpi_items, col_xs):
-        size = 34 if "\u2013" in val else 40
-        ax.text(x, meta_y, val,
-                family=DISPLAY, fontweight="bold", fontsize=size, color=TEAL,
-                ha="left", va="top", transform=fig.dpi_scale_trans)
-        ax.text(x, meta_y - 0.82, lbl,
-                family=BODY_MED, fontsize=11.5, color=TEXT_MUTE,
-                ha="left", va="top", transform=fig.dpi_scale_trans)
-
-    # Footer
-    ax.plot([M, FW - M], [0.90, 0.90], color=TEXT, lw=1.2)
-    ax.text(M, 0.68,
-            f"Source: OpenAlex API  ·  compiled {time.strftime('%B %Y')}",
-            family=BODY_REG, fontsize=10.5, color=TEXT_MUTE,
-            ha="left", va="top", transform=fig.dpi_scale_trans)
-    ax.text(FW - M, 0.68, "A bound volume",
-            family=SERIF, style="italic", fontsize=10.5, color=TEXT_MUTE,
-            ha="right", va="top", transform=fig.dpi_scale_trans)
-
+    """Title page: title, scope in one sentence, credit, source."""
+    fig, ax, put = _page()
+    M = MARGIN
+    put(M, PAGE_H - 2.2, "The Most\n(Hyper-)Productive\nVoices", 46, semi=True,
+        va="top", linespacing=1.12)
+    scope = (f"Who signs the papers in {journal_count} {topic.lower()} "
+             f"journal{'s' if journal_count != 1 else ''}, {start}–{end}."
+             + (f" {total_papers:,} papers." if total_papers else ""))
+    put(M, PAGE_H - 5.55, textwrap.fill(scope, 52), 17, TEXT_MUTE, va="top", linespacing=1.35)
+    ax.plot([M, PAGE_W - M], [1.25, 1.25], color=TEXT, lw=0.8)
+    put(M, 0.95, "Compiled and curated by Jorge Mario CRUZ-DUARTE, with AI-assisted tooling.", 10)
+    put(M, 0.72, f"Data: OpenAlex. Compiled in {time.strftime('%B %Y')}.", 10, TEXT_MUTE)
     fig.savefig(path, facecolor=BG)
     plt.close(fig)
 
 
-def render_toc(path: Path, entries: list[tuple[int, str, int]]):
+def render_toc(path: Path, entries: list[tuple[int, str, int]],
+               shares: dict[str, float] | None = None):
     """Table of contents. Each entry = (page_number, journal_name, paper_count).
+
+    `shares` optionally maps a journal name to the share of its papers signed by
+    its twenty most frequent authors.
 
     Auto-paginates across multiple pages if the list is long.
 
@@ -336,98 +260,47 @@ def render_toc(path: Path, entries: list[tuple[int, str, int]]):
            "rect_pts":   (x0, y0, x1, y1)  # PDF points, origin bottom-left
           }, ... ]
     """
-    register_fonts()
-    plt.rcParams.update({"font.family": BODY_REG, "pdf.fonttype": 42,
-                         "ps.fonttype": 42, "axes.unicode_minus": False})
-    FW, FH = 12.5, 17.2
+    shares = shares or {}
     ROWS_PER_PAGE = 26
+    M = MARGIN
+    right = PAGE_W - M
+    share_x, papers_x = right - 0.75, right - 2.35
     pages = [entries[i:i + ROWS_PER_PAGE] for i in range(0, len(entries), ROWS_PER_PAGE)]
-    total = len(pages)
     link_records: list[dict] = []
 
     with PdfPages(path) as pp:
         for page_idx, chunk in enumerate(pages):
-            fig = plt.figure(figsize=(FW, FH), dpi=200, facecolor=BG)
-            ax = fig.add_axes([0, 0, 1, 1])
-            ax.set_xlim(0, FW)
-            ax.set_ylim(0, FH)
-            ax.set_facecolor(BG)
-            ax.axis("off")
-            M = 0.85
+            fig, ax, put = _page()
+            put(M, PAGE_H - 0.75, "Contents" + (" (continued)" if page_idx else ""), 23, semi=True)
+            put(M, PAGE_H - 1.10, "Ordered by the average yearly count of each journal’s most frequent author.",
+                12, TEXT_MUTE)
+            head_y = PAGE_H - 1.75
+            put(M, head_y, "Journal", 9.5, TEXT_MUTE)
+            put(papers_x, head_y, "Papers", 9.5, TEXT_MUTE, "right")
+            put(share_x, head_y, "Signed by top 20", 9.5, TEXT_MUTE, "right")
+            put(right, head_y, "Page", 9.5, TEXT_MUTE, "right")
+            ax.plot([M, right], [head_y - 0.12] * 2, color=TEXT, lw=0.8)
 
-            # Header
-            ax.plot([M, FW - M], [FH - 0.55, FH - 0.55], color=TEXT, lw=1.2)
-            ax.text(M, FH - 0.85,
-                    "CONTENTS" + (f"  ·  PAGE {page_idx+1} OF {total}" if total > 1 else ""),
-                    family=BODY_SEMI, fontsize=10, color=TEAL,
-                    ha="left", va="top", transform=fig.dpi_scale_trans)
-
-            # Title
-            ax.text(M, FH - 1.40, "Table of\nContents",
-                    family=DISPLAY, fontweight="bold", fontsize=48, color=TEXT,
-                    ha="left", va="top", linespacing=0.95,
-                    transform=fig.dpi_scale_trans)
-
-            # Column headers
-            top = FH - 4.35
-            ax.text(M, top, "#", family=BODY_SEMI, fontsize=9, color=TEXT_FAINT,
-                    ha="left", va="top", transform=fig.dpi_scale_trans)
-            ax.text(M + 0.45, top, "JOURNAL", family=BODY_SEMI, fontsize=9,
-                    color=TEXT_FAINT, ha="left", va="top",
-                    transform=fig.dpi_scale_trans)
-            ax.text(FW - M - 1.1, top, "ARTICLES", family=BODY_SEMI, fontsize=9,
-                    color=TEXT_FAINT, ha="right", va="top",
-                    transform=fig.dpi_scale_trans)
-            ax.text(FW - M, top, "PAGE", family=BODY_SEMI, fontsize=9,
-                    color=TEXT_FAINT, ha="right", va="top",
-                    transform=fig.dpi_scale_trans)
-            ax.plot([M, FW - M], [FH - 4.55, FH - 4.55], color=BORDER, lw=0.7)
-
-            # Rows
-            row_h = 0.44
-            row_top = FH - 4.85
+            row_h = 0.32
             for i, (pg, name, papers) in enumerate(chunk):
-                y = row_top - i * row_h
-                # Record a clickable rect spanning this row (full page width between margins).
-                # Matplotlib data units are inches on this figure; PDF points = inches * 72.
-                # PDF origin is bottom-left, so flip y.
-                y_top_in = y + row_h / 2
-                y_bot_in = y - row_h / 2
-                x0_pts = M * 72
-                x1_pts = (FW - M) * 72
-                y0_pts = y_bot_in * 72
-                y1_pts = y_top_in * 72
+                y0 = head_y - 0.12 - row_h * (i + 1)
                 if pg:
+                    # One data unit is one inch, and PDF points are inches * 72.
                     link_records.append({
                         "toc_page": page_idx,
                         "target_page": pg,          # 1-indexed global
-                        "rect_pts": (x0_pts, y0_pts, x1_pts, y1_pts),
+                        "rect_pts": (M * 72, y0 * 72, right * 72, (y0 + row_h) * 72),
                     })
-                global_idx = page_idx * ROWS_PER_PAGE + i + 1
-                # zebra tint for legibility
-                if i % 2 == 0:
-                    ax.plot([M, FW - M], [y + row_h/2 - 0.04, y + row_h/2 - 0.04],
-                            color=BORDER, lw=0.25, alpha=0.5)
-                ax.text(M, y, f"{global_idx:02d}",
-                        family=BODY_MED, fontsize=11, color=TEXT_FAINT,
-                        ha="left", va="top", transform=fig.dpi_scale_trans)
-                ax.text(M + 0.45, y, name,
-                        family=BODY_MED, fontsize=12, color=TEXT,
-                        ha="left", va="top", transform=fig.dpi_scale_trans)
-                ax.text(FW - M - 1.1, y,
-                        f"{papers:,}" if papers else "\u2014",
-                        family=BODY_MED, fontsize=11, color=TEXT_MUTE,
-                        ha="right", va="top", transform=fig.dpi_scale_trans)
-                ax.text(FW - M, y, str(pg) if pg else "\u2014",
-                        family=BODY_SEMI, fontsize=12, color=TEAL,
-                        ha="right", va="top", transform=fig.dpi_scale_trans)
-
-            # Footer
-            ax.plot([M, FW - M], [0.90, 0.90], color=TEXT, lw=1.2)
-            ax.text(FW - M, 0.68, f"{time.strftime('%B %Y')}",
-                    family=BODY_MED, fontsize=10, color=TEXT_MUTE,
-                    ha="right", va="top", transform=fig.dpi_scale_trans)
-
+                put(M, y0 + 0.10, name, 11)
+                put(papers_x, y0 + 0.10, f"{papers:,}" if papers else "–", 11, TEXT, "right")
+                put(share_x, y0 + 0.10, f"{shares[name]:.0%}" if name in shares else "–",
+                    11, TEXT, "right")
+                put(right, y0 + 0.10, str(pg) if pg else "–", 11, TEXT, "right", semi=True)
+                ax.plot([M, right], [y0, y0], color=RULE, lw=0.5)
+            if page_idx == len(pages) - 1:
+                y0 = head_y - 0.12 - row_h * len(chunk)
+                put(M, y0 - 0.28, "Journals with few papers concentrate more easily, so compare shares "
+                    "only between journals of similar size.", 9, TEXT_MUTE)
             pp.savefig(fig, facecolor=BG)
             plt.close(fig)
 
@@ -487,239 +360,110 @@ def _paper_count_from_log(log_path: Path) -> int:
     return 0
 
 
-def render_summary_plot(path: Path, all_rows: list[dict], years: list[int],
+def corpus_counts(pdfs: list[Path], names: list[str], years: list[int]) -> dict | None:
+    """Per-author yearly counts across the whole corpus, from the local caches.
+
+    Same exclusions as aggregate() in make_journal_infographic.py; a paper and an
+    author on it are counted once. Returns None if any cache is missing, because a
+    partial corpus would understate the totals.
+    """
+    bad_file = HERE / "bad_works.txt"
+    bad = set(bad_file.read_text().split()) if bad_file.exists() else set()
+    wanted, seen = set(years), set()
+    papers: Counter = Counter()
+    overall: Counter = Counter()          # (author, year) -> papers in the corpus
+    prolific: dict[str, Counter] = {}     # journal -> year -> authors at 10+
+    for pdf, name in zip(pdfs, names):
+        shards = list((pdf.parent / "works_cache_v2").glob("*.jsonl"))
+        if not shards:
+            return None
+        here: Counter = Counter()
+        for shard in shards:
+            with shard.open(encoding="utf-8") as fh:
+                for line in fh:
+                    w = json.loads(line)
+                    auths = w.get("authorships") or []
+                    yr, wid = w.get("publication_year"), w.get("id")
+                    if yr not in wanted or wid in seen or wid in bad or not auths or len(auths) > 30:
+                        continue
+                    seen.add(wid)
+                    papers[yr] += 1
+                    for aid in {(a.get("author") or {}).get("id") for a in auths} - {None}:
+                        here[aid, yr] += 1
+        overall.update(here)
+        prolific[name] = Counter(y for (_, y), c in here.items() if c >= HUMAN_THRESHOLD)
+    return {
+        "papers": papers,
+        "hyper": Counter(y for (_, y), c in overall.items() if c >= HYPERPROLIFIC_THRESHOLD),
+        "prolific": prolific,
+    }
+
+
+def _year_bars(ax, years: list[int], values: list[int], color: str, size: float, top: float):
+    """Bars with their value on top, and only the first and last year on the axis."""
+    ax.set_facecolor(BG)
+    for side in ("top", "left", "right"):
+        ax.spines[side].set_visible(False)
+    ax.spines["bottom"].set_color(TEXT)
+    ax.spines["bottom"].set_linewidth(0.6)
+    ax.bar(range(len(years)), values, width=0.62, color=color, linewidth=0)
+    for i, v in enumerate(values):
+        if v:
+            ax.text(i, v + top * 0.02, str(v), ha="center", va="bottom", fontsize=size, color=TEXT)
+    ax.set_ylim(0, top * 1.12)
+    ax.set_xlim(-0.6, len(years) - 0.4)
+    ax.set_yticks([])
+
+
+def render_summary_plot(path: Path, years: list[int], stats: dict,
                         topic: str = "Computer Science",
                         journal_order: list[str] | None = None):
-    """Two-panel summary page: over-human rate (top) + distribution (bottom).
+    """Overview page: very prolific authors in the corpus, then ten journals."""
+    fig, ax, put = _page()
+    M = MARGIN
+    names = journal_order or list(stats["prolific"])
+    hyper = [stats["hyper"][y] for y in years]
+    papers = [stats["papers"][y] for y in years]
+    n = len(stats["prolific"])
+    scope = f"these {n} journals" if n != 1 else "this journal"
 
-    Top panel: % of top-ranked authors per year in each journal with >10 papers
-               (over-human threshold). Lines coloured by top-10 journals.
-    Bottom panel: Full distribution of paper counts across all authors (violin + dots).
-    """
-    register_fonts()
-    plt.rcParams.update({"font.family": BODY_REG, "pdf.fonttype": 42,
-                         "ps.fonttype": 42, "axes.unicode_minus": False})
-    FW, FH = 12.5, 17.2
-    fig = plt.figure(figsize=(FW, FH), dpi=200, facecolor=BG)
+    def people(k):
+        return f"{k:,} author{'s' if k != 1 else ''}"
 
-    # ── Journal colour mapping ───────────────────────────────────────────────
-    GRAY_J = "#C0BFBA"
-    top10 = (journal_order or [])[:10]
-    _cmap = plt.get_cmap("tab10")
-    jcolor: dict[str, str] = {jname: mcolors.to_hex(_cmap(i)) for i, jname in enumerate(top10)}
+    put(M, PAGE_H - 0.75, f"{people(hyper[0])} in {years[0]}, {hyper[-1]:,} in {years[-1]}", 23, semi=True)
+    put(M, PAGE_H - 1.10, f"signed {HYPERPROLIFIC_THRESHOLD} or more papers in a single year in {scope}.",
+        12, TEXT_MUTE)
 
-    # Full-figure overlay for header/footer (inch units via dpi_scale_trans)
-    axf = fig.add_axes([0, 0, 1, 1])
-    axf.set_xlim(0, FW); axf.set_ylim(0, FH)
-    axf.set_facecolor(BG); axf.axis("off")
-    M = 0.85
+    def axes(x, y, w, h):
+        return fig.add_axes([x / PAGE_W, y / PAGE_H, w / PAGE_W, h / PAGE_H])
 
-    # ── Header ──────────────────────────────────────────────────────────────
-    axf.plot([M, FW - M], [FH - 0.55, FH - 0.55], color=TEXT, lw=1.2, zorder=2,
-             transform=fig.dpi_scale_trans)
-    axf.text(M, FH - 0.85,
-             f"PRODUCTIVITY OVERVIEW IN {topic.upper()} JOURNALS",
-             family=BODY_SEMI, fontsize=9, color=TEAL,
-             ha="left", va="top", transform=fig.dpi_scale_trans)
-    axf.text(M, FH - 1.40, "Hyperprolific\nAuthors at a Glance",
-             family=DISPLAY, fontweight="bold", fontsize=48, color=TEXT,
-             ha="left", va="top", linespacing=0.95, transform=fig.dpi_scale_trans)
-    deck = (f"Over-human author rate trends (top) and full distribution of paper counts "
-            f"(bottom) for top-ranked authors across {topic.lower()} journals.")
-    axf.text(M, FH - 3.00, textwrap.fill(clean(deck), width=110),
-             family=SERIF, style="italic", fontsize=13, color=TEXT,
-             ha="left", va="top", linespacing=1.35, transform=fig.dpi_scale_trans)
+    a = axes(M, PAGE_H - 4.75, PAGE_W - 2 * M, 3.2)
+    _year_bars(a, years, hyper, RED, 11, max(hyper + [1]))
+    a.set_xticks(range(len(years)), [str(y) for y in years], fontsize=10, color=TEXT_MUTE)
+    a.tick_params(length=0, pad=5)
+    if papers[0]:
+        put(M, PAGE_H - 5.35, f"The journals also grew: {papers[0]:,} papers in {years[0]}, "
+            f"{papers[-1]:,} in {years[-1]}, {papers[-1] / papers[0]:.1f} times as many.", 10.5)
 
-    # ── KPI strip ───────────────────────────────────────────────────────────
-    n_unique  = len({r["author_name"] for r in all_rows})
-    above_h   = sum(1 for r in all_rows if r["paper_count"] > HUMAN_THRESHOLD)
-    above_hyp = sum(1 for r in all_rows if r["paper_count"] >= HYPERPROLIFIC_THRESHOLD)
-    kpi_y = FH - 4.35
-    kpis = [
-        (f"{n_unique:,}",  "unique top-ranked authors"),
-        (f"{above_h:,}",   f"author-years > {HUMAN_THRESHOLD} papers"),
-        (f"{above_hyp:,}", f"author-years >= {HYPERPROLIFIC_THRESHOLD} (hyperprolific)"),
-    ]
-    for i, (val, lbl) in enumerate(kpis):
-        x = M + i * 3.70
-        axf.text(x, kpi_y, val, family=DISPLAY, fontweight="bold", fontsize=28,
-                 color=TEAL, ha="left", va="top", transform=fig.dpi_scale_trans)
-        axf.text(x, kpi_y - 0.52, clean(lbl), family=BODY_MED, fontsize=9,
-                 color=TEXT_MUTE, ha="left", va="top", transform=fig.dpi_scale_trans)
-    axf.plot([M, FW - M], [FH - 5.20, FH - 5.20], color=BORDER, lw=0.7, zorder=2,
-             transform=fig.dpi_scale_trans)
-
-    # ── Two-panel chart region ───────────────────────────────────────────────
-    HEADER_H = 5.40    # inches from top used by header
-    FOOTER_H = 1.55    # inches from bottom for footer
-    PANEL_SPACING = 0.2  # inches between top and bottom panels
-
-    BOTTOM_H = 6.5     # height of bottom panel (distribution)
-    TOP_H = 3.5        # height of top panel (over-human rate)
-
-    # ─ Bottom panel (distribution) ────────────────────────────────────────
-    ax_bottom = fig.add_axes([
-        M / FW,
-        FOOTER_H / FH,
-        (FW - 2 * M) / FW,
-        BOTTOM_H / FH,
-    ])
-    ax_bottom.set_facecolor(BG)
-    for spine in ax_bottom.spines.values():
-        spine.set_color(BORDER); spine.set_linewidth(0.6)
-    ax_bottom.tick_params(colors=TEXT_MUTE, labelsize=10, length=3)
-    ax_bottom.grid(axis="y", color=BORDER, alpha=0.55, lw=0.35, zorder=0)
-
-    all_counts = [r["paper_count"] for r in all_rows] or [1]
-    y_max_dist = max(max(all_counts) * 1.12, HYPERPROLIFIC_THRESHOLD * 1.25)
-    ax_bottom.set_xlim(-0.65, len(years) - 0.35)
-    ax_bottom.set_ylim(0, y_max_dist)
-
-    rng = np.random.default_rng(42)
-    for i, year in enumerate(years):
-        yr_rows = [r for r in all_rows if r["year"] == year]
-        if not yr_rows:
-            continue
-        counts = np.array([r["paper_count"] for r in yr_rows], dtype=float)
-
-        # Violin shape (numpy KDE, no scipy needed)
-        if len(counts) >= 5:
-            y_pts = np.linspace(max(0, counts.min() - 1), min(y_max_dist, counts.max() + 3), 300)
-            density = _numpy_kde(counts, y_pts)
-            max_d = density.max()
-            if max_d > 0:
-                half_w = 0.40 * (density / max_d)
-                ax_bottom.fill_betweenx(y_pts, i - half_w, i + half_w,
-                                        color=mcolors.to_rgba(TEAL, 0.12), linewidth=0, zorder=1)
-                ax_bottom.plot(i - half_w, y_pts, color=TEAL, lw=0.5, alpha=0.30, zorder=1)
-                ax_bottom.plot(i + half_w, y_pts, color=TEAL, lw=0.5, alpha=0.30, zorder=1)
-
-        # Median tick
-        med = float(np.median(counts))
-        ax_bottom.plot([i - 0.13, i + 0.13], [med, med],
-                       color=TEAL, lw=1.8, solid_capstyle="round", zorder=4)
-
-        # Individual dots coloured by journal (top-10 → tab10 hue, rest → gray)
-        jitter = rng.uniform(-0.22, 0.22, len(yr_rows))
-        for j, row in enumerate(yr_rows):
-            c = row["paper_count"]
-            dot_color = jcolor.get(row.get("journal", ""), GRAY_J)
-            ax_bottom.scatter(i + jitter[j], c, color=dot_color, marker="*",
-                              s=18, alpha=0.78, zorder=3, linewidths=0)
-
-        # Annotation: author-years above human ceiling this year
-        n_above = int(np.sum(counts > HUMAN_THRESHOLD))
-        if n_above:
-            ax_bottom.text(i, y_max_dist * 0.985, str(n_above),
-                           ha="center", va="top", fontsize=8, color=WARNING,
-                           fontfamily=BODY_SEMI, zorder=5)
-
-    # Threshold reference lines
-    ax_bottom.axhline(HUMAN_THRESHOLD, color=TEAL, lw=0.9,
-                      ls=(0, (5, 4)), alpha=0.80, zorder=2)
-    ax_bottom.axhline(HYPERPROLIFIC_THRESHOLD, color=RED_HOT, lw=0.9,
-                      ls=(0, (5, 4)), alpha=0.80, zorder=2)
-    ax_bottom.text(len(years) - 0.60, HUMAN_THRESHOLD + y_max_dist * 0.012,
-                   f"{HUMAN_THRESHOLD}  ceiling",
-                   color=TEAL, fontsize=7.5, va="bottom", ha="right", fontfamily=BODY_SEMI)
-    ax_bottom.text(len(years) - 0.60, HYPERPROLIFIC_THRESHOLD + y_max_dist * 0.012,
-                   f"{HYPERPROLIFIC_THRESHOLD}  hyper",
-                   color=RED_HOT, fontsize=7.5, va="bottom", ha="right", fontfamily=BODY_SEMI)
-
-    ax_bottom.set_xticks(range(len(years)))
-    ax_bottom.set_xticklabels([str(y) for y in years], fontfamily=DISPLAY, fontsize=11, color=TEXT)
-    ax_bottom.set_ylabel("Papers/author/year", fontsize=9, color=TEXT_MUTE,
-                         labelpad=5, fontfamily=BODY_MED)
-
-    # ─ Top panel (over-human rate by journal) ─────────────────────────────
-    ax_top = fig.add_axes([
-        M / FW,
-        (FOOTER_H + BOTTOM_H + PANEL_SPACING) / FH,
-        (FW - 2 * M) / FW,
-        TOP_H / FH,
-    ])
-    ax_top.set_facecolor(BG)
-    for spine in ax_top.spines.values():
-        spine.set_color(BORDER); spine.set_linewidth(0.6)
-    ax_top.tick_params(colors=TEXT_MUTE, labelsize=10, length=3, labelbottom=False)
-    ax_top.grid(axis="y", color=BORDER, alpha=0.55, lw=0.35, zorder=0)
-
-    ax_top.set_xlim(-0.65, len(years) - 0.35)
-    ax_top.set_ylim(0, 100)  # percentage 0-100%
-
-    # Calculate over-human rate per journal per year
-    # over_human_count = #authors where paper_count > 10
-    journal_year_data: dict[tuple[str, int], tuple[int, int]] = {}  # (journal, year) -> (over_human_count, total_count)
-    for row in all_rows:
-        key = (row.get("journal", ""), row["year"])
-        is_over = 1 if row["paper_count"] > HUMAN_THRESHOLD else 0
-        if key not in journal_year_data:
-            journal_year_data[key] = (0, 0)
-        over, total = journal_year_data[key]
-        journal_year_data[key] = (over + is_over, total + 1)
-
-    # Plot lines for top-10 journals only
-    for jname in top10:
-        rates = []
-        for year in years:
-            key = (jname, year)
-            if key in journal_year_data:
-                over, total = journal_year_data[key]
-                rate = 100.0 * over / max(total, 1)
-            else:
-                rate = np.nan  # gap in data for this journal-year
-            rates.append(rate)
-
-        # Plot line with markers, skip NaNs
-        ax_top.plot(range(len(years)), rates, marker="*", markersize=5,
-                    color=jcolor[jname], lw=1.5, alpha=0.85, label=jname,
-                    markerfacecolor=jcolor[jname], markeredgewidth=0, zorder=3)
-
-    ax_top.set_xticks(range(len(years)))
-    ax_top.set_xticklabels([])  # no x-labels on top panel
-    ax_top.set_ylabel("% with >10 papers/yr", fontsize=9, color=TEXT_MUTE,
-                      labelpad=5, fontfamily=BODY_MED)
-
-    # ── Shared legend (top-10 journals) ───────────────────────────────────────
-    if top10:
-        from matplotlib.lines import Line2D
-        MAX_LBL = 50  # truncate long journal names
-        legend_handles = [
-            Line2D([0], [0], marker="*", color="w", markerfacecolor=jcolor[j],
-                   markersize=5, lw=1.5, markeredgewidth=0,
-                   label=j if len(j) <= MAX_LBL else j[:MAX_LBL - 1] + "…")
-            for j in top10
-        ]
-        leg = ax_top.legend(
-            handles=legend_handles,
-            title="Top-10 journals",
-            title_fontsize=7.5,
-            fontsize=7,
-            loc="upper left",
-            bbox_to_anchor=(0.0, 0.98),
-            framealpha=0.90,
-            edgecolor=BORDER,
-            facecolor=BG,
-            borderpad=0.6,
-            labelspacing=0.35,
-        )
-        leg.get_title().set_color(TEXT_MUTE)
-        for txt in leg.get_texts():
-            txt.set_color(TEXT)
-            txt.set_fontfamily(BODY_MED)
-
-    # ── Footer ──────────────────────────────────────────────────────────────
-    axf.plot([M, FW - M], [0.90, 0.90], color=TEXT, lw=1.2, zorder=2,
-             transform=fig.dpi_scale_trans)
-    axf.text(M, 0.68,
-             clean(f"Top: over-human rate = % of ranked authors per journal-year exceeding {HUMAN_THRESHOLD} papers/yr. "
-                   f"Bottom: full distribution median (tick) and counts above ceiling (annotated)."),
-             family=BODY_REG, fontsize=8, color=TEXT_MUTE,
-             ha="left", va="top", transform=fig.dpi_scale_trans)
-    axf.text(FW - M, 0.68, f"{time.strftime('%B %Y')}",
-             family=BODY_MED, fontsize=8.5, color=TEXT_MUTE,
-             ha="right", va="top", transform=fig.dpi_scale_trans)
-
+    shown = names[:10]
+    put(M, PAGE_H - 6.05, f"Authors with {HUMAN_THRESHOLD} or more papers a year in one journal", 15, semi=True)
+    put(M, PAGE_H - 6.30, ("The ten journals whose most frequent author publishes the most. "
+                          if len(names) > 10 else "") + "Same scale in every panel.", 10, TEXT_MUTE)
+    cols, gap = 5, 0.25
+    w = (PAGE_W - 2 * M - gap * (cols - 1)) / cols
+    top = max([1] + [stats["prolific"][j][y] for j in shown for y in years])
+    for k, j in enumerate(shown):
+        x = M + (k % cols) * (w + gap)
+        y = PAGE_H - 8.42 - (k // cols) * 2.15
+        a = axes(x, y, w, 1.05)
+        _year_bars(a, years, [stats["prolific"][j][yr] for yr in years], BAR, 7.5, top)
+        a.set_xticks([0, len(years) - 1], [str(years[0]), str(years[-1])], fontsize=8, color=TEXT_MUTE)
+        a.tick_params(length=0, pad=3)
+        label = textwrap.wrap(j.replace("IEEE Transactions on ", "").replace("Computer-Aided Design of "
+                              "Integrated Circuits and Systems", "Computer-Aided Design"), 23)
+        put(x, y + 1.55, "\n".join(label[:2]), 9, semi=True, va="top", linespacing=1.1)
+    put(M, 0.42, "IEEE Transactions titles are shortened. Counts describe signatures, not contribution or "
+        "misconduct. OpenAlex can merge people who share a name.", 8.5, TEXT_MUTE)
     fig.savefig(path, facecolor=BG)
     plt.close(fig)
     print(f"[summary] Saved {path}")
@@ -744,47 +488,44 @@ def merge_pdfs(pdfs: list[Path], journal_names: list[str], paper_counts: list[in
     render_cover(cover_pdf, journal_count=len(pdfs), start=start, end=end,
                  total_papers=total_papers, topic=topic)
 
-    # ── Collect all ranking rows from per-journal CSVs for the summary page ─
-    all_rows: list[dict] = []
-    for jname, pdf_path in zip(journal_names, pdfs):
-        for csv_f in sorted(pdf_path.parent.glob(f"*_top20_authors_{start}_{end}.csv")):
-            try:
-                with csv_f.open(newline="", encoding="utf-8") as f:
-                    for row in _csv.DictReader(f):
-                        all_rows.append({
-                            "year":        int(row["year"]),
-                            "rank":        int(row["rank"]),
-                            "paper_count": int(row["paper_count"]),
-                            "author_name": row["author_name"],
-                            "journal":     jname,
-                        })
-            except Exception as e:
-                print(f"[summary] Could not read {csv_f}: {e}")
-
     years = list(range(start, end + 1))
-    render_summary_plot(summary_pdf, all_rows, years, topic=topic,
-                        journal_order=journal_names)
+    stats = corpus_counts(pdfs, journal_names, years)
+    if stats:
+        render_summary_plot(summary_pdf, years, stats, topic=topic, journal_order=journal_names)
+    else:
+        print("[summary] Skipped: a works cache is missing, so corpus totals would be wrong.")
+    summary_pages = 1 if stats else 0
+
+    # Share of each journal's papers signed by its top authors, for the contents page.
+    shares: dict[str, float] = {}
+    for jname, pdf_path in zip(journal_names, pdfs):
+        table_path = pdf_path.parent / f"{pdf_path.parent.name}_decade_{start}_{end}.json"
+        if table_path.exists():
+            t = json.loads(table_path.read_text(encoding="utf-8"))
+            if t["papers"]:
+                shares[jname] = t["papers_with_top_authors"] / t["papers"]
 
     # Figure out TOC page count, then compute the true starting page for each journal.
     # Use a probe render to count TOC pages without assuming.
     probe = tmp_dir / "_toc_probe.pdf"
-    render_toc(probe, [(0, n, c) for n, c in zip(journal_names, paper_counts)])
+    render_toc(probe, [(0, n, c) for n, c in zip(journal_names, paper_counts)], shares)
     toc_pages = len(PdfReader(str(probe)).pages)
     probe.unlink(missing_ok=True)
 
-    # cover(1) + toc(toc_pages) + summary(1) + first journal
-    first_journal_page = 1 + toc_pages + 1 + 1
+    # cover(1) + toc(toc_pages) + summary(0 or 1) + first journal
+    first_journal_page = 1 + toc_pages + summary_pages + 1
     entries = []
     cursor = first_journal_page
     for name, count in zip(journal_names, paper_counts):
         entries.append((cursor, name, count))
         cursor += 1
-    toc_links = render_toc(toc_pdf, entries)
+    toc_links = render_toc(toc_pdf, entries, shares)
 
     writer = PdfWriter()
     writer.append(str(cover_pdf))
     writer.append(str(toc_pdf))
-    writer.append(str(summary_pdf))      # ← summary page between TOC and journals
+    if stats:
+        writer.append(str(summary_pdf))      # ← summary page between TOC and journals
     for pdf in pdfs:
         writer.append(str(pdf))
 
@@ -792,10 +533,11 @@ def merge_pdfs(pdfs: list[Path], journal_names: list[str], paper_counts: list[in
     summary_page_idx = 1 + toc_pages    # 0-indexed: cover=0, toc=1..toc_pages
     writer.add_outline_item("Cover", 0)
     writer.add_outline_item("Table of Contents", 1)
-    writer.add_outline_item("Productivity Overview", summary_page_idx)
-    journal_outline = writer.add_outline_item("Journals", summary_page_idx + 1)
+    if stats:
+        writer.add_outline_item("Productivity Overview", summary_page_idx)
+    journal_outline = writer.add_outline_item("Journals", summary_page_idx + summary_pages)
     for i, name in enumerate(journal_names):
-        writer.add_outline_item(name, summary_page_idx + 1 + i, parent=journal_outline)
+        writer.add_outline_item(name, summary_page_idx + summary_pages + i, parent=journal_outline)
 
     # Add clickable internal links on the TOC rows.
     try:
@@ -824,9 +566,9 @@ def merge_pdfs(pdfs: list[Path], journal_names: list[str], paper_counts: list[in
         tmp_dir.rmdir()
     except OSError:
         pass
-    total_pages = 1 + toc_pages + 1 + len(pdfs)
+    total_pages = 1 + toc_pages + summary_pages + len(pdfs)
     print(f"[merge] Wrote {out} ({out.stat().st_size//1024} KB, "
-          f"{total_pages} pages: cover + {toc_pages} TOC + 1 summary + {len(pdfs)} journals)")
+          f"{total_pages} pages: cover + {toc_pages} TOC + {summary_pages} summary + {len(pdfs)} journals)")
 
 
 def write_index(results: list[dict], index_path: Path):

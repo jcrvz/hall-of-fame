@@ -1,38 +1,13 @@
-$ /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/bin/python /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py --source-id S69141925 --name IEEE Transactions on Mobile Computing --start 2016 --end 2025 --out mobile_computing --hyperprolific-multiplier 2
+$ /private/tmp/claude-501/s/281657251881/scratchpad/venv/bin/python /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py --source-id S69141925 --name IEEE Transactions on Mobile Computing --start 2016 --end 2025 --out mobile_computing --hyperprolific-multiplier 2 --from-csv
 
 === STDOUT ===
 [thresholds] human ceiling=10  hyperprolific=20 (2× ceiling)
 [venues] venues_v2.json · scope: Computer Science · Core IEEE Transactions and leading ACM/publisher journals in Computer Science
 
 [select] IEEE Transactions on Mobile Computing  →  S69141925
-[fetch] Downloading works for source S69141925 (2016-2025)…
-  … 200/4414 works
-  … 400/4414 works
-  … 600/4414 works
-  … 800/4414 works
-  … 1000/4414 works
-  … 1200/4414 works
-  … 1400/4414 works
-  … 1600/4414 works
-  … 1800/4414 works
-  … 2000/4414 works
-  … 2200/4414 works
-  … 2400/4414 works
-  … 2600/4414 works
-  … 2800/4414 works
-  … 3000/4414 works
-  … 3200/4414 works
-  … 3400/4414 works
-  … 3600/4414 works
-  … 3800/4414 works
-  … 4000/4414 works
-  … 4200/4414 works
-  … 4400/4414 works
-  … 4414/4414 works
-[fetch] Wrote 4414 works to /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/mobile_computing/works_cache_v2/S69141925.jsonl
-[aggregate] 4398 papers kept, 0 skipped (masthead/>30 authors)
-[aggregate] 214 ranking rows across 10 years
-[csv] Wrote /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/mobile_computing/mobile_computing_top20_authors_2016_2025.csv
+[csv] Loading cached rows from /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/mobile_computing/mobile_computing_top20_authors_2016_2025.csv
+[table] Wrote /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/mobile_computing/mobile_computing_decade_2016_2025.json
+[csv] Loaded 215 ranking rows; total≈4398
 [render] Saved /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/mobile_computing/mobile_computing_infographic.pdf and /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/mobile_computing/mobile_computing_infographic.png
 
 

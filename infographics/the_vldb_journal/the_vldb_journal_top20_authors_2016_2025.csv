@@ -181,8 +181,8 @@ year,rank,author_name,openalex_author_id,paper_count
 2024,2,Lei Zou,https://openalex.org/A5033785339,2
 2024,2,M. TAMER ÖZSU,https://openalex.org/A5014972038,2
 2024,2,Abolfazl Asudeh,https://openalex.org/A5027319416,2
-2025,1,Lei Chen,https://openalex.org/A5100333516,4
-2025,1,Xuemin Lin,https://openalex.org/A5079659938,4
+2025,1,Lei Chen,https://openalex.org/A5100333516,6
+2025,2,Xuemin Lin,https://openalex.org/A5079659938,4
 2025,3,Paul Boniol,https://openalex.org/A5021057598,2
 2025,3,Themis Palpanas,https://openalex.org/A5053726723,2
 2025,3,John Paparrizos,https://openalex.org/A5091139670,2
@@ -198,11 +198,13 @@ year,rank,author_name,openalex_author_id,paper_count
 2025,3,Wenjie Zhang,https://openalex.org/A5100385498,2
 2025,3,Sebastian Link,https://openalex.org/A5069839542,2
 2025,3,Bin Cui,https://openalex.org/A5062357883,2
-2025,3,George Fletcher,https://openalex.org/A5019818981,2
-2025,3,Michael Stonebraker,https://openalex.org/A5074724644,2
+2025,3,George H. L. Fletcher,https://openalex.org/A5019818981,2
+2025,3,Michael R Stonebraker,https://openalex.org/A5074724644,2
 2025,3,Wei Lü,https://openalex.org/A5005529387,2
 2025,3,Zhanhao Zhao,https://openalex.org/A5066862989,2
 2025,3,Quanqing Xu,https://openalex.org/A5074979952,2
 2025,3,Chuanhui Yang,https://openalex.org/A5086810340,2
 2025,3,Xiaoyong Du,https://openalex.org/A5008721449,2
+2025,3,Lidan Shou,https://openalex.org/A5103017455,2
+2025,3,Gustavo Alonso,https://openalex.org/A5103144919,2
 2025,3,Guoren Wang,https://openalex.org/A5054991337,2

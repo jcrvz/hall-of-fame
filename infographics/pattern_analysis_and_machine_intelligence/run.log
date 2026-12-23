@@ -1,41 +1,13 @@
-$ /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/bin/python /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py --source-id S199944782 --name IEEE Transactions on Pattern Analysis and Machine Intelligence --start 2016 --end 2025 --out pattern_analysis_and_machine_intelligence --hyperprolific-multiplier 2
+$ /private/tmp/claude-501/s/281657251881/scratchpad/venv/bin/python /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py --source-id S199944782 --name IEEE Transactions on Pattern Analysis and Machine Intelligence --start 2016 --end 2025 --out pattern_analysis_and_machine_intelligence --hyperprolific-multiplier 2 --from-csv
 
 === STDOUT ===
 [thresholds] human ceiling=10  hyperprolific=20 (2× ceiling)
 [venues] venues_v2.json · scope: Computer Science · Core IEEE Transactions and leading ACM/publisher journals in Computer Science
 
 [select] IEEE Transactions on Pattern Analysis and Machine Intelligence  →  S199944782
-[fetch] Downloading works for source S199944782 (2016-2025)…
-  … 200/5093 works
-  … 400/5093 works
-  … 600/5093 works
-  … 800/5093 works
-  … 1000/5093 works
-  … 1200/5093 works
-  … 1400/5093 works
-  … 1600/5093 works
-  … 1800/5093 works
-  … 2000/5093 works
-  … 2200/5093 works
-  … 2400/5093 works
-  … 2600/5093 works
-  … 2800/5093 works
-  … 3000/5093 works
-  … 3200/5093 works
-  … 3400/5093 works
-  … 3600/5093 works
-  … 3800/5093 works
-  … 4000/5093 works
-  … 4200/5093 works
-  … 4400/5093 works
-  … 4600/5093 works
-  … 4800/5093 works
-  … 5000/5093 works
-  … 5093/5093 works
-[fetch] Wrote 5093 works to /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/pattern_analysis_and_machine_intelligence/works_cache_v2/S199944782.jsonl
-[aggregate] 4839 papers kept, 1 skipped (masthead/>30 authors)
-[aggregate] 234 ranking rows across 10 years
-[csv] Wrote /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/pattern_analysis_and_machine_intelligence/pattern_analysis_and_machine_intelligence_top20_authors_2016_2025.csv
+[csv] Loading cached rows from /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/pattern_analysis_and_machine_intelligence/pattern_analysis_and_machine_intelligence_top20_authors_2016_2025.csv
+[table] Wrote /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/pattern_analysis_and_machine_intelligence/pattern_analysis_and_machine_intelligence_decade_2016_2025.json
+[csv] Loaded 225 ranking rows; total≈4839
 [render] Saved /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/pattern_analysis_and_machine_intelligence/pattern_analysis_and_machine_intelligence_infographic.pdf and /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/pattern_analysis_and_machine_intelligence/pattern_analysis_and_machine_intelligence_infographic.png
 
 

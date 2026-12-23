@@ -18,7 +18,7 @@ year,rank,author_name,openalex_author_id,paper_count
 2016,11,Hesham ElSawy,https://openalex.org/A5084440872,4
 2016,11,Yong Liang Guan,https://openalex.org/A5100763983,4
 2016,11,Fredrik Brännström,https://openalex.org/A5040576335,4
-2016,11,M. Cenk Gursoy,https://openalex.org/A5076753154,4
+2016,11,Mustafa Cenk Gursoy,https://openalex.org/A5076753154,4
 2017,1,Zhiguo Ding,https://openalex.org/A5002904166,10
 2017,1,Zhu Han,https://openalex.org/A5063667378,10
 2017,3,H. Vincent Poor,https://openalex.org/A5042307561,9
@@ -52,7 +52,7 @@ year,rank,author_name,openalex_author_id,paper_count
 2018,6,Jinho Choi,https://openalex.org/A5022303970,7
 2018,11,Emil Björnson,https://openalex.org/A5062293532,6
 2018,11,Arumugam Nallanathan,https://openalex.org/A5002265731,6
-2018,11,Branka Vucetic,https://openalex.org/A5043371405,6
+2018,11,Branka S. Vucetic,https://openalex.org/A5043371405,6
 2018,11,Ming Xiao,https://openalex.org/A5037292846,6
 2018,11,Hui‐Ming Wang,https://openalex.org/A5100630996,6
 2018,16,Nan Zhao,https://openalex.org/A5100656619,5
@@ -60,7 +60,7 @@ year,rank,author_name,openalex_author_id,paper_count
 2018,16,Yuanwei Liu,https://openalex.org/A5076863392,5
 2018,16,Robert Schober,https://openalex.org/A5033990377,5
 2018,16,Chenyang Yang,https://openalex.org/A5082950698,5
-2018,16,Dusit Niyato,https://openalex.org/A5091266202,5
+2018,16,Dusit Tao Niyato,https://openalex.org/A5091266202,5
 2018,16,Martin Haenggi,https://openalex.org/A5003896287,5
 2018,16,Theodoros A. Tsiftsis,https://openalex.org/A5020442416,5
 2018,16,Ying Cui,https://openalex.org/A5071987706,5
@@ -76,7 +76,7 @@ year,rank,author_name,openalex_author_id,paper_count
 2019,5,Mohamed‐Slim Alouini,https://openalex.org/A5083193286,11
 2019,6,George K. Karagiannidis,https://openalex.org/A5061744244,9
 2019,7,Derrick Wing Kwan Ng,https://openalex.org/A5006080984,8
-2019,7,Mérouane Debbah,https://openalex.org/A5056145687,8
+2019,7,Merouane Abdelkader Debbah,https://openalex.org/A5056145687,8
 2019,7,Arumugam Nallanathan,https://openalex.org/A5002265731,8
 2019,7,Julian Cheng,https://openalex.org/A5045995606,8
 2019,11,Zhu Han,https://openalex.org/A5063667378,7
@@ -106,7 +106,7 @@ year,rank,author_name,openalex_author_id,paper_count
 2020,13,Trung Q. Duong,https://openalex.org/A5049089848,8
 2020,16,Emil Björnson,https://openalex.org/A5062293532,7
 2020,16,Erik G. Larsson,https://openalex.org/A5043552696,7
-2020,16,F. Richard Yu,https://openalex.org/A5100420016,7
+2020,16,Fei Richard Yu,https://openalex.org/A5100420016,7
 2020,19,Shi Jin,https://openalex.org/A5013079905,6
 2020,19,Pei Xiao,https://openalex.org/A5002566516,6
 2020,19,Ming Xiao,https://openalex.org/A5037292846,6
@@ -117,7 +117,7 @@ year,rank,author_name,openalex_author_id,paper_count
 2021,3,Jinhong Yuan,https://openalex.org/A5091837980,10
 2021,3,Julian Cheng,https://openalex.org/A5045995606,10
 2021,7,Naofal Al‐Dhahir,https://openalex.org/A5081018704,9
-2021,8,Dusit Niyato,https://openalex.org/A5091266202,8
+2021,8,Dusit Tao Niyato,https://openalex.org/A5091266202,8
 2021,8,Shi Jin,https://openalex.org/A5013079905,8
 2021,10,Nan Zhao,https://openalex.org/A5100656619,7
 2021,10,Marco Di Renzo,https://openalex.org/A5081612175,7
@@ -143,7 +143,7 @@ year,rank,author_name,openalex_author_id,paper_count
 2022,2,Lajos Hanzo,https://openalex.org/A5091122305,11
 2022,3,H. Vincent Poor,https://openalex.org/A5042307561,10
 2022,4,Arumugam Nallanathan,https://openalex.org/A5002265731,9
-2022,4,Dusit Niyato,https://openalex.org/A5091266202,9
+2022,4,Dusit Tao Niyato,https://openalex.org/A5091266202,9
 2022,4,Yongming Huang,https://openalex.org/A5056225611,9
 2022,7,Robert Schober,https://openalex.org/A5033990377,8
 2022,7,Shi Jin,https://openalex.org/A5013079905,8
@@ -158,7 +158,7 @@ year,rank,author_name,openalex_author_id,paper_count
 2022,15,Xiaoming Chen,https://openalex.org/A5100420351,5
 2022,15,Yonghui Li,https://openalex.org/A5100448724,5
 2022,15,Chau Yuen,https://openalex.org/A5060020877,5
-2022,15,F. Richard Yu,https://openalex.org/A5100420016,5
+2022,15,Fei Richard Yu,https://openalex.org/A5100420016,5
 2022,15,Feifei Gao,https://openalex.org/A5050402661,5
 2022,15,George K. Karagiannidis,https://openalex.org/A5061744244,5
 2022,15,Yuanwei Liu,https://openalex.org/A5076863392,5
@@ -171,7 +171,7 @@ year,rank,author_name,openalex_author_id,paper_count
 2023,4,Derrick Wing Kwan Ng,https://openalex.org/A5006080984,12
 2023,4,Xianbin Wang,https://openalex.org/A5100733413,12
 2023,4,Yongming Huang,https://openalex.org/A5056225611,12
-2023,7,Dusit Niyato,https://openalex.org/A5091266202,11
+2023,7,Dusit Tao Niyato,https://openalex.org/A5091266202,11
 2023,7,H. Vincent Poor,https://openalex.org/A5042307561,11
 2023,9,Arumugam Nallanathan,https://openalex.org/A5002265731,10
 2023,9,Qingqing Wu,https://openalex.org/A5048817096,10
@@ -187,7 +187,7 @@ year,rank,author_name,openalex_author_id,paper_count
 2023,17,Zhiguo Ding,https://openalex.org/A5002904166,7
 2024,1,Shi Jin,https://openalex.org/A5013079905,19
 2024,2,Yuanwei Liu,https://openalex.org/A5076863392,14
-2024,2,Dusit Niyato,https://openalex.org/A5091266202,14
+2024,2,Dusit Tao Niyato,https://openalex.org/A5091266202,14
 2024,4,Lajos Hanzo,https://openalex.org/A5091122305,13
 2024,5,Xiaohu You,https://openalex.org/A5072916702,12
 2024,5,Qingqing Wu,https://openalex.org/A5048817096,12
@@ -211,30 +211,33 @@ year,rank,author_name,openalex_author_id,paper_count
 2024,16,Aditya K. Jagannatham,https://openalex.org/A5021662164,7
 2024,16,H. Vincent Poor,https://openalex.org/A5042307561,7
 2024,16,Julian Cheng,https://openalex.org/A5045995606,7
-2025,1,Dusit Niyato,https://openalex.org/A5091266202,25
-2025,2,Shi Jin,https://openalex.org/A5013079905,21
-2025,3,Yuanwei Liu,https://openalex.org/A5076863392,20
+2025,1,Dusit Tao Niyato,https://openalex.org/A5091266202,28
+2025,2,Yuanwei Liu,https://openalex.org/A5076863392,23
+2025,3,Shi Jin,https://openalex.org/A5013079905,22
 2025,4,Qingqing Wu,https://openalex.org/A5048817096,19
 2025,5,Chau Yuen,https://openalex.org/A5060020877,18
-2025,6,Arumugam Nallanathan,https://openalex.org/A5002265731,15
-2025,7,Zhu Han,https://openalex.org/A5063667378,14
-2025,7,Tony Q. S. Quek,https://openalex.org/A5030858163,14
-2025,9,Kai‐Kit Wong,https://openalex.org/A5011048761,11
+2025,6,Arumugam Nallanathan,https://openalex.org/A5002265731,16
+2025,7,Zhu Han,https://openalex.org/A5063667378,15
+2025,8,Tony Q. S. Quek,https://openalex.org/A5030858163,14
+2025,9,Kai‐Kit Wong,https://openalex.org/A5011048761,12
 2025,10,Derrick Wing Kwan Ng,https://openalex.org/A5006080984,10
 2025,10,Lajos Hanzo,https://openalex.org/A5091122305,10
 2025,10,Xianbin Wang,https://openalex.org/A5100733413,10
 2025,10,Nan Zhao,https://openalex.org/A5100656619,10
 2025,14,Wen Chen,https://openalex.org/A5100344189,9
 2025,14,Octavia A. Dobre,https://openalex.org/A5077149719,9
+2025,14,Xiaohu You,https://openalex.org/A5072916702,9
 2025,14,Jiangzhou Wang,https://openalex.org/A5029002143,9
-2025,17,H. Vincent Poor,https://openalex.org/A5042307561,8
-2025,17,Cunhua Pan,https://openalex.org/A5075696071,8
-2025,17,Xingwang Li,https://openalex.org/A5076986736,8
-2025,17,Bo Ai,https://openalex.org/A5100620739,8
-2025,17,Naofal Al‐Dhahir,https://openalex.org/A5081018704,8
-2025,17,Hyundong Shin,https://openalex.org/A5007557286,8
-2025,17,Xiqi Gao,https://openalex.org/A5050692023,8
-2025,17,Michail Matthaiou,https://openalex.org/A5035876091,8
-2025,17,Symeon Chatzinotas,https://openalex.org/A5016154330,8
-2025,17,Ming Xiao,https://openalex.org/A5037292846,8
-2025,17,Xiaohu You,https://openalex.org/A5072916702,8
+2025,18,Zhiguo Ding,https://openalex.org/A5002904166,8
+2025,18,H. Vincent Poor,https://openalex.org/A5042307561,8
+2025,18,Xidong Mu,https://openalex.org/A5056349361,8
+2025,18,Cunhua Pan,https://openalex.org/A5075696071,8
+2025,18,Xingwang Li,https://openalex.org/A5076986736,8
+2025,18,Bo Ai,https://openalex.org/A5100620739,8
+2025,18,Naofal Al‐Dhahir,https://openalex.org/A5081018704,8
+2025,18,Hyundong Shin,https://openalex.org/A5007557286,8
+2025,18,Xiqi Gao,https://openalex.org/A5050692023,8
+2025,18,Michail Matthaiou,https://openalex.org/A5035876091,8
+2025,18,Symeon Chatzinotas,https://openalex.org/A5016154330,8
+2025,18,Ming Xiao,https://openalex.org/A5037292846,8
+2025,18,Yongming Huang,https://openalex.org/A5056225611,8

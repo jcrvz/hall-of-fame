@@ -1,7 +1,7 @@
 """Top-20 Authors Infographic — end-to-end pipeline.
 
-Pick a journal, fetch its papers from OpenAlex, aggregate the top-20 authors
-per year, and render a publication-quality infographic (PDF + PNG).
+Pick a journal, fetch its papers from OpenAlex, write the top-20 authors per
+year to CSV, and render one page (PDF + PNG) with the top 20 of the whole window.
 
 USAGE
 -----
@@ -29,7 +29,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
-import math
+import os
 import re
 import sys
 import textwrap
@@ -40,10 +40,9 @@ from pathlib import Path
 
 import requests
 from matplotlib import font_manager as fm
-import matplotlib.colors as mcolors
-import matplotlib.patches as mpatches
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
+from matplotlib.textpath import TextPath
 
 # ── matplotlib 3.10 PDF-backend bug workaround ─────────────────────────────
 # CharacterTracker.track() calls ord(_c) where _c is a key from
@@ -84,7 +83,8 @@ VENUES_JSON = _find_asset("venues_v2.json")
 BAD_WORKS_FILE = _find_asset("bad_works.txt")
 FONT_DIR = _find_asset("fonts")
 CACHE_DIR = OUTPUT_DIR / "works_cache_v2"
-OPENALEX_MAILTO = "mrcrois@gmail.com"
+# Optional contact address sent with OpenAlex requests: export OPENALEX_MAILTO=you@example.org
+OPENALEX_MAILTO = os.environ.get("OPENALEX_MAILTO", "")
 
 CACHE_DIR.mkdir(exist_ok=True)
 
@@ -228,9 +228,11 @@ def fetch_works(source_id: str, start_year: int, end_year: int, refresh: bool = 
         "filter": flt,
         "per-page": per_page,
         "cursor": "*",
-        "mailto": OPENALEX_MAILTO,
         "select": "id,publication_year,type,authorships",
     }
+
+    if OPENALEX_MAILTO:
+        params["mailto"] = OPENALEX_MAILTO
 
     got = 0
     tmp_shard = shard.with_suffix(shard.suffix + ".tmp")
@@ -323,70 +325,130 @@ def aggregate(shard: Path, years: list[int]) -> tuple[list[dict], int, int]:
 
 
 # ----------------------------------------------------------------------------
+# STEP 3b — DECADE TABLE (what the infographic shows)
+# ----------------------------------------------------------------------------
+TOP_N = 20
+
+
+def build_decade_table(shard: Path, years: list[int]) -> dict:
+    """Top authors over the whole window, with yearly counts and byline positions.
+
+    Uses the same exclusions as aggregate(). Authors are ordered by total papers,
+    ties by name, and cut strictly at TOP_N. An author is counted once per paper.
+    """
+    bad = set()
+    if BAD_WORKS_FILE.exists():
+        bad = {line.strip() for line in BAD_WORKS_FILE.read_text().splitlines() if line.strip()}
+
+    by_year = defaultdict(Counter)
+    position = defaultdict(Counter)
+    affiliation = defaultdict(Counter)
+    name = {}
+    papers = []          # one set of author ids per kept paper
+    papers_per_year = Counter()
+    seen = set()
+    with shard.open(encoding="utf-8") as fh:
+        for line in fh:
+            w = json.loads(line)
+            wid, yr = w.get("id"), w.get("publication_year")
+            auths = w.get("authorships") or []
+            if yr not in years or wid in seen:
+                continue
+            seen.add(wid)
+            if wid in bad or not auths or len(auths) > 30:
+                continue
+            ids = set()
+            for a in auths:
+                au = a.get("author") or {}
+                aid = au.get("id")
+                if not aid or aid in ids:
+                    continue
+                ids.add(aid)
+                name[aid] = au.get("display_name") or "Unknown"
+                by_year[aid][yr] += 1
+                position[aid][a.get("author_position") or "middle"] += 1
+                inst = a.get("institutions") or []
+                if inst and inst[0].get("display_name"):
+                    affiliation[aid][inst[0]["display_name"]] += 1
+            papers.append(ids)
+            papers_per_year[yr] += 1
+
+    totals = {aid: sum(c.values()) for aid, c in by_year.items()}
+    top = sorted(totals, key=lambda a: (-totals[a], name[a]))[:TOP_N]
+    top_set = set(top)
+    return {
+        "years": list(years),
+        "papers": len(papers),
+        "authors_total": len(totals),
+        "papers_with_top_authors": sum(1 for ids in papers if ids & top_set),
+        "papers_per_year": {str(y): papers_per_year[y] for y in years},
+        "authors": [{
+            "name": name[a],
+            "openalex_author_id": a,
+            "affiliation": affiliation[a].most_common(1)[0][0] if affiliation[a] else "",
+            "by_year": {str(y): by_year[a][y] for y in years},
+            "total": totals[a],
+            "first": position[a]["first"],
+            "middle": position[a]["middle"],
+            "last": position[a]["last"],
+        } for a in top],
+    }
+
+
+# ----------------------------------------------------------------------------
 # STEP 4 — INFOGRAPHIC
 # ----------------------------------------------------------------------------
-DISPLAY   = "DM Sans"
-BODY_REG  = "Inter"
-BODY_MED  = "Inter Medium"
-BODY_SEMI = "Inter SemiBold"
-SERIF     = "Source Serif 4"
+# Design tokens (mirrored in run_all_journals.py — change both together).
+SERIF      = "Source Serif 4"
+SERIF_SEMI = "Source Serif 4 SemiBold"
+BG         = "#FFFFFF"
+TEXT       = "#1A1A1A"
+TEXT_MUTE  = "#6B6B6B"
+RULE       = "#D9D9D9"
+BAR        = "#9A9A9A"
+BAR_LIGHT  = "#E4E4E4"
+RED        = "#B3261E"
+PAGE_W, PAGE_H, MARGIN = 10.0, 11.4, 0.5
 
-BG         = "#F7F6F2"
-SURFACE    = "#F9F8F5"
-BORDER     = "#D4D1CA"
-TEXT       = "#28251D"
-TEXT_MUTE  = "#7A7974"
-TEXT_FAINT = "#BAB9B4"
-TEAL       = "#01696F"
-TEAL_SOFT  = "#D0E8EB"
-WARNING    = "#964219"   # mid-scale: above human plausible
-RED_HOT    = "#A13544"   # high-end: at/above Ioannidis threshold
-
-# Heat-scale thresholds for author productivity
-# - 10 papers/year: reasonable ceiling for human-plausible active authorship
-# - N × 10 papers/year: "hyperprolific" marker; N set via --hyperprolific-multiplier
-#   (default 2 = 20/year).  For reference, Ioannidis et al. 2018 (PLOS Biology)
-#   used 72/year for biomedical literature (7.2× the ceiling used here).
+# A year with this many papers or more in one journal is drawn in red. It is a
+# reading aid, not a claim about what a person can or cannot do.
 HUMAN_THRESHOLD = 10
+# Used by run_all_journals.py for the summary page (--hyperprolific-multiplier).
+# For reference, Ioannidis et al. 2018 (Nature) used more than 72 papers/year.
 HYPERPROLIFIC_THRESHOLD = 2 * HUMAN_THRESHOLD  # overridden at runtime by main()
-
-
-def heat_color(count: int) -> str:
-    """Return a hex color on a teal → warning → red gradient.
-
-    - count ≤ 10 (humanly plausible):        steady teal
-    - 10 < count ≤ 41 (mid-band):             teal → warning orange
-    - 41 < count ≤ 72 (hyperprolific region): warning → red
-    - count > 72:                              clamped to red
-    """
-    if count <= HUMAN_THRESHOLD:
-        return TEAL
-    span = HYPERPROLIFIC_THRESHOLD - HUMAN_THRESHOLD  # 62
-    t = min(1.0, (count - HUMAN_THRESHOLD) / span)
-    if t < 0.5:
-        k = t / 0.5
-        a = mcolors.to_rgb(TEAL)
-        b = mcolors.to_rgb(WARNING)
-    else:
-        k = (t - 0.5) / 0.5
-        a = mcolors.to_rgb(WARNING)
-        b = mcolors.to_rgb(RED_HOT)
-    rgb = tuple(a[i] + (b[i] - a[i]) * k for i in range(3))
-    return mcolors.to_hex(rgb)
 
 
 def register_fonts():
     if not FONT_DIR.exists():
         print(f"[!] Fonts dir {FONT_DIR} not found. Falling back to matplotlib defaults.")
         return
-    for p in [
-        "dm-sans-400.ttf", "dm-sans-500.ttf", "dm-sans-700.ttf",
-        "inter-400.ttf", "inter-500.ttf", "inter-600.ttf",
-        "source-serif-4-400.ttf", "source-serif-4-400-italic.ttf", "source-serif-4-600.ttf",
-    ]:
+    for p in ["source-serif-4-400.ttf", "source-serif-4-400-italic.ttf", "source-serif-4-600.ttf"]:
         fp = FONT_DIR / p
         if fp.exists():
             fm.fontManager.addfont(str(fp))
+
+
+def text_width(s: str, size: float, family: str = SERIF) -> float:
+    """Rendered width in inches."""
+    if not s:
+        return 0.0
+    prop = fm.FontProperties(family=family, weight=600 if family == SERIF_SEMI else 400)
+    return TextPath((0, 0), s, size=size, prop=prop).get_extents().width / 72
+
+
+def fit_size(s: str, size: float, width: float, family: str = SERIF, smallest: float = 7) -> float:
+    """Largest font size up to `size` at which `s` fits in `width` inches."""
+    w = text_width(s, size, family)
+    return size if w <= width else max(smallest, size * width / w)
+
+
+def fit_text(s: str, size: float, width: float, family: str = SERIF) -> str:
+    """Shorten `s` with an ellipsis until it fits in `width` inches."""
+    if text_width(s, size, family) <= width:
+        return s
+    while s and text_width(s + "…", size, family) > width:
+        s = s[:-1]
+    return s.rstrip(" ,-") + "…"
 
 
 def clean(s: str) -> str:
@@ -440,326 +502,108 @@ def render_safe(s: str) -> str:
     return "".join(result)
 
 
-def short_name(name: str, max_len: int = 16) -> str:
-    name = name.strip()
-    if len(name) <= max_len:
-        return name
-    parts = name.split()
-    if len(parts) >= 2:
-        s = f"{parts[0][0]}. {parts[-1]}"
-        if len(s) <= max_len:
-            return s
-        return f"{parts[0][0]}. {parts[-1][:max_len-4]}."
-    return name[:max_len-1] + "."
+_GLYPHS: set[int] | None = None
 
 
-def make_title(journal: str) -> tuple[str, str]:
-    """Headline + hero title (journal name, smartly wrapped).
-
-    The hero now shows the full journal name so each page in the bound
-    volume is self-identifying and includes all journal prefixes (IEEE, ACM, etc.).
-    The cover page of the merged PDF keeps the "Most Productive Voices" title.
-    """
-    # Preserve the full journal name including prefix to distinguish between
-    # IEEE, ACM, and publisher-agnostic journals in the multi-publisher volumes.
-    hero = textwrap.fill(journal, width=30)
-    kicker = f"Top Contributors in {journal.upper()}"
-    return kicker, hero
+def printable(s: str) -> str:
+    """Keep accents the bundled font can draw; transliterate only what it cannot."""
+    global _GLYPHS
+    if _GLYPHS is None:
+        fp = FONT_DIR / "source-serif-4-400.ttf"
+        _GLYPHS = set(fm.get_font(str(fp)).get_charmap()) if fp.exists() else set()
+    s = unicodedata.normalize("NFC", clean(s))
+    out = "".join(c if ord(c) in _GLYPHS else render_safe(c) for c in s)
+    return "".join(c for c in out if not _GLYPHS or ord(c) in _GLYPHS).strip()
 
 
-def render_infographic(rows: list[dict], journal: str, years: list[int],
-                       n_papers: int, out_pdf: Path, out_png: Path):
+def render_infographic(table: dict, journal: str, out_pdf: Path, out_png: Path):
+    """One row per author: yearly counts, total, and byline position."""
     register_fonts()
-    plt.rcParams.update({
-        "font.family": BODY_REG, "pdf.fonttype": 42, "ps.fonttype": 42,
-        "axes.unicode_minus": False,
-    })
-
-    # Unique row slots per year (1..20), ties share rank label
-    by_year = {}
-    for y in years:
-        yr = sorted([r for r in rows if r["year"] == y and r["rank"] <= 20],
-                    key=lambda r: (r["rank"], -r["paper_count"], r["author_name"]))
-        seen = set()
-        deduped = []
-        for r in yr:
-            if r["author_name"] in seen:
-                continue
-            seen.add(r["author_name"])
-            deduped.append(r)
-            if len(deduped) == 20:
-                break
-        by_year[y] = deduped
-
-    n_unique_top = len({r["author_name"] for r in rows if r["rank"] <= 20})
-    max_count = max((r["paper_count"] for r in rows if r["rank"] <= 20), default=1)
-
-    # Canvas
-    FW, FH = 12.5, 17.2
-    fig = plt.figure(figsize=(FW, FH), dpi=200, facecolor=BG)
+    plt.rcParams.update({"font.family": SERIF, "pdf.fonttype": 42, "ps.fonttype": 42,
+                         "axes.unicode_minus": False})
+    years, authors = table["years"], table["authors"]
+    M = MARGIN
+    fig = plt.figure(figsize=(PAGE_W, PAGE_H), facecolor=BG)
     ax = fig.add_axes([0, 0, 1, 1])
-    ax.set_xlim(0, FW)
-    ax.set_ylim(0, FH)
-    ax.set_facecolor(BG)
+    ax.set_xlim(0, PAGE_W)
+    ax.set_ylim(0, PAGE_H)
     ax.axis("off")
-    M = 0.85
 
-    # Top rule
-    ax.plot([M, FW - M], [FH - 0.55, FH - 0.55], color=TEXT, lw=1.2, zorder=2)
+    def put(x, y, s, size=10, color=TEXT, ha="left", semi=False):
+        ax.text(x, y, s, fontsize=size, color=color, ha=ha, va="baseline",
+                family=SERIF_SEMI if semi else SERIF, fontweight=600 if semi else 400)
 
-    kicker, hero = make_title(journal)
-    # Kicker — wrap if journal name is too long
-    kicker_wrapped = textwrap.fill(kicker, width=70)
-    ax.text(M, FH - 0.85, kicker_wrapped,
-            family=BODY_SEMI, fontsize=9, color=TEAL,
-            ha="left", va="top", transform=fig.dpi_scale_trans)
+    def block(x, y, w, h, color):
+        ax.add_patch(Rectangle((x, y), w, h, facecolor=color, edgecolor="none"))
 
-    ax.text(M, FH - 1.40, hero,
-            family=DISPLAY, fontweight="bold", fontsize=48, color=TEXT,
-            ha="left", va="top", linespacing=0.95, transform=fig.dpi_scale_trans)
+    # Headline: the finding. Subtitle: which journal, and out of how many.
+    share = table["papers_with_top_authors"] / max(table["papers"], 1)
+    count = "Twenty" if len(authors) == 20 else str(len(authors))
+    put(M, PAGE_H - 0.75, f"{count} authors appear on {share:.0%} of the papers", 23, semi=True)
+    where = f"{journal}, {years[0]}–{years[-1]}."
+    size_of = f"{table['papers']:,} papers, {table['authors_total']:,} authors."
+    if text_width(f"{where} {size_of}", 12) <= PAGE_W - 2 * M:
+        put(M, PAGE_H - 1.10, f"{where} {size_of}", 12, TEXT_MUTE)
+    else:
+        put(M, PAGE_H - 1.06, where, fit_size(where, 12, PAGE_W - 2 * M), TEXT_MUTE)
+        put(M, PAGE_H - 1.27, size_of, 12, TEXT_MUTE)
 
-    deck = (f"The top twenty contributors each year from {years[0]} to {years[-1]}, "
-            f"ranked by number of articles published in {journal}.")
-    ax.text(M, FH - 3.50, textwrap.fill(clean(deck), width=120),
-            family=SERIF, style="italic", fontsize=14, color=TEXT,
-            ha="left", va="top", linespacing=1.35, transform=fig.dpi_scale_trans)
+    # Columns
+    grid_x = 3.4
+    col_w = 4.2 / len(years)
+    total_x = grid_x + 4.2 + 0.30
+    pos_x = total_x + 0.35
+    pos_w = PAGE_W - M - pos_x
+    head_y = PAGE_H - 1.75
+    for k, y in enumerate(years):
+        edge = k in (0, len(years) - 1)
+        put(grid_x + col_w * (k + 0.5), head_y, str(y) if edge else f"’{y % 100:02d}",
+            9.5, TEXT_MUTE, "center")
+    put(total_x, head_y, "Total", 9.5, TEXT_MUTE, "center")
+    put(pos_x, head_y, "First", 9.5, TEXT)
+    put(PAGE_W - M, head_y, "Last", 9.5, TEXT_MUTE, "right")
+    ax.plot([M, PAGE_W - M], [head_y - 0.12] * 2, color=TEXT, lw=0.8)
 
-    # KPI strip (no editor card)
-    kpi_y = FH - 4.15
-    kpi_gap = 2.85
-    kpis = [
-        (f"{n_papers:,}", f"articles indexed · {years[0]}–{years[-1]}"),
-        (f"{n_unique_top}", "distinct authors in the top-20 lists"),
-        (f"{len(years)}", "years covered"),
-    ]
-    for i, (val, lbl) in enumerate(kpis):
-        x = M + i * kpi_gap
-        ax.text(x, kpi_y, val, family=DISPLAY, fontweight="bold", fontsize=32,
-                color=TEAL, ha="left", va="top", transform=fig.dpi_scale_trans)
-        ax.text(x, kpi_y - 0.58, clean(lbl), family=BODY_MED, fontsize=9.5,
-                color=TEXT_MUTE, ha="left", va="top", transform=fig.dpi_scale_trans)
+    # Rows. Bars share one scale per journal, never tighter than the red threshold,
+    # so a quiet journal does not look like a busy one.
+    row_h = 0.415
+    top_count = max([HUMAN_THRESHOLD] + [c for a in authors for c in a["by_year"].values()])
+    name_w = grid_x - M - 0.12
+    y0 = head_y - 0.20
+    for a in authors:
+        y0 -= row_h
+        name = printable(a["name"])
+        put(M, y0 + 0.17, name, fit_size(name, 11.5, name_w, SERIF_SEMI), semi=True)
+        put(M, y0 + 0.035, fit_text(printable(a["affiliation"]), 8, name_w), 8, TEXT_MUTE)
+        for k, y in enumerate(years):
+            c = a["by_year"][str(y)]
+            if not c:
+                continue
+            x, h, hot = grid_x + col_w * k, 0.22 * c / top_count, c >= HUMAN_THRESHOLD
+            block(x + 0.09, y0 + 0.03, col_w - 0.18, h, RED if hot else BAR)
+            put(x + col_w / 2, y0 + 0.05 + h, str(c), 8.5, RED if hot else TEXT, "center", semi=hot)
+        put(total_x, y0 + 0.08, str(a["total"]), 11.5, TEXT, "center", semi=True)
+        x = pos_x
+        for key, color in (("first", TEXT), ("middle", BAR_LIGHT), ("last", BAR)):
+            w = pos_w * a[key] / a["total"]
+            if w:
+                block(x, y0 + 0.09, max(w - 0.015, 0.01), 0.10, color)
+            x += w
+        ax.plot([M, PAGE_W - M], [y0, y0], color=RULE, lw=0.5)
 
-    ax.plot([M, FW - M], [FH - 4.95, FH - 4.95], color=BORDER, lw=0.7, zorder=2)
-
-    # Grid
-    GRID_TOP = FH - 5.30
-    GRID_BOTTOM = 1.55
-    GRID_LEFT = M + 0.25
-    GRID_RIGHT = FW - M - 0.25
-    n_years = len(years)
-    col_w = (GRID_RIGHT - GRID_LEFT) / n_years
-    HEADER_BAND = 0.55
-    row_h = (GRID_TOP - GRID_BOTTOM - HEADER_BAND) / 20
-
-    for i, year in enumerate(years):
-        cx = GRID_LEFT + (i + 0.5) * col_w
-        ax.text(cx, GRID_TOP - 0.03, str(year),
-                family=DISPLAY, fontweight="bold", fontsize=16, color=TEXT,
-                ha="center", va="top", transform=fig.dpi_scale_trans)
-        slots = by_year[year]
-        if slots:
-            leader = slots[0]
-            ax.text(cx, GRID_TOP - 0.32,
-                    f"leader · {leader['paper_count']} papers",
-                    family=BODY_MED, fontsize=7.2, color=TEXT_MUTE,
-                    ha="center", va="top", transform=fig.dpi_scale_trans)
-
-    for i in range(1, n_years):
-        x = GRID_LEFT + i * col_w
-        ax.plot([x, x], [GRID_BOTTOM, GRID_TOP - HEADER_BAND + 0.05],
-                color=BORDER, lw=0.4, alpha=0.6, zorder=1)
-
-    for r in range(1, 21):
-        y = GRID_TOP - HEADER_BAND - (r - 0.5) * row_h
-        ax.plot([GRID_LEFT, GRID_RIGHT], [y, y],
-                color=BORDER, lw=0.2, alpha=0.45, zorder=1)
-
-    for r in [1, 5, 10, 15, 20]:
-        y = GRID_TOP - HEADER_BAND - (r - 0.5) * row_h
-        ax.text(GRID_LEFT - 0.18, y, f"#{r:02d}",
-                family=BODY_SEMI, fontsize=7.5, color=TEXT_FAINT,
-                ha="right", va="center", transform=fig.dpi_scale_trans)
-
-    DISC_R = 0.13
-
-    def bubble_r(c):
-        rmin, rmax = 0.048, 0.175
-        return rmin + (rmax - rmin) * math.sqrt(c / max_count)
-
-    for i, year in enumerate(years):
-        disc_x = GRID_LEFT + i * col_w + DISC_R + 0.08
-        slots = by_year[year]
-        name_start = disc_x + DISC_R + 0.06
-        col_right_edge = GRID_LEFT + (i + 1) * col_w - 0.05
-        name_space_in = col_right_edge - name_start
-
-        for slot_idx, r in enumerate(slots):
-            rank = slot_idx + 1
-            display_rank = r["rank"]
-            y = GRID_TOP - HEADER_BAND - (rank - 0.5) * row_h
-
-            if r["paper_count"] >= 5:
-                ax.add_patch(Rectangle(
-                    (GRID_LEFT + i * col_w + 0.03, y - row_h/2 + 0.008),
-                    col_w - 0.06, row_h - 0.016,
-                    facecolor=TEAL_SOFT, edgecolor="none", alpha=0.55, zorder=1,
-                    transform=fig.dpi_scale_trans,
-                ))
-
-            inner_r = 0.040 + (DISC_R - 0.045) * math.sqrt(r["paper_count"] / max_count)
-            c_fill = heat_color(r["paper_count"])
-            # Halo: keep a soft neutral when count is "humanly plausible"; past 10,
-            # tint the halo with a desaturated echo of the fill for a subtle alert.
-            if r["paper_count"] > HUMAN_THRESHOLD:
-                halo = mcolors.to_hex([
-                    0.82 * 1 + 0.18 * mcolors.to_rgb(c_fill)[i] for i in range(3)
-                ])
-            else:
-                halo = TEAL_SOFT
-            ax.add_patch(mpatches.Circle(
-                (disc_x, y), DISC_R,
-                facecolor=halo, edgecolor="none", alpha=0.55, zorder=2,
-                transform=fig.dpi_scale_trans,
-            ))
-            if display_rank == 1:
-                ax.add_patch(mpatches.Circle(
-                    (disc_x, y), DISC_R,
-                    facecolor="none", edgecolor=TEXT, linewidth=1.4, zorder=2.5,
-                    transform=fig.dpi_scale_trans,
-                ))
-            ax.add_patch(mpatches.Circle(
-                (disc_x, y), inner_r,
-                facecolor=c_fill, edgecolor="none", alpha=0.97, zorder=3,
-                transform=fig.dpi_scale_trans,
-            ))
-            if inner_r >= 0.085:
-                ax.text(disc_x, y, str(r["paper_count"]),
-                        family=BODY_SEMI,
-                        fontsize=min(11, 6.5 + 22*(inner_r-0.05)), color="white",
-                        ha="center", va="center", zorder=4,
-                        transform=fig.dpi_scale_trans)
-            else:
-                ax.text(disc_x, y, str(r["paper_count"]),
-                        family=BODY_SEMI, fontsize=7.2, color=c_fill,
-                        ha="center", va="center", zorder=4,
-                        transform=fig.dpi_scale_trans)
-
-            char_budget = max(10, int(name_space_in / 0.065))
-            name = render_safe(short_name(r["author_name"], max_len=char_budget))
-            if display_rank == 1:
-                fam, fw, size = DISPLAY, "bold", 7.8
-            elif display_rank <= 3:
-                fam, fw, size = BODY_SEMI, "normal", 7.4
-            else:
-                fam, fw, size = BODY_MED, "normal", 7.0
-            ax.text(name_start, y, name,
-                    family=fam, fontweight=fw, fontsize=size, color=TEXT,
-                    ha="left", va="center", zorder=4,
-                    transform=fig.dpi_scale_trans)
-
-    # Legend — explains the heat color scale. Keep it compact: demo dots,
-    # count labels only (no extra threshold callouts — those are covered in
-    # the descriptive text on the right), so we don't collide with the footer.
-    leg_y = GRID_BOTTOM - 0.25
-    ax.text(M, leg_y + 0.15, "HOW TO READ:",
-            family=BODY_SEMI, fontsize=8, color=TEAL,
-            ha="left", va="bottom", transform=fig.dpi_scale_trans)
-
-    # Demo dots — radii and halos use the EXACT same formula as the grid cells
-    # so the legend is a truthful miniature of what the reader sees in the data.
-    demo_counts = [2, 5, HUMAN_THRESHOLD, (HYPERPROLIFIC_THRESHOLD + HUMAN_THRESHOLD)//2, HYPERPROLIFIC_THRESHOLD]
-    demo_labels = [
-        "2", "5",
-        f"{HUMAN_THRESHOLD} · human ceiling", str((HYPERPROLIFIC_THRESHOLD + HUMAN_THRESHOLD)//2),
-        f"{HYPERPROLIFIC_THRESHOLD} · hyperprolific"]
-    demo_x = M + 1.55
-    demo_y = leg_y + 0.10
-    demo_max = max(demo_counts)   # scale relative to the largest demo value
-    for j, (c, lbl) in enumerate(zip(demo_counts, demo_labels)):
-        x = demo_x + j * 0.95
-        c_fill = heat_color(c)
-        # Same inner-radius formula as the grid (DISC_R is the outer halo radius)
-        d_inner_r = 0.040 + (DISC_R - 0.045) * math.sqrt(c / demo_max)
-        # Halo — tinted when above human threshold, matching grid logic exactly
-        if c > HUMAN_THRESHOLD:
-            halo = mcolors.to_hex([
-                0.82 + 0.18 * mcolors.to_rgb(c_fill)[k] for k in range(3)
-            ])
-        else:
-            halo = TEAL_SOFT
-        ax.add_patch(mpatches.Circle((x, demo_y), DISC_R,
-                                     facecolor=halo, edgecolor="none",
-                                     alpha=0.55, zorder=2,
-                                     transform=fig.dpi_scale_trans))
-        ax.add_patch(mpatches.Circle((x, demo_y), d_inner_r,
-                                     facecolor=c_fill, edgecolor="none",
-                                     alpha=0.97, zorder=3,
-                                     transform=fig.dpi_scale_trans))
-        # Count label inside the disc if large enough, outside (coloured) otherwise
-        if d_inner_r >= 0.085:
-            ax.text(x, demo_y, str(c),
-                    family=BODY_SEMI,
-                    fontsize=min(11, 6.5 + 22 * (d_inner_r - 0.05)), color="white",
-                    ha="center", va="center", zorder=4,
-                    transform=fig.dpi_scale_trans)
-        else:
-            ax.text(x, demo_y, str(c),
-                    family=BODY_SEMI, fontsize=7.2, color=c_fill,
-                    ha="center", va="center", zorder=4,
-                    transform=fig.dpi_scale_trans)
-        # Threshold label colour
-        lbl_color = TEXT if c not in (HUMAN_THRESHOLD, HYPERPROLIFIC_THRESHOLD) else (
-            TEAL if c == HUMAN_THRESHOLD else RED_HOT
-        )
-        ax.text(x, demo_y - 0.26, lbl,
-                family=BODY_SEMI if c in (HUMAN_THRESHOLD, HYPERPROLIFIC_THRESHOLD) else BODY_MED,
-                fontsize=7.2, color=lbl_color,
-                ha="center", va="top", transform=fig.dpi_scale_trans)
-
-    legend_text_x = demo_x + 5 * 0.95 + 0.10 - 0.5
-    ax.text(legend_text_x, demo_y + 0.05,
-            "Disc size scales with papers published that year; rank runs top-to-bottom.",
-            family=SERIF, style="italic", fontsize=9.5, color=TEXT,
-            ha="left", va="center", transform=fig.dpi_scale_trans)
-    ax.text(legend_text_x, demo_y - 0.12,
-            textwrap.fill(
-                clean(f"Colour warms above the human ceiling ({HUMAN_THRESHOLD}/yr) "
-                      f"and peaks at the hyperprolific threshold "
-                      f"({HYPERPROLIFIC_THRESHOLD}/yr, "
-                      f"{HYPERPROLIFIC_THRESHOLD // HUMAN_THRESHOLD}\u00d7 the ceiling)."),
-                width=75),
-            family=SERIF, style="italic", fontsize=9.5, color=TEXT_MUTE,
-            ha="left", va="top", transform=fig.dpi_scale_trans)
-
-    # Footer
-    ax.plot([M, FW - M], [0.90, 0.90], color=TEXT, lw=1.2, zorder=2)
-    foot_y = 0.68
-    ax.text(M, foot_y, "SOURCE",
-            family=BODY_SEMI, fontsize=7.5, color=TEAL,
-            ha="left", va="top", transform=fig.dpi_scale_trans)
-    ax.text(M + 0.60, foot_y,
-            f"OpenAlex API · filter type=article · retrieved {time.strftime('%B %Y')}",
-            family=BODY_REG, fontsize=8.5, color=TEXT,
-            ha="left", va="top", transform=fig.dpi_scale_trans)
-    ax.text(M, foot_y - 0.25, "METHOD",
-            family=BODY_SEMI, fontsize=7.5, color=TEAL,
-            ha="left", va="top", transform=fig.dpi_scale_trans)
-    method_text = clean(
-        "Every authorship position counted. "
-        "Masthead / front-matter records (>30 authors) excluded. "
-        "Dense ranking; ties share the rank label. "
-        f"Heat scale: human ceiling = {HUMAN_THRESHOLD} papers/year; "
-        f"hyperprolific >= {HYPERPROLIFIC_THRESHOLD} "
-        f"({HYPERPROLIFIC_THRESHOLD // HUMAN_THRESHOLD}\u00d7 ceiling)."
-    )
-    ax.text(M + 0.60, foot_y - 0.25,
-            textwrap.fill(method_text, width=185),
-            family=BODY_REG, fontsize=8.5, color=TEXT,
-            ha="left", va="top", transform=fig.dpi_scale_trans)
-    ax.text(FW - M, foot_y,
-            f"{time.strftime('%B %Y')}",
-            family=BODY_MED, fontsize=8.5, color=TEXT_MUTE,
-            ha="right", va="top", transform=fig.dpi_scale_trans)
+    # Key and notes sit at a fixed height so pages line up in the bound volume.
+    key_y = PAGE_H - 1.95 - TOP_N * row_h - 0.30
+    block(M, key_y - 0.01, 0.12, 0.12, RED)
+    put(M + 0.18, key_y, f"{HUMAN_THRESHOLD} or more papers in one year", 9)
+    put(PAGE_W - M, key_y, "Right-hand bar: share of signatures as first, middle and last author",
+        9, TEXT_MUTE, "right")
+    empty = [str(y) for y in years if not table["papers_per_year"][str(y)]]
+    notes = ("Counts describe signatures, not contribution or misconduct. OpenAlex can merge people who "
+             "share a name. Works with more than 30 authors are excluded. "
+             + (f"OpenAlex lists no papers for {', '.join(empty)}. " if empty else "")
+             + f"Data: OpenAlex. Page made in {time.strftime('%B %Y')}. Code: github.com/jcrvz/hall-of-fame")
+    for i, line in enumerate(textwrap.wrap(notes, width=150)):
+        put(M, key_y - 0.34 - 0.16 * i, line, 8.5, TEXT_MUTE)
 
     fig.savefig(out_pdf, facecolor=BG)
     fig.savefig(out_png, facecolor=BG, dpi=300)
@@ -791,8 +635,8 @@ def main():
     ap.add_argument("--out", default=None, help="Output filename stem (default: <slug>_infographic)")
     args = ap.parse_args()
 
-    # Override hyperprolific threshold globally so heat_color() and all render
-    # functions see the user-requested multiplier for this run.
+    # Kept for CLI compatibility; the threshold itself is drawn on the summary page
+    # of the bound volume (run_all_journals.py), not on the journal page.
     global HYPERPROLIFIC_THRESHOLD
     HYPERPROLIFIC_THRESHOLD = args.hyperprolific_multiplier * HUMAN_THRESHOLD
     print(f"[thresholds] human ceiling={HUMAN_THRESHOLD}  "
@@ -808,6 +652,10 @@ def main():
     slug = args.out or slug_map.get(journal_name, slugify(journal_name))
     csv_path = OUTPUT_DIR / f"{slug}_top20_authors_{args.start}_{args.end}.csv"
 
+    table_path = OUTPUT_DIR / f"{slug}_decade_{args.start}_{args.end}.json"
+    pdf = OUTPUT_DIR / f"{slug}_infographic.pdf"
+    png = OUTPUT_DIR / f"{slug}_infographic.png"
+
     if args.from_csv and csv_path.exists():
         # Re-render path: load rows from CSV, skip OpenAlex entirely.
         print(f"[csv] Loading cached rows from {csv_path}")
@@ -822,19 +670,20 @@ def main():
         if not rows:
             print("[!] CSV is empty; falling back to full pipeline.")
         else:
-            # We don't have the exact total-papers count without the raw shard,
-            # but the KPI strip just needs a reasonable number. Sum of unique
-            # (year, rank-1 leader) paper counts is a loose proxy; a cleaner
-            # approach is to reuse whatever was cached on disk if available,
-            # else derive an approximate total from the shard when present.
-            total = _estimate_total_from_shard(source_id, years) or sum(
-                r["paper_count"] for r in rows if r["rank"] == 1
-            )
-            print(f"[csv] Loaded {len(rows)} ranking rows; total≈{total}")
-            pdf = OUTPUT_DIR / f"{slug}_infographic.pdf"
-            png = OUTPUT_DIR / f"{slug}_infographic.png"
-            render_infographic(rows, journal_name, years, total, pdf, png)
-            return
+            # The page needs yearly counts and byline positions, which the ranking
+            # CSV does not hold: use the saved table, or rebuild it from the cache.
+            shard = CACHE_DIR / f"{source_id}.jsonl"
+            table = None
+            if table_path.exists():
+                table = json.loads(table_path.read_text(encoding="utf-8"))
+            elif shard.exists() and shard.stat().st_size:
+                table = build_decade_table(shard, years)
+                save_table(table, table_path)
+            if table:
+                print(f"[csv] Loaded {len(rows)} ranking rows; total≈{table['papers']}")
+                render_infographic(table, journal_name, pdf, png)
+                return
+            print(f"[!] {table_path.name} and the works cache are both missing; running full pipeline.")
 
     if args.from_csv and not csv_path.exists():
         print(f"[!] --from-csv requested but {csv_path.name} not found; running full pipeline.")
@@ -853,43 +702,14 @@ def main():
         w.writerows(rows)
     print(f"[csv] Wrote {csv_path}")
 
-    pdf = OUTPUT_DIR / f"{slug}_infographic.pdf"
-    png = OUTPUT_DIR / f"{slug}_infographic.png"
-    render_infographic(rows, journal_name, years, total, pdf, png)
+    table = build_decade_table(shard, years)
+    save_table(table, table_path)
+    render_infographic(table, journal_name, pdf, png)
 
 
-def _estimate_total_from_shard(source_id: str, years: list[int]) -> int | None:
-    """When re-rendering from CSV, try to recover the exact total-papers count
-    from the cached JSONL shard if it's still on disk. Returns None if not.
-    """
-    shard = CACHE_DIR / f"{source_id}.jsonl"
-    if not shard.exists():
-        return None
-    try:
-        bad = set()
-        if BAD_WORKS_FILE.exists():
-            bad = {line.strip() for line in BAD_WORKS_FILE.read_text().splitlines() if line.strip()}
-        seen = set()
-        total = 0
-        with shard.open() as fh:
-            for line in fh:
-                w = json.loads(line)
-                wid = w.get("id")
-                yr = w.get("publication_year")
-                if yr not in years:
-                    continue
-                if wid in seen:
-                    continue
-                seen.add(wid)
-                if wid in bad:
-                    continue
-                auths = w.get("authorships") or []
-                if len(auths) > 30 or not auths:
-                    continue
-                total += 1
-        return total
-    except Exception:
-        return None
+def save_table(table: dict, path: Path):
+    path.write_text(json.dumps(table, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"[table] Wrote {path}")
 
 
 if __name__ == "__main__":

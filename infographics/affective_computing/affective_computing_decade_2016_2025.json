@@ -1,0 +1,451 @@
+{
+ "years": [
+  2016,
+  2017,
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024,
+  2025
+ ],
+ "papers": 1194,
+ "authors_total": 3937,
+ "papers_with_top_authors": 229,
+ "papers_per_year": {
+  "2016": 59,
+  "2017": 94,
+  "2018": 80,
+  "2019": 95,
+  "2020": 102,
+  "2021": 99,
+  "2022": 136,
+  "2023": 126,
+  "2024": 161,
+  "2025": 242
+ },
+ "authors": [
+  {
+   "name": "Bin Hu",
+   "openalex_author_id": "https://openalex.org/A5100380066",
+   "affiliation": "Beijing Institute of Technology",
+   "by_year": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 1,
+    "2019": 2,
+    "2020": 2,
+    "2021": 3,
+    "2022": 2,
+    "2023": 1,
+    "2024": 5,
+    "2025": 8
+   },
+   "total": 24,
+   "first": 0,
+   "middle": 6,
+   "last": 18
+  },
+  {
+   "name": "Björn W. Schuller",
+   "openalex_author_id": "https://openalex.org/A5043060302",
+   "affiliation": "University of Augsburg",
+   "by_year": {
+    "2016": 2,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 2,
+    "2021": 3,
+    "2022": 6,
+    "2023": 1,
+    "2024": 5,
+    "2025": 3
+   },
+   "total": 22,
+   "first": 0,
+   "middle": 8,
+   "last": 14
+  },
+  {
+   "name": "Wenming Zheng",
+   "openalex_author_id": "https://openalex.org/A5029771864",
+   "affiliation": "Southeast University",
+   "by_year": {
+    "2016": 1,
+    "2017": 0,
+    "2018": 3,
+    "2019": 1,
+    "2020": 2,
+    "2021": 3,
+    "2022": 3,
+    "2023": 1,
+    "2024": 1,
+    "2025": 7
+   },
+   "total": 22,
+   "first": 1,
+   "middle": 12,
+   "last": 9
+  },
+  {
+   "name": "Carlos Alberto Busso",
+   "openalex_author_id": "https://openalex.org/A5040793194",
+   "affiliation": "The University of Texas at Dallas",
+   "by_year": {
+    "2016": 1,
+    "2017": 1,
+    "2018": 2,
+    "2019": 2,
+    "2020": 0,
+    "2021": 2,
+    "2022": 2,
+    "2023": 0,
+    "2024": 4,
+    "2025": 5
+   },
+   "total": 19,
+   "first": 1,
+   "middle": 3,
+   "last": 15
+  },
+  {
+   "name": "Shangfei Wang",
+   "openalex_author_id": "https://openalex.org/A5077046519",
+   "affiliation": "University of Science and Technology of China",
+   "by_year": {
+    "2016": 0,
+    "2017": 2,
+    "2018": 1,
+    "2019": 3,
+    "2020": 0,
+    "2021": 2,
+    "2022": 0,
+    "2023": 1,
+    "2024": 3,
+    "2025": 2
+   },
+   "total": 14,
+   "first": 10,
+   "middle": 1,
+   "last": 3
+  },
+  {
+   "name": "Yong‐Jin Liu",
+   "openalex_author_id": "https://openalex.org/A5008076279",
+   "affiliation": "Tsinghua University",
+   "by_year": {
+    "2016": 0,
+    "2017": 1,
+    "2018": 2,
+    "2019": 0,
+    "2020": 2,
+    "2021": 2,
+    "2022": 2,
+    "2023": 4,
+    "2024": 0,
+    "2025": 1
+   },
+   "total": 14,
+   "first": 2,
+   "middle": 6,
+   "last": 6
+  },
+  {
+   "name": "Erik Cambria",
+   "openalex_author_id": "https://openalex.org/A5100752356",
+   "affiliation": "Nanyang Technological University",
+   "by_year": {
+    "2016": 0,
+    "2017": 1,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 4,
+    "2023": 1,
+    "2024": 2,
+    "2025": 5
+   },
+   "total": 13,
+   "first": 1,
+   "middle": 3,
+   "last": 9
+  },
+  {
+   "name": "Guoying Zhao",
+   "openalex_author_id": "https://openalex.org/A5082301986",
+   "affiliation": "University of Oulu",
+   "by_year": {
+    "2016": 0,
+    "2017": 1,
+    "2018": 0,
+    "2019": 1,
+    "2020": 1,
+    "2021": 0,
+    "2022": 4,
+    "2023": 2,
+    "2024": 0,
+    "2025": 4
+   },
+   "total": 13,
+   "first": 0,
+   "middle": 1,
+   "last": 12
+  },
+  {
+   "name": "Tong Zhang",
+   "openalex_author_id": "https://openalex.org/A5100378800",
+   "affiliation": "South China University of Technology",
+   "by_year": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 1,
+    "2020": 0,
+    "2021": 0,
+    "2022": 0,
+    "2023": 2,
+    "2024": 6,
+    "2025": 4
+   },
+   "total": 13,
+   "first": 1,
+   "middle": 4,
+   "last": 8
+  },
+  {
+   "name": "C. L. Philip Chen",
+   "openalex_author_id": "https://openalex.org/A5100643265",
+   "affiliation": "South China University of Technology",
+   "by_year": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 1,
+    "2020": 0,
+    "2021": 0,
+    "2022": 0,
+    "2023": 2,
+    "2024": 5,
+    "2025": 4
+   },
+   "total": 12,
+   "first": 0,
+   "middle": 10,
+   "last": 2
+  },
+  {
+   "name": "Chi-Chun Lee",
+   "openalex_author_id": "https://openalex.org/A5086107623",
+   "affiliation": "National Tsing Hua University",
+   "by_year": {
+    "2016": 0,
+    "2017": 1,
+    "2018": 1,
+    "2019": 0,
+    "2020": 0,
+    "2021": 3,
+    "2022": 2,
+    "2023": 0,
+    "2024": 3,
+    "2025": 2
+   },
+   "total": 12,
+   "first": 0,
+   "middle": 2,
+   "last": 10
+  },
+  {
+   "name": "Fuji Ren",
+   "openalex_author_id": "https://openalex.org/A5071943346",
+   "affiliation": "University of Electronic Science and Technology of China",
+   "by_year": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 2,
+    "2021": 1,
+    "2022": 1,
+    "2023": 3,
+    "2024": 1,
+    "2025": 3
+   },
+   "total": 11,
+   "first": 1,
+   "middle": 1,
+   "last": 9
+  },
+  {
+   "name": "Jianhua Tao",
+   "openalex_author_id": "https://openalex.org/A5112613657",
+   "affiliation": "Tsinghua University",
+   "by_year": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 1,
+    "2020": 1,
+    "2021": 0,
+    "2022": 2,
+    "2023": 2,
+    "2024": 3,
+    "2025": 2
+   },
+   "total": 11,
+   "first": 0,
+   "middle": 6,
+   "last": 5
+  },
+  {
+   "name": "Hayley Hung",
+   "openalex_author_id": "https://openalex.org/A5061353073",
+   "affiliation": "Delft University of Technology",
+   "by_year": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 3,
+    "2019": 1,
+    "2020": 0,
+    "2021": 2,
+    "2022": 1,
+    "2023": 2,
+    "2024": 0,
+    "2025": 1
+   },
+   "total": 10,
+   "first": 0,
+   "middle": 2,
+   "last": 8
+  },
+  {
+   "name": "Bao‐Liang Lu",
+   "openalex_author_id": "https://openalex.org/A5040440605",
+   "affiliation": "Shanghai Jiao Tong University",
+   "by_year": {
+    "2016": 0,
+    "2017": 1,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 1,
+    "2023": 0,
+    "2024": 2,
+    "2025": 5
+   },
+   "total": 9,
+   "first": 0,
+   "middle": 3,
+   "last": 6
+  },
+  {
+   "name": "Catherine Pélachaud",
+   "openalex_author_id": "https://openalex.org/A5079026902",
+   "affiliation": "Centre National de la Recherche Scientifique",
+   "by_year": {
+    "2016": 1,
+    "2017": 2,
+    "2018": 0,
+    "2019": 1,
+    "2020": 2,
+    "2021": 0,
+    "2022": 0,
+    "2023": 0,
+    "2024": 2,
+    "2025": 1
+   },
+   "total": 9,
+   "first": 0,
+   "middle": 4,
+   "last": 5
+  },
+  {
+   "name": "Guozhen Zhao",
+   "openalex_author_id": "https://openalex.org/A5035187070",
+   "affiliation": "Institute of Psychology, Chinese Academy of Sciences",
+   "by_year": {
+    "2016": 0,
+    "2017": 2,
+    "2018": 0,
+    "2019": 0,
+    "2020": 2,
+    "2021": 2,
+    "2022": 2,
+    "2023": 0,
+    "2024": 1,
+    "2025": 0
+   },
+   "total": 9,
+   "first": 2,
+   "middle": 7,
+   "last": 0
+  },
+  {
+   "name": "Haifeng Hu",
+   "openalex_author_id": "https://openalex.org/A5056953478",
+   "affiliation": "Sun Yat-sen University",
+   "by_year": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 2,
+    "2021": 0,
+    "2022": 2,
+    "2023": 2,
+    "2024": 1,
+    "2025": 2
+   },
+   "total": 9,
+   "first": 0,
+   "middle": 2,
+   "last": 7
+  },
+  {
+   "name": "Julien Epps",
+   "openalex_author_id": "https://openalex.org/A5030922449",
+   "affiliation": "UNSW Sydney",
+   "by_year": {
+    "2016": 1,
+    "2017": 1,
+    "2018": 1,
+    "2019": 2,
+    "2020": 2,
+    "2021": 0,
+    "2022": 0,
+    "2023": 1,
+    "2024": 1,
+    "2025": 0
+   },
+   "total": 9,
+   "first": 0,
+   "middle": 5,
+   "last": 4
+  },
+  {
+   "name": "Michel Valstar",
+   "openalex_author_id": "https://openalex.org/A5089151131",
+   "affiliation": "University of Nottingham",
+   "by_year": {
+    "2016": 0,
+    "2017": 1,
+    "2018": 0,
+    "2019": 0,
+    "2020": 1,
+    "2021": 2,
+    "2022": 3,
+    "2023": 1,
+    "2024": 1,
+    "2025": 0
+   },
+   "total": 9,
+   "first": 0,
+   "middle": 4,
+   "last": 5
+  }
+ ]
+}

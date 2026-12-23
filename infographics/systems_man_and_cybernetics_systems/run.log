@@ -1,40 +1,13 @@
-$ /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/bin/python /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py --source-id S4210209078 --name IEEE Transactions on Systems, Man, and Cybernetics: Systems --start 2016 --end 2025 --out systems_man_and_cybernetics_systems --hyperprolific-multiplier 2
+$ /private/tmp/claude-501/s/281657251881/scratchpad/venv/bin/python /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py --source-id S4210209078 --name IEEE Transactions on Systems, Man, and Cybernetics: Systems --start 2016 --end 2025 --out systems_man_and_cybernetics_systems --hyperprolific-multiplier 2 --from-csv
 
 === STDOUT ===
 [thresholds] human ceiling=10  hyperprolific=20 (2× ceiling)
 [venues] venues_v2.json · scope: Computer Science · Core IEEE Transactions and leading ACM/publisher journals in Computer Science
 
 [select] IEEE Transactions on Systems, Man, and Cybernetics: Systems  →  S4210209078
-[fetch] Downloading works for source S4210209078 (2016-2025)…
-  … 200/4943 works
-  … 400/4943 works
-  … 600/4943 works
-  … 800/4943 works
-  … 1000/4943 works
-  … 1200/4943 works
-  … 1400/4943 works
-  … 1600/4943 works
-  … 1800/4943 works
-  … 2000/4943 works
-  … 2200/4943 works
-  … 2400/4943 works
-  … 2600/4943 works
-  … 2800/4943 works
-  … 3000/4943 works
-  … 3200/4943 works
-  … 3400/4943 works
-  … 3600/4943 works
-  … 3800/4943 works
-  … 4000/4943 works
-  … 4200/4943 works
-  … 4400/4943 works
-  … 4600/4943 works
-  … 4800/4943 works
-  … 4943/4943 works
-[fetch] Wrote 4943 works to /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/systems_man_and_cybernetics_systems/works_cache_v2/S4210209078.jsonl
-[aggregate] 4730 papers kept, 0 skipped (masthead/>30 authors)
-[aggregate] 233 ranking rows across 10 years
-[csv] Wrote /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/systems_man_and_cybernetics_systems/systems_man_and_cybernetics_systems_top20_authors_2016_2025.csv
+[csv] Loading cached rows from /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/systems_man_and_cybernetics_systems/systems_man_and_cybernetics_systems_top20_authors_2016_2025.csv
+[table] Wrote /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/systems_man_and_cybernetics_systems/systems_man_and_cybernetics_systems_decade_2016_2025.json
+[csv] Loaded 235 ranking rows; total≈4731
 [render] Saved /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/systems_man_and_cybernetics_systems/systems_man_and_cybernetics_systems_infographic.pdf and /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/systems_man_and_cybernetics_systems/systems_man_and_cybernetics_systems_infographic.png
 
 

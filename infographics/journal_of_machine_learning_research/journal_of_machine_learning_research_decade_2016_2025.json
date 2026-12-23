@@ -1,0 +1,451 @@
+{
+ "years": [
+  2016,
+  2017,
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024,
+  2025
+ ],
+ "papers": 568,
+ "authors_total": 1628,
+ "papers_with_top_authors": 62,
+ "papers_per_year": {
+  "2016": 168,
+  "2017": 107,
+  "2018": 76,
+  "2019": 69,
+  "2020": 69,
+  "2021": 79,
+  "2022": 0,
+  "2023": 0,
+  "2024": 0,
+  "2025": 0
+ },
+ "authors": [
+  {
+   "name": "W MahoneyMichael",
+   "openalex_author_id": "https://openalex.org/A5071168434",
+   "affiliation": "",
+   "by_year": {
+    "2016": 3,
+    "2017": 2,
+    "2018": 0,
+    "2019": 1,
+    "2020": 0,
+    "2021": 0,
+    "2022": 0,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0
+   },
+   "total": 6,
+   "first": 0,
+   "middle": 0,
+   "last": 6
+  },
+  {
+   "name": "David B. Dunson",
+   "openalex_author_id": "https://openalex.org/A5108072328",
+   "affiliation": "Duke University",
+   "by_year": {
+    "2016": 1,
+    "2017": 0,
+    "2018": 1,
+    "2019": 0,
+    "2020": 1,
+    "2021": 1,
+    "2022": 0,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0
+   },
+   "total": 4,
+   "first": 0,
+   "middle": 0,
+   "last": 4
+  },
+  {
+   "name": "Manuel Gomez-Rodriguez",
+   "openalex_author_id": "https://openalex.org/A5042180520",
+   "affiliation": "Max Planck Institute for Software Systems",
+   "by_year": {
+    "2016": 1,
+    "2017": 2,
+    "2018": 1,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 0,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0
+   },
+   "total": 4,
+   "first": 1,
+   "middle": 2,
+   "last": 1
+  },
+  {
+   "name": "Michael W. Mahoney",
+   "openalex_author_id": "https://openalex.org/A5033006662",
+   "affiliation": "International Computer Science Institute",
+   "by_year": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 1,
+    "2019": 1,
+    "2020": 1,
+    "2021": 1,
+    "2022": 0,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0
+   },
+   "total": 4,
+   "first": 0,
+   "middle": 0,
+   "last": 4
+  },
+  {
+   "name": "NeumannGerhard",
+   "openalex_author_id": "https://openalex.org/A5012297447",
+   "affiliation": "",
+   "by_year": {
+    "2016": 1,
+    "2017": 1,
+    "2018": 1,
+    "2019": 1,
+    "2020": 0,
+    "2021": 0,
+    "2022": 0,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0
+   },
+   "total": 4,
+   "first": 0,
+   "middle": 2,
+   "last": 2
+  },
+  {
+   "name": "SchölkopfBernhard",
+   "openalex_author_id": "https://openalex.org/A5085066529",
+   "affiliation": "",
+   "by_year": {
+    "2016": 2,
+    "2017": 0,
+    "2018": 2,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 0,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0
+   },
+   "total": 4,
+   "first": 0,
+   "middle": 1,
+   "last": 3
+  },
+  {
+   "name": "WangShusen",
+   "openalex_author_id": "https://openalex.org/A5065400235",
+   "affiliation": "",
+   "by_year": {
+    "2016": 2,
+    "2017": 1,
+    "2018": 0,
+    "2019": 1,
+    "2020": 0,
+    "2021": 0,
+    "2022": 0,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0
+   },
+   "total": 4,
+   "first": 4,
+   "middle": 0,
+   "last": 0
+  },
+  {
+   "name": "Akiko Takeda",
+   "openalex_author_id": "https://openalex.org/A5101795095",
+   "affiliation": "The Institute of Statistical Mathematics",
+   "by_year": {
+    "2016": 0,
+    "2017": 1,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 2,
+    "2022": 0,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0
+   },
+   "total": 3,
+   "first": 0,
+   "middle": 2,
+   "last": 1
+  },
+  {
+   "name": "Chenxi",
+   "openalex_author_id": "https://openalex.org/A5076180353",
+   "affiliation": "",
+   "by_year": {
+    "2016": 3,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 0,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0
+   },
+   "total": 3,
+   "first": 2,
+   "middle": 1,
+   "last": 0
+  },
+  {
+   "name": "Cynthia Rudin",
+   "openalex_author_id": "https://openalex.org/A5040468715",
+   "affiliation": "Duke University",
+   "by_year": {
+    "2016": 1,
+    "2017": 0,
+    "2018": 1,
+    "2019": 1,
+    "2020": 0,
+    "2021": 0,
+    "2022": 0,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0
+   },
+   "total": 3,
+   "first": 0,
+   "middle": 1,
+   "last": 2
+  },
+  {
+   "name": "FukumizuKenji",
+   "openalex_author_id": "https://openalex.org/A5061058141",
+   "affiliation": "",
+   "by_year": {
+    "2016": 1,
+    "2017": 2,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 0,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0
+   },
+   "total": 3,
+   "first": 0,
+   "middle": 2,
+   "last": 1
+  },
+  {
+   "name": "GittensAlex",
+   "openalex_author_id": "https://openalex.org/A5036784981",
+   "affiliation": "",
+   "by_year": {
+    "2016": 1,
+    "2017": 1,
+    "2018": 0,
+    "2019": 1,
+    "2020": 0,
+    "2021": 0,
+    "2022": 0,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0
+   },
+   "total": 3,
+   "first": 1,
+   "middle": 2,
+   "last": 0
+  },
+  {
+   "name": "Marcello Restelli",
+   "openalex_author_id": "https://openalex.org/A5017130830",
+   "affiliation": "",
+   "by_year": {
+    "2016": 0,
+    "2017": 0,
+    "2018": 0,
+    "2019": 0,
+    "2020": 1,
+    "2021": 2,
+    "2022": 0,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0
+   },
+   "total": 3,
+   "first": 0,
+   "middle": 0,
+   "last": 3
+  },
+  {
+   "name": "Mauro Maggioni",
+   "openalex_author_id": "https://openalex.org/A5089371996",
+   "affiliation": "",
+   "by_year": {
+    "2016": 0,
+    "2017": 1,
+    "2018": 0,
+    "2019": 1,
+    "2020": 1,
+    "2021": 0,
+    "2022": 0,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0
+   },
+   "total": 3,
+   "first": 0,
+   "middle": 1,
+   "last": 2
+  },
+  {
+   "name": "Mladen Kolar",
+   "openalex_author_id": "https://openalex.org/A5016868056",
+   "affiliation": "University of Chicago",
+   "by_year": {
+    "2016": 0,
+    "2017": 1,
+    "2018": 0,
+    "2019": 1,
+    "2020": 1,
+    "2021": 0,
+    "2022": 0,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0
+   },
+   "total": 3,
+   "first": 0,
+   "middle": 1,
+   "last": 2
+  },
+  {
+   "name": "OhSewoong",
+   "openalex_author_id": "https://openalex.org/A5002918922",
+   "affiliation": "",
+   "by_year": {
+    "2016": 2,
+    "2017": 0,
+    "2018": 0,
+    "2019": 1,
+    "2020": 0,
+    "2021": 0,
+    "2022": 0,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0
+   },
+   "total": 3,
+   "first": 0,
+   "middle": 1,
+   "last": 2
+  },
+  {
+   "name": "Qihang Lin",
+   "openalex_author_id": "https://openalex.org/A5090417160",
+   "affiliation": "University of Iowa",
+   "by_year": {
+    "2016": 0,
+    "2017": 1,
+    "2018": 1,
+    "2019": 1,
+    "2020": 0,
+    "2021": 0,
+    "2022": 0,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0
+   },
+   "total": 3,
+   "first": 0,
+   "middle": 2,
+   "last": 1
+  },
+  {
+   "name": "RudinCynthia",
+   "openalex_author_id": "https://openalex.org/A5015939026",
+   "affiliation": "",
+   "by_year": {
+    "2016": 1,
+    "2017": 2,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 0,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0
+   },
+   "total": 3,
+   "first": 0,
+   "middle": 2,
+   "last": 1
+  },
+  {
+   "name": "Tianbao Yang",
+   "openalex_author_id": "https://openalex.org/A5023288846",
+   "affiliation": "University of Iowa",
+   "by_year": {
+    "2016": 0,
+    "2017": 1,
+    "2018": 1,
+    "2019": 1,
+    "2020": 0,
+    "2021": 0,
+    "2022": 0,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0
+   },
+   "total": 3,
+   "first": 1,
+   "middle": 1,
+   "last": 1
+  },
+  {
+   "name": "WangLan",
+   "openalex_author_id": "https://openalex.org/A5004848604",
+   "affiliation": "",
+   "by_year": {
+    "2016": 2,
+    "2017": 1,
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 0,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0
+   },
+   "total": 3,
+   "first": 0,
+   "middle": 2,
+   "last": 1
+  }
+ ]
+}

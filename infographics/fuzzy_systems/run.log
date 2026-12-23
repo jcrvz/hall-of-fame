@@ -1,32 +1,13 @@
-$ /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/bin/python /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py --source-id S134177497 --name IEEE Transactions on Fuzzy Systems --start 2016 --end 2025 --out fuzzy_systems --hyperprolific-multiplier 2
+$ /private/tmp/claude-501/s/281657251881/scratchpad/venv/bin/python /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py --source-id S134177497 --name IEEE Transactions on Fuzzy Systems --start 2016 --end 2025 --out fuzzy_systems --hyperprolific-multiplier 2 --from-csv
 
 === STDOUT ===
 [thresholds] human ceiling=10  hyperprolific=20 (2× ceiling)
 [venues] venues_v2.json · scope: Computer Science · Core IEEE Transactions and leading ACM/publisher journals in Computer Science
 
 [select] IEEE Transactions on Fuzzy Systems  →  S134177497
-[fetch] Downloading works for source S134177497 (2016-2025)…
-  … 200/3333 works
-  … 400/3333 works
-  … 600/3333 works
-  … 800/3333 works
-  … 1000/3333 works
-  … 1200/3333 works
-  … 1400/3333 works
-  … 1600/3333 works
-  … 1800/3333 works
-  … 2000/3333 works
-  … 2200/3333 works
-  … 2400/3333 works
-  … 2600/3333 works
-  … 2800/3333 works
-  … 3000/3333 works
-  … 3200/3333 works
-  … 3333/3333 works
-[fetch] Wrote 3333 works to /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/fuzzy_systems/works_cache_v2/S134177497.jsonl
-[aggregate] 3155 papers kept, 6 skipped (masthead/>30 authors)
-[aggregate] 241 ranking rows across 10 years
-[csv] Wrote /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/fuzzy_systems/fuzzy_systems_top20_authors_2016_2025.csv
+[csv] Loading cached rows from /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/fuzzy_systems/fuzzy_systems_top20_authors_2016_2025.csv
+[table] Wrote /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/fuzzy_systems/fuzzy_systems_decade_2016_2025.json
+[csv] Loaded 232 ranking rows; total≈3155
 [render] Saved /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/fuzzy_systems/fuzzy_systems_infographic.pdf and /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/fuzzy_systems/fuzzy_systems_infographic.png
 
 

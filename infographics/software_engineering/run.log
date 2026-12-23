@@ -1,23 +1,13 @@
-$ /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/bin/python /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py --source-id S8351582 --name IEEE Transactions on Software Engineering --start 2016 --end 2025 --out software_engineering --hyperprolific-multiplier 2
+$ /private/tmp/claude-501/s/281657251881/scratchpad/venv/bin/python /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py --source-id S8351582 --name IEEE Transactions on Software Engineering --start 2016 --end 2025 --out software_engineering --hyperprolific-multiplier 2 --from-csv
 
 === STDOUT ===
 [thresholds] human ceiling=10  hyperprolific=20 (2× ceiling)
 [venues] venues_v2.json · scope: Computer Science · Core IEEE Transactions and leading ACM/publisher journals in Computer Science
 
 [select] IEEE Transactions on Software Engineering  →  S8351582
-[fetch] Downloading works for source S8351582 (2016-2025)…
-  … 200/1528 works
-  … 400/1528 works
-  … 600/1528 works
-  … 800/1528 works
-  … 1000/1528 works
-  … 1200/1528 works
-  … 1400/1528 works
-  … 1528/1528 works
-[fetch] Wrote 1528 works to /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/software_engineering/works_cache_v2/S8351582.jsonl
-[aggregate] 1514 papers kept, 2 skipped (masthead/>30 authors)
-[aggregate] 222 ranking rows across 10 years
-[csv] Wrote /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/software_engineering/software_engineering_top20_authors_2016_2025.csv
+[csv] Loading cached rows from /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/software_engineering/software_engineering_top20_authors_2016_2025.csv
+[table] Wrote /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/software_engineering/software_engineering_decade_2016_2025.json
+[csv] Loaded 213 ranking rows; total≈1515
 [render] Saved /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/software_engineering/software_engineering_infographic.pdf and /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/software_engineering/software_engineering_infographic.png
 
 

@@ -1,22 +1,13 @@
-$ /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/.venv/bin/python /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py --source-id S62148650 --name Machine Learning --start 2016 --end 2025 --out machine_learning --hyperprolific-multiplier 2
+$ /private/tmp/claude-501/s/281657251881/scratchpad/venv/bin/python /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/make_journal_infographic.py --source-id S62148650 --name Machine Learning --start 2016 --end 2025 --out machine_learning --hyperprolific-multiplier 2 --from-csv
 
 === STDOUT ===
 [thresholds] human ceiling=10  hyperprolific=20 (2× ceiling)
 [venues] venues_v2.json · scope: Computer Science · Core IEEE Transactions and leading ACM/publisher journals in Computer Science
 
 [select] Machine Learning  →  S62148650
-[fetch] Downloading works for source S62148650 (2016-2025)…
-  … 200/1322 works
-  … 400/1322 works
-  … 600/1322 works
-  … 800/1322 works
-  … 1000/1322 works
-  … 1200/1322 works
-  … 1322/1322 works
-[fetch] Wrote 1322 works to /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/machine_learning/works_cache_v2/S62148650.jsonl
-[aggregate] 1322 papers kept, 0 skipped (masthead/>30 authors)
-[aggregate] 202 ranking rows across 10 years
-[csv] Wrote /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/machine_learning/machine_learning_top20_authors_2016_2025.csv
+[csv] Loading cached rows from /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/machine_learning/machine_learning_top20_authors_2016_2025.csv
+[table] Wrote /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/machine_learning/machine_learning_decade_2016_2025.json
+[csv] Loaded 202 ranking rows; total≈1327
 [render] Saved /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/machine_learning/machine_learning_infographic.pdf and /Users/jcrvz/Library/Mobile Documents/com~apple~CloudDocs/Codes/hall-of-fame/infographics/machine_learning/machine_learning_infographic.png
 
 

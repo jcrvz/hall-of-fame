@@ -3,13 +3,13 @@ year,rank,author_name,openalex_author_id,paper_count
 2016,2,Mark Guzdial,https://openalex.org/A5055660368,8
 2016,3,Kate Matsudaira,https://openalex.org/A5072151331,6
 2016,4,Keith Kirkpatrick,https://openalex.org/A5021846968,5
-2016,4,Peter J. Denning,https://openalex.org/A5042447314,5
+2016,4,Peter James Denning,https://openalex.org/A5042447314,5
 2016,4,CACM Staff,https://openalex.org/A5076263850,5
 2016,4,George V. Neville-Neil,https://openalex.org/A5086373341,5
 2016,8,Moshe Y. Vardi,https://openalex.org/A5000059818,4
 2016,8,Leah Hoffmann,https://openalex.org/A5090526779,4
 2016,8,CACM Staff,https://openalex.org/A5040892587,4
-2016,8,Dennis Shasha,https://openalex.org/A5055576104,4
+2016,8,Dennis Elliott Shasha,https://openalex.org/A5055576104,4
 2016,12,Michael Stonebraker,https://openalex.org/A5074724644,3
 2016,12,Samuel Greengard,https://openalex.org/A5011917757,3
 2016,12,Boaz Barak,https://openalex.org/A5102710346,3
@@ -27,7 +27,7 @@ year,rank,author_name,openalex_author_id,paper_count
 2017,3,Mark Guzdial,https://openalex.org/A5055660368,6
 2017,3,Samuel Greengard,https://openalex.org/A5011917757,6
 2017,3,George V. Neville-Neil,https://openalex.org/A5086373341,6
-2017,7,Peter J. Denning,https://openalex.org/A5042447314,5
+2017,7,Peter James Denning,https://openalex.org/A5042447314,5
 2017,7,Peter Bailis,https://openalex.org/A5002538469,5
 2017,7,Moshe Y. Vardi,https://openalex.org/A5000059818,5
 2017,10,Esther Shein,https://openalex.org/A5009610993,4
@@ -37,7 +37,7 @@ year,rank,author_name,openalex_author_id,paper_count
 2017,10,Kate Matsudaira,https://openalex.org/A5072151331,4
 2017,10,Andrew A. Chien,https://openalex.org/A5085538238,4
 2017,10,Leah Hoffmann,https://openalex.org/A5090526779,4
-2017,10,Dennis Shasha,https://openalex.org/A5055576104,4
+2017,10,Dennis Elliott Shasha,https://openalex.org/A5055576104,4
 2017,18,Gregory Mone,https://openalex.org/A5071030387,3
 2017,18,Chris Edwards,https://openalex.org/A5031567903,3
 2017,18,Robin K. Hill,https://openalex.org/A5080946546,3
@@ -56,12 +56,12 @@ year,rank,author_name,openalex_author_id,paper_count
 2018,9,Thomas A. Limoncelli,https://openalex.org/A5063534592,4
 2018,9,Leah Hoffmann,https://openalex.org/A5090526779,4
 2018,9,CACM Staff,https://openalex.org/A5076263850,4
-2018,9,Dennis Shasha,https://openalex.org/A5055576104,4
+2018,9,Dennis Elliott Shasha,https://openalex.org/A5055576104,4
 2018,17,Xiang‐Yang Li,https://openalex.org/A5100341802,3
 2018,17,Don Monroe,https://openalex.org/A5083826554,3
 2018,17,Neil Savage,https://openalex.org/A5103882045,3
 2018,17,Wenguang Chen,https://openalex.org/A5103141832,3
-2018,17,Peter J. Denning,https://openalex.org/A5042447314,3
+2018,17,Peter James Denning,https://openalex.org/A5042447314,3
 2018,17,Yegor Bugayenko,https://openalex.org/A5060505775,3
 2018,17,CACM Staff,https://openalex.org/A5040892587,3
 2019,1,Vinton G. Cerf,https://openalex.org/A5083922056,10
@@ -76,8 +76,8 @@ year,rank,author_name,openalex_author_id,paper_count
 2019,8,Pamela Samuelson,https://openalex.org/A5111562753,4
 2019,8,Robin K. Hill,https://openalex.org/A5080946546,4
 2019,8,Leah Hoffmann,https://openalex.org/A5090526779,4
-2019,8,Peter J. Denning,https://openalex.org/A5042447314,4
-2019,8,Dennis Shasha,https://openalex.org/A5055576104,4
+2019,8,Peter James Denning,https://openalex.org/A5042447314,4
+2019,8,Dennis Elliott Shasha,https://openalex.org/A5055576104,4
 2019,8,Cherri M. Pancake,https://openalex.org/A5014172920,4
 2019,16,Jim Waldo,https://openalex.org/A5031732469,3
 2019,16,Moshe Y. Vardi,https://openalex.org/A5102705231,3
@@ -91,8 +91,8 @@ year,rank,author_name,openalex_author_id,paper_count
 2020,1,George V. Neville-Neil,https://openalex.org/A5086373341,6
 2020,6,Jessie Frazelle,https://openalex.org/A5006411447,5
 2020,6,Leah Hoffmann,https://openalex.org/A5090526779,5
-2020,6,Dennis Shasha,https://openalex.org/A5055576104,5
-2020,9,Peter J. Denning,https://openalex.org/A5042447314,4
+2020,6,Dennis Elliott Shasha,https://openalex.org/A5055576104,5
+2020,9,Peter James Denning,https://openalex.org/A5042447314,4
 2020,9,Don Monroe,https://openalex.org/A5083826554,4
 2020,9,Sergio Rajsbaum,https://openalex.org/A5005997085,4
 2020,9,Neil Savage,https://openalex.org/A5103882045,4
@@ -111,10 +111,10 @@ year,rank,author_name,openalex_author_id,paper_count
 2021,2,Vinton G. Cerf,https://openalex.org/A5083922056,6
 2021,6,Chris Edwards,https://openalex.org/A5031567903,5
 2021,6,Samuel Greengard,https://openalex.org/A5011917757,5
-2021,8,Peter J. Denning,https://openalex.org/A5042447314,4
+2021,8,Peter James Denning,https://openalex.org/A5042447314,4
 2021,8,Mark Guzdial,https://openalex.org/A5055660368,4
 2021,8,Leah Hoffmann,https://openalex.org/A5090526779,4
-2021,8,Dennis Shasha,https://openalex.org/A5055576104,4
+2021,8,Dennis Elliott Shasha,https://openalex.org/A5055576104,4
 2021,12,Logan Kugler,https://openalex.org/A5005372513,3
 2021,12,Pamela Samuelson,https://openalex.org/A5111562753,3
 2021,12,Esther Shein,https://openalex.org/A5009610993,3
@@ -132,17 +132,17 @@ year,rank,author_name,openalex_author_id,paper_count
 2022,3,Chris Edwards,https://openalex.org/A5071644567,5
 2022,3,CACM Staff,https://openalex.org/A5076263850,5
 2022,3,Vinton G. Cerf,https://openalex.org/A5083922056,5
-2022,9,Peter J. Denning,https://openalex.org/A5042447314,4
+2022,9,Peter James Denning,https://openalex.org/A5042447314,4
 2022,9,Keith Kirkpatrick,https://openalex.org/A5021846968,4
 2022,9,Don Monroe,https://openalex.org/A5083826554,4
 2022,9,Poul-Henning Kamp,https://openalex.org/A5025741939,4
 2022,9,Leah Hoffmann,https://openalex.org/A5090526779,4
-2022,9,Dennis Shasha,https://openalex.org/A5055576104,4
+2022,9,Dennis Elliott Shasha,https://openalex.org/A5055576104,4
 2022,15,Lorrie Faith Cranor,https://openalex.org/A5072760035,3
 2022,15,Carlos Baquero,https://openalex.org/A5048230428,3
 2022,15,Vicki L. Hanson,https://openalex.org/A5065011356,3
 2022,15,Brian Clegg,https://openalex.org/A5063666789,3
-2022,19,Sanjit A. Seshia,https://openalex.org/A5064230639,2
+2022,19,Sanjit Arunkumar Seshia,https://openalex.org/A5064230639,2
 2022,19,Carole Goble,https://openalex.org/A5027899893,2
 2023,1,George V. Neville-Neil,https://openalex.org/A5086373341,8
 2023,2,Vinton G. Cerf,https://openalex.org/A5083922056,6
@@ -150,9 +150,9 @@ year,rank,author_name,openalex_author_id,paper_count
 2023,2,Samuel Greengard,https://openalex.org/A5011917757,6
 2023,5,Keith Kirkpatrick,https://openalex.org/A5021846968,5
 2023,5,Leah Hoffmann,https://openalex.org/A5090526779,5
-2023,7,Peter J. Denning,https://openalex.org/A5042447314,4
+2023,7,Peter James Denning,https://openalex.org/A5042447314,4
 2023,7,Logan Kugler,https://openalex.org/A5005372513,4
-2023,7,Dennis Shasha,https://openalex.org/A5055576104,4
+2023,7,Dennis Elliott Shasha,https://openalex.org/A5055576104,4
 2023,10,Pamela Samuelson,https://openalex.org/A5111562753,3
 2023,10,Don Monroe,https://openalex.org/A5083826554,3
 2023,10,Esther Shein,https://openalex.org/A5009610993,3
@@ -168,49 +168,39 @@ year,rank,author_name,openalex_author_id,paper_count
 2024,2,Samuel Greengard,https://openalex.org/A5011917757,5
 2024,2,Moshe Y. Vardi,https://openalex.org/A5000059818,5
 2024,2,Logan Kugler,https://openalex.org/A5005372513,5
-2024,5,David A. Patterson,https://openalex.org/A5077202069,4
-2024,5,Peter J. Denning,https://openalex.org/A5042447314,4
+2024,5,Peter James Denning,https://openalex.org/A5042447314,4
 2024,5,Don Monroe,https://openalex.org/A5083826554,4
-2024,8,Pamela Samuelson,https://openalex.org/A5111562753,3
-2024,8,Chris Edwards,https://openalex.org/A5031567903,3
-2024,8,James Grimmelmann,https://openalex.org/A5065406908,3
-2024,8,Gregory Mone,https://openalex.org/A5071030387,3
-2024,8,Leah Hoffmann,https://openalex.org/A5090526779,3
-2024,8,George V. Neville-Neil,https://openalex.org/A5086373341,3
-2024,8,Phil Vachon,https://openalex.org/A5005938264,3
-2024,8,Dennis Shasha,https://openalex.org/A5055576104,3
+2024,7,David A. Patterson,https://openalex.org/A5077202069,3
+2024,7,Pamela Samuelson,https://openalex.org/A5111562753,3
+2024,7,Chris Edwards,https://openalex.org/A5031567903,3
+2024,7,James Grimmelmann,https://openalex.org/A5065406908,3
+2024,7,Gregory Mone,https://openalex.org/A5071030387,3
+2024,7,Leah Hoffmann,https://openalex.org/A5090526779,3
+2024,7,George V. Neville-Neil,https://openalex.org/A5086373341,3
+2024,7,Phil Vachon,https://openalex.org/A5005938264,3
+2024,7,Dennis Elliott Shasha,https://openalex.org/A5055576104,3
 2024,16,Eirini Kalliamvakou,https://openalex.org/A5039702621,2
-2024,16,Eric Horvitz,https://openalex.org/A5043228682,2
+2024,16,Eric J. Horvitz,https://openalex.org/A5043228682,2
 2024,16,Esther Shein,https://openalex.org/A5009610993,2
 2024,16,Bruce Schneier,https://openalex.org/A5037770347,2
 2024,16,Brian Houck,https://openalex.org/A5043569707,2
+2025,1,Moshe Y. Vardi,https://openalex.org/A5000059818,7
 2025,1,Vinton G. Cerf,https://openalex.org/A5083922056,7
-2025,2,Moshe Y. Vardi,https://openalex.org/A5000059818,5
-2025,2,Samuel Greengard,https://openalex.org/A5011917757,5
-2025,4,Logan Kugler,https://openalex.org/A5005372513,4
-2025,5,Raian Ali,https://openalex.org/A5088731268,3
-2025,5,Michael A. Cusumano,https://openalex.org/A5038199503,3
-2025,5,Peter J. Denning,https://openalex.org/A5042447314,3
-2025,5,Pamela Samuelson,https://openalex.org/A5111562753,3
-2025,5,Esther Shein,https://openalex.org/A5009610993,3
-2025,5,James Grimmelmann,https://openalex.org/A5065406908,3
-2025,5,Leah Hoffmann,https://openalex.org/A5090526779,3
-2025,5,Dennis Shasha,https://openalex.org/A5055576104,3
-2025,13,Shaolei Ren,https://openalex.org/A5000834239,2
-2025,13,Chirag Shah,https://openalex.org/A5061319881,2
-2025,13,Robert West,https://openalex.org/A5101446790,2
-2025,13,Chunqiang Tang,https://openalex.org/A5070094618,2
-2025,13,Bruce Schneier,https://openalex.org/A5037770347,2
-2025,13,Henrik Skaug Sætra,https://openalex.org/A5069697954,2
-2025,13,Rahul Telang,https://openalex.org/A5103003417,2
-2025,13,Deepak Ganesan,https://openalex.org/A5074602782,2
-2025,13,Dongwon Lee,https://openalex.org/A5100405086,2
-2025,13,Kedar S. Namjoshi,https://openalex.org/A5031527903,2
-2025,13,Lenore D. Zuck,https://openalex.org/A5076189272,2
-2025,13,Moustafa Youssef,https://openalex.org/A5008352007,2
-2025,13,Peter Alvaro,https://openalex.org/A5065602825,2
-2025,13,Leah Hoffmann,https://openalex.org/A5013871007,2
-2025,13,George V. Neville-Neil,https://openalex.org/A5086373341,2
-2025,13,Parthasarathy Ranganathan,https://openalex.org/A5011491987,2
-2025,13,James R. Larus,https://openalex.org/A5089781126,2
-2025,13,Jeremy Roschelle,https://openalex.org/A5028682942,2
+2025,3,George V. Neville-Neil,https://openalex.org/A5086373341,6
+2025,4,Samuel Greengard,https://openalex.org/A5011917757,5
+2025,5,Logan Kugler,https://openalex.org/A5005372513,4
+2025,5,Leah Hoffmann,https://openalex.org/A5090526779,4
+2025,5,Dennis Elliott Shasha,https://openalex.org/A5055576104,4
+2025,8,Raian Ali,https://openalex.org/A5088731268,3
+2025,8,Michael A. Cusumano,https://openalex.org/A5038199503,3
+2025,8,Peter James Denning,https://openalex.org/A5042447314,3
+2025,8,David A. Patterson,https://openalex.org/A5077202069,3
+2025,8,Pamela Samuelson,https://openalex.org/A5111562753,3
+2025,8,Henrik Skaug Sætra,https://openalex.org/A5069697954,3
+2025,8,Esther Shein,https://openalex.org/A5009610993,3
+2025,8,James Grimmelmann,https://openalex.org/A5065406908,3
+2025,16,Shaolei Ren,https://openalex.org/A5000834239,2
+2025,16,Chirag Suresh Shah,https://openalex.org/A5061319881,2
+2025,16,Robert West,https://openalex.org/A5101446790,2
+2025,16,Chunqiang Tang,https://openalex.org/A5070094618,2
+2025,16,Firoj Alam,https://openalex.org/A5053436179,2

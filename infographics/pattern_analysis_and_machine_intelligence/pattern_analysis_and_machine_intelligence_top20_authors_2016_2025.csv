@@ -8,8 +8,8 @@ year,rank,author_name,openalex_author_id,paper_count
 2016,6,Xiaodan Liang,https://openalex.org/A5047878798,3
 2016,6,Xiaohui Shen,https://openalex.org/A5047385834,3
 2016,6,Cordelia Schmid,https://openalex.org/A5109890544,3
-2016,6,Stephen J. Maybank,https://openalex.org/A5078239319,3
-2016,6,Pascal Fua,https://openalex.org/A5038674741,3
+2016,6,Stephen John Maybank,https://openalex.org/A5078239319,3
+2016,6,Pascal V. Fua,https://openalex.org/A5038674741,3
 2016,6,Ravi Ramamoorthi,https://openalex.org/A5034754633,3
 2016,6,In So Kweon,https://openalex.org/A5012455275,3
 2016,6,Liang Lin,https://openalex.org/A5100412937,3
@@ -115,20 +115,20 @@ year,rank,author_name,openalex_author_id,paper_count
 2021,7,Yi Yang,https://openalex.org/A5005421447,5
 2021,11,Haibin Ling,https://openalex.org/A5061469520,4
 2021,11,Luc Van Gool,https://openalex.org/A5001254143,4
-2021,11,Gao Huang,https://openalex.org/A5013240918,4
+2021,11,Gao Ming Huang,https://openalex.org/A5013240918,4
 2021,11,Deng-Ping Fan,https://openalex.org/A5056294284,4
 2021,11,Chen Change Loy,https://openalex.org/A5005626854,4
 2021,11,Qionghai Dai,https://openalex.org/A5080722708,4
 2021,11,Junwei Han,https://openalex.org/A5012529382,4
 2021,11,Shuiwang Ji,https://openalex.org/A5052278550,4
-2021,11,Qi Tian,https://openalex.org/A5100393506,4
+2021,11,Qi Chuan Tian,https://openalex.org/A5100393506,4
 2021,11,Meng Wang,https://openalex.org/A5100377147,4
 2021,11,Fahad Shahbaz Khan,https://openalex.org/A5100760570,4
 2021,11,Junzhou Huang,https://openalex.org/A5068865316,4
 2021,11,Song‐Chun Zhu,https://openalex.org/A5034228010,4
 2021,11,Xiaochun Cao,https://openalex.org/A5068837264,4
 2021,11,Qingming Huang,https://openalex.org/A5028597017,4
-2021,11,Pascal Fua,https://openalex.org/A5038674741,4
+2021,11,Pascal V. Fua,https://openalex.org/A5038674741,4
 2021,11,Mathieu Salzmann,https://openalex.org/A5049300388,4
 2021,11,Dacheng Tao,https://openalex.org/A5101409300,4
 2021,11,In So Kweon,https://openalex.org/A5012455275,4
@@ -153,7 +153,7 @@ year,rank,author_name,openalex_author_id,paper_count
 2022,13,Xiaojun Chang,https://openalex.org/A5034967388,4
 2022,13,Yi Yang,https://openalex.org/A5005421447,4
 2023,1,Jiwen Lu,https://openalex.org/A5100460385,14
-2023,2,Qi Tian,https://openalex.org/A5100393506,12
+2023,2,Qi Chuan Tian,https://openalex.org/A5100393506,12
 2023,2,Jie Zhou,https://openalex.org/A5100620306,12
 2023,4,Dacheng Tao,https://openalex.org/A5074103823,11
 2023,5,Boxin Shi,https://openalex.org/A5038326097,9
@@ -198,38 +198,29 @@ year,rank,author_name,openalex_author_id,paper_count
 2024,8,Yonghong Tian,https://openalex.org/A5023918894,6
 2024,20,Shijian Lu,https://openalex.org/A5023507910,5
 2024,20,Rongrong Ji,https://openalex.org/A5016080094,5
-2024,20,Gao Huang,https://openalex.org/A5013240918,5
+2024,20,Gao Ming Huang,https://openalex.org/A5013240918,5
 2024,20,Xiangtai Li,https://openalex.org/A5089900108,5
 2024,20,Wenguan Wang,https://openalex.org/A5101433884,5
 2024,20,Bo Han,https://openalex.org/A5047240103,5
 2024,20,Si Liu,https://openalex.org/A5100330138,5
 2024,20,Hongdong Li,https://openalex.org/A5101819061,5
-2025,1,Xiaochun Cao,https://openalex.org/A5068837264,15
-2025,2,Dacheng Tao,https://openalex.org/A5074103823,13
-2025,2,Yebin Liu,https://openalex.org/A5032875389,13
-2025,2,Li Shen,https://openalex.org/A5042802004,13
-2025,5,Tongliang Liu,https://openalex.org/A5065250332,11
-2025,6,Rongrong Ji,https://openalex.org/A5016080094,10
-2025,7,Li Liu,https://openalex.org/A5100418783,9
-2025,7,Ziwei Liu,https://openalex.org/A5100406050,9
-2025,7,Xinwang Liu,https://openalex.org/A5101727888,9
-2025,10,Ming‐Ming Cheng,https://openalex.org/A5037131575,8
-2025,10,Boxin Shi,https://openalex.org/A5038326097,8
-2025,10,Houqiang Li,https://openalex.org/A5078141810,8
-2025,10,Nicu Sebe,https://openalex.org/A5027171279,8
-2025,14,Bo Du,https://openalex.org/A5060042752,7
-2025,14,Xiaojun Chang,https://openalex.org/A5034967388,7
-2025,14,Junhui Hou,https://openalex.org/A5031957432,7
-2025,14,Qingming Huang,https://openalex.org/A5028597017,7
-2025,18,Xiu Li,https://openalex.org/A5100754504,6
-2025,18,Hengshuang Zhao,https://openalex.org/A5078109015,6
-2025,18,Liqiang Nie,https://openalex.org/A5038612499,6
-2025,18,Junjun Jiang,https://openalex.org/A5087165831,6
-2025,18,Mang Ye,https://openalex.org/A5008999954,6
-2025,18,Junwei Han,https://openalex.org/A5012529382,6
-2025,18,Wengang Zhou,https://openalex.org/A5046805800,6
-2025,18,Wanli Ouyang,https://openalex.org/A5087818121,6
-2025,18,Xinbo Gao,https://openalex.org/A5101785348,6
-2025,18,Yongdong Zhang,https://openalex.org/A5046305086,6
-2025,18,Shihui Ying,https://openalex.org/A5063863772,6
-2025,18,Jun Zhu,https://openalex.org/A5100606995,6
+2025,1,Dacheng Tao,https://openalex.org/A5074103823,22
+2025,2,Xiaochun Cao,https://openalex.org/A5068837264,15
+2025,3,Li Shen,https://openalex.org/A5042802004,14
+2025,4,Yebin Liu,https://openalex.org/A5032875389,13
+2025,5,Xinwang Liu,https://openalex.org/A5101727888,12
+2025,6,Bo Du,https://openalex.org/A5060042752,11
+2025,6,Ziwei Liu,https://openalex.org/A5100406050,11
+2025,6,Tongliang Liu,https://openalex.org/A5065250332,11
+2025,9,Rongrong Ji,https://openalex.org/A5016080094,10
+2025,10,Li Liu,https://openalex.org/A5100418783,9
+2025,11,Ming‐Ming Cheng,https://openalex.org/A5037131575,8
+2025,11,Boxin Shi,https://openalex.org/A5038326097,8
+2025,11,Houqiang Li,https://openalex.org/A5078141810,8
+2025,11,Nicu Sebe,https://openalex.org/A5027171279,8
+2025,11,Qingming Huang,https://openalex.org/A5028597017,8
+2025,16,Liqiang Nie,https://openalex.org/A5038612499,7
+2025,16,Xiaojun Chang,https://openalex.org/A5034967388,7
+2025,16,Junhui Hou,https://openalex.org/A5031957432,7
+2025,19,Xiu Li,https://openalex.org/A5100754504,6
+2025,19,Hengshuang Zhao,https://openalex.org/A5078109015,6
